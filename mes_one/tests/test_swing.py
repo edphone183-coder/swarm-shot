@@ -63,3 +63,19 @@ def test_cycle_006_run2_end_to_end_on_synthetic_market():
     for a in out["audit"].values():
         assert a["failed"] == 0 and a["mismatch_with_table"] == 0
     assert out["held_across_roll_week"] == 0
+
+
+def test_account_paths_use_whole_contracts_and_respect_limits():
+    from mesone.pipeline.run_swing import account_paths
+    trades = [{"day": 20200101 + k, "decided_utc": k, "risk_usd": 300.0, "net_usd": 600.0 if k % 3 == 0 else -300.0} for k in range(30)]
+    out = account_paths(trades)
+    assert out["one_contract_always"]["trades_taken"] == 30 and out["one_contract_always"]["end_usd"] == 10_000 + 10 * 600 - 20 * 300
+    assert out["project_limit_0.5pct_max_$100"]["trades_taken"] == 0, "a $300 risk never fits a $50 budget"
+    assert out["risk_2pct_of_account"]["trades_taken"] == 0, "nor a $200 budget: no fractional contracts"
+    cheap = [dict(t, risk_usd=40.0, net_usd=80.0 if t["net_usd"] > 0 else -40.0) for t in trades]
+    assert account_paths(cheap)["risk_2pct_of_account"]["most_contracts"] >= 5
+
+
+def test_2026_contract_expiry():
+    from mesone.data.lynx_2026 import contract_expiry
+    assert contract_expiry("NQH26") == 20260320 and contract_expiry("RTYU26") == 20260918

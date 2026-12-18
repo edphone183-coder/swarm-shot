@@ -51,9 +51,12 @@ def arm_book(ctx_like, frame, day, et_min, arm, table_d, cols, tradable, eval_da
     out = {}
     for name, sel in (("rule", rows),) + ((("learner", None),) if learner else ()):
         if name == "learner":
-            res = AdaptiveLearner(t, LearnerConfig(policy="profit_first", scold_factor=2.0)).run()
+            res = AdaptiveLearner(t, LearnerConfig(policy="profit_first", scold_factor=2.0, multi_day=True)).run()
             sel = res.taken_row[np.isin(t.day[res.taken_row], eval_days)]
         b = book(t, sel, eval_days, tick_usd, bars)
+        b["_trades"] = [{"day": int(t.day[i]), "decided_utc": int(bars.ts[t.decision_idx[i]]), "exit_utc": int(bars.ts[t.exit_idx[i, 0]]),
+                         "risk_usd": round(abs(int(bars.c[t.signals[i].decision_idx]) - t.signals[i].stop_ticks) * tick_usd + COST_USD, 2),
+                         "net_usd": round(float(t.net_cents[i, 0]) / 100.0, 2), "r": round(float(t.r[i, 0]), 4)} for i in sel]
         if len(sel):
             di = t.decision_idx[sel]; xi = t.exit_idx[sel, 0]
             held = (bars.ts[xi] - bars.ts[di]) / 86400.0
@@ -72,7 +75,7 @@ def arm_book(ctx_like, frame, day, et_min, arm, table_d, cols, tradable, eval_da
     return out
 
 
-def run_context(name: str, ctx, label: str, events, first_eval_day: int | None = None) -> dict:
+def run_context(name: str, ctx, label: str, events, first_eval_day: int | None = None, learner: bool = True) -> dict:
     t0 = time.time()
     bars, inst = ctx.bars, ctx.inst
     frame = session_frame(bars)
@@ -87,7 +90,7 @@ def run_context(name: str, ctx, label: str, events, first_eval_day: int | None =
            "last_day": int(eval_days[-1]), "evaluated_days": int(len(eval_days)), "books": {}, "audit": {}}
     across = 0
     for arm in ARMS:
-        res = arm_book(ns, frame, day, et_min, arm, table_d, cols, tradable, eval_days, tick_usd, learner=(arm == "swing_long"))
+        res = arm_book(ns, frame, day, et_min, arm, table_d, cols, tradable, eval_days, tick_usd, learner=(learner and arm == "swing_long"))
         for kind, (b, a) in res.items():
             key = arm if kind == "rule" else f"{arm}_learner"
             out["books"][key] = b; out["audit"][key] = a
@@ -114,6 +117,82 @@ def run_context(name: str, ctx, label: str, events, first_eval_day: int | None =
     return out
 
 
+def account_paths(trades: list[dict], start: float = 10_000.0) -> dict:
+    """What a $10,000 simulated account would have done on these trades under three sizing rules.
+
+    Whole contracts only. `risk_usd` is the planned loss of one contract at its stop, fee included."""
+    rules = {"one_contract_always": lambda eq, risk: 1,
+             "project_limit_0.5pct_max_$100": lambda eq, risk: int(min(0.005 * eq, 100.0) // risk),
+             "risk_2pct_of_account": lambda eq, risk: int(0.02 * eq // risk)}
+    out = {}
+    for name, size in rules.items():
+        eq = peak = start; low = start; dd = 0.0; taken = skipped = most = 0; worst = 0.0; ruined = None
+        for tr in sorted(trades, key=lambda x: x["decided_utc"]):
+            n = size(eq, tr["risk_usd"]) if eq > 0 else 0
+            if n < 1:
+                skipped += 1
+                continue
+            worst = max(worst, n * tr["risk_usd"] / eq)
+            eq += n * tr["net_usd"]; taken += 1; most = max(most, n)
+            peak = max(peak, eq); low = min(low, eq); dd = max(dd, (peak - eq) / peak)
+            if eq <= 0 and ruined is None:
+                ruined = tr["day"]
+        out[name] = {"start_usd": start, "end_usd": round(eq, 2), "lowest_usd": round(low, 2), "trades_taken": taken,
+                     "trades_skipped_too_risky": skipped, "most_contracts": most, "max_drawdown_share_of_peak": round(dd, 4),
+                     "largest_planned_risk_share_of_account": round(worst, 4), "bankrupt_on": ruined}
+    return out
+
+
+def _strip(results: dict, out_dir: Path, tag: str) -> None:
+    """Move per-trade lists out of the summary into CSV files beside it."""
+    for name, st in results["streams"].items():
+        for arm, b in st["books"].items():
+            tr = b.pop("_trades", None)
+            if tr:
+                pd.DataFrame(tr).to_csv(out_dir / f"trades_{tag}_{name}_{arm}.csv", index=False)
+
+
+def exam(argv=None) -> int:
+    """Run 3, part A: the frozen rule on 2026 contracts never simulated on before."""
+    from mesone.data.lynx_2026 import load_lynx
+    from mesone.evaluation.stats import stationary_bootstrap_ci
+    out_dir = ROOT / "reports" / "cycle_006"
+    first = 20251222
+    results = {"generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "cycle": "006", "run": "3A",
+               "banner": "PRELIMINARY RESULTS — INSUFFICIENT SAMPLE SIZE",
+               "category": "historical simulation of a frozen rule on data not simulated on before; not live, not paper", "streams": {}}
+    pooled: dict[str, pd.Series] = {}
+    for market in ("NQ", "ES", "RTY"):
+        bars, used = load_lynx(market)
+        ctx = build_context(bars, known_excluded={})
+        st = run_context(market.lower(), ctx, f"{market} 2026 contracts with {bars.symbol} economics (third-party sample, unverified)",
+                         None, first_eval_day=first, learner=False)
+        st["contracts_used"] = sorted({c for d, c in used.items() if d >= first})
+        results["streams"][market.lower()] = st
+        days = np.asarray(ctx.tradable_days, dtype=np.int64); days = days[days >= first]
+        for arm in ARMS:
+            tr = pd.DataFrame(st["books"][arm].get("_trades") or [], columns=["day", "net_usd"])
+            pooled.setdefault(arm, pd.Series(dtype=float))
+            pooled[arm] = pooled[arm].add(tr.groupby("day")["net_usd"].sum().reindex(days, fill_value=0.0), fill_value=0.0)
+    results["pooled"] = {}
+    for arm, ser in pooled.items():
+        ser = ser.sort_index()
+        ci = stationary_bootstrap_ci(ser.to_numpy(), seed=7)
+        results["pooled"][arm] = {"net_usd": round(float(ser.sum()), 2), "days": int(len(ser)),
+                                  "trades": int(sum(results["streams"][m]["books"][arm]["trades"] for m in results["streams"])),
+                                  "wins": int(sum(results["streams"][m]["books"][arm].get("wins") or 0 for m in results["streams"])),
+                                  "daily_net_usd": {k: round(float(ci[k]), 2) for k in ("estimate", "lo", "hi")}}
+    results["pooled"]["just_holding"] = round(sum(st["just_holding_one_contract"]["net_usd"] for st in results["streams"].values()), 2)
+    results["verdict"] = "CONSISTENT (too small to prove)" if results["pooled"]["swing_long"]["net_usd"] > 0 else "NOT CONSISTENT"
+    all_trades = [t for st in results["streams"].values() for t in (st["books"]["swing_long"].get("_trades") or [])]
+    results["account_10k_three_markets"] = account_paths(all_trades)
+    _strip(results, out_dir, "run3_exam")
+    path = out_dir / "results_run3_exam.json"
+    path.write_text(json.dumps(results, indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else str(o)))
+    print(f"wrote {path}; verdict={results['verdict']}; pooled={results['pooled']}")
+    return 0
+
+
 def main(argv=None) -> int:
     from mesone.data.hf_nq import load_hf_nq
     out_dir = ROOT / "reports" / "cycle_006"
@@ -126,11 +205,17 @@ def main(argv=None) -> int:
     ctx, label = load_stream("es")
     results["streams"]["es"] = run_context("es", ctx, label, None)
     results["verdict"] = results["streams"]["nq"]["verdict"]
-    path = out_dir / "results_run2.json"
+    tag = (argv or ["run2"])[0]
+    results["account_10k_nq_swing_long"] = account_paths(results["streams"]["nq"]["books"]["swing_long"].get("_trades") or [])
+    if "swing_long_learner" in results["streams"]["nq"]["books"]:
+        results["account_10k_nq_swing_long_learner"] = account_paths(results["streams"]["nq"]["books"]["swing_long_learner"].get("_trades") or [])
+    _strip(results, out_dir, tag)
+    path = out_dir / f"results_{tag}.json"
     path.write_text(json.dumps(results, indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else str(o)))
     print(f"wrote {path}; verdict={results['verdict']}")
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import sys
+    raise SystemExit(exam() if sys.argv[1:2] == ["exam"] else main(sys.argv[1:]))

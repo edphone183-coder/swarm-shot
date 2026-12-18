@@ -127,7 +127,54 @@ rose fivefold. Proof needs run 3.
 **Also reported:** win rate, realised payoff, share ending at stop/target/forced exit, days held, dollar risk per
 trade and as a share of $10,000, drawdown, by year, cost sensitivity, largest days, and the independent audit.
 
-## Run 3
+## Run 2 — result (recorded before run 3 was registered)
 
-To be registered below before it is executed. Intended: the frozen run-2 rule on 2026 futures contracts (NQ, ES,
-RTY, December 2025 to July 2026) that this project has never simulated on.
+**PASSED ON SEEN DATA.** NQ with MNQ economics, 2,474 days (2015-06-26 to 2025-07-24), one contract, $7 fee:
+
+| Arm | Trades | Wins | Net | Worst drawdown |
+|---|---|---|---|---|
+| **swing_long** | 314 | 118 (37.6%) | **+$25,241** | $5,190 |
+| swing_short (placebo) | 105 | 25 (23.8%) | −$6,604 | $8,725 |
+| hold_long (no filter) | 388 | 142 (36.6%) | +$29,732 | $13,808 |
+| just holding one contract | — | — | +$32,244 | $13,289 |
+
+swing_long daily net $10.20 (95% interval $0.93 to $19.73); realised win/loss ratio 2.36; 23% of trades reached
+the 3:1 target; three losing years (2016, 2018, 2022). Q1 yes, Q2 yes, Q3 no, Q4 no on profit and yes on
+drawdown. ES (199 days): swing_long +$289 on 20 trades. Independent audit: 0 failures. No trade was held through
+a roll week.
+
+**An error found in run 2's learner arm.** The learner was written for trades that end the same day. On
+multi-day trades it (a) opened a new position while an earlier one was still open and (b) graded each trade at
+the end of its entry day, before the trade had finished. Its run-2 figures (NQ 208 trades, +$35,874; ES 29
+trades, +$5,660) are therefore **invalid and are not a result**. They stay in `results_run2.json` as a record.
+The three rule arms do not use the learner and are unaffected. The learner now has a multi-day mode (one
+position at a time across days; nothing is learned from a trade until it is over), with tests.
+
+## Run 3 — registered before execution
+
+**Part A — examination on unseen data.** The run-2 code, unchanged, on 2026 contracts from a sample this project
+has never simulated on (`data/raw/hf_lynx_sample/PROVENANCE.md`): NQ, ES and RTY with micro-contract economics
+(MNQ, MES, M2K), evaluated from 2025-12-22 to 2026-07-10 (143 trading days each). Arms: swing_long (primary),
+swing_short, hold_long, and just holding. No learner. Only prices and bar counts of this sample have been looked
+at, to build the loader.
+
+- The trend average needs 100 daily closes with at least 60 bars. In this sample that is first met on 2026-02-10
+  (NQ), 2026-02-06 (ES) and 2026-03-19 (RTY); swing_long cannot trade before then. Nothing is spliced in to
+  change this.
+- **This examination is too small to prove anything**: about four to five months, three markets that move
+  together, perhaps 30 trades. It can contradict run 2; it cannot confirm it.
+- **Verdict:** CONSISTENT (too small to prove) if swing_long's net profit summed over the three markets is above
+  zero at $7; NOT CONSISTENT otherwise. The pooled daily interval is reported with it. *Predicted: consistent,
+  55%.* The promotion rules are unchanged: nothing is promoted on this sample.
+
+**Part B — corrected learner on seen data (descriptive).** Run 2 repeated on NQ 2015–2025 and ES with the
+corrected learner. The three rule arms must reproduce run 2 exactly. *Predicted: the learner will not beat
+taking every entry.*
+
+**Part C — a $10,000 account on the swing_long trades (descriptive, whole contracts only).** Three sizing rules:
+one contract always; the project's standing limit (0.5% of the account, at most $100, per trade); and 2% of the
+account per trade. The second is the project's risk rule. The first and third exceed it and are shown only to
+answer "what would $10,000 have become"; they are not recommendations and change no risk control.
+
+## After run 3
+

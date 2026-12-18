@@ -75,6 +75,8 @@ REGISTRY: dict[str, Instrument] = {
         Instrument("ES", "E-mini S&P 500", "CME", _Q, 1250),
         Instrument("MNQ", "Micro E-mini Nasdaq-100", "CME", _Q, 50),
         Instrument("NQ", "E-mini Nasdaq-100", "CME", _Q, 500),
+        Instrument("M2K", "Micro E-mini Russell 2000", "CME", Decimal("0.1"), 50),
+        Instrument("RTY", "E-mini Russell 2000", "CME", Decimal("0.1"), 500),
         Instrument("MYM", "Micro E-mini Dow", "CBOT", Decimal("1"), 50),
         Instrument("YM", "E-mini Dow", "CBOT", Decimal("1"), 500),
         Instrument("MGC", "Micro Gold", "COMEX", Decimal("0.1"), 100),

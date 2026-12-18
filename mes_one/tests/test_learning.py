@@ -133,3 +133,36 @@ def test_cycle_runner_end_to_end_on_synthetic_market():
     for ev in out["benchmarks"].values():
         if ev["trades"]:
             assert 0.0 <= ev["win_rate"] <= 1.0
+
+
+def test_multi_day_mode_matches_intraday_when_trades_end_the_same_day():
+    """With every trade over before the next day, deferring the lesson to the next morning changes nothing."""
+    t = make_table(n_days=200, edge=0.6, seed=4)
+    a = AdaptiveLearner(t, LearnerConfig()).run()
+    b = AdaptiveLearner(t, LearnerConfig(multi_day=True)).run()
+    assert np.array_equal(a.taken_row, b.taken_row) and np.array_equal(a.taken_geom, b.taken_geom)
+    assert (a.praise_count, a.scold_count) >= (b.praise_count, b.scold_count)   # the last day's lessons stay pending
+
+
+def test_multi_day_mode_never_overlaps_and_never_learns_early():
+    """Trades that last several days: one position at a time, and a result cannot be used before the trade ends."""
+    import dataclasses
+    t = make_table(n_days=200, per_day=2, edge=0.6, seed=6)
+    long_exit = t.exit_idx + 40                                  # every trade now lasts about twenty days
+    t = dataclasses.replace(t, exit_idx=long_exit)
+    cfg = LearnerConfig(multi_day=True, burn_in_days=20)
+    res = AdaptiveLearner(t, cfg).run()
+    assert len(res.taken_row) > 3
+    ex = t.exit_idx[res.taken_row, res.taken_geom]
+    assert (t.decision_idx[res.taken_row][1:] > ex[:-1]).all()
+    old = AdaptiveLearner(t, LearnerConfig(burn_in_days=20)).run()
+    assert len(old.taken_row) > len(res.taken_row), "the intraday mode would have stacked positions on this table"
+    # flip the outcomes of the final 30 candidates: decisions taken before those trades end must not change
+    k = len(t) - 30
+    y2, r2 = t.y.copy(), t.r.copy()
+    y2[k:] = 1 - y2[k:]; r2[k:] = -r2[k:]
+    res2 = AdaptiveLearner(dataclasses.replace(t, y=y2, r=r2), cfg).run()
+    horizon = int(t.exit_idx[k:].min())
+    early = t.decision_idx[res.taken_row] <= horizon
+    early2 = t.decision_idx[res2.taken_row] <= horizon
+    assert np.array_equal(res.taken_row[early], res2.taken_row[early2])

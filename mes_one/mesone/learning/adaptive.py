@@ -53,6 +53,8 @@ class LearnerConfig:
     calib_halflife_obs: float = 2000.0
     stat_halflife_obs: float = 2000.0
     use_features: bool = True          # False = "shape only" baseline: no market features at all
+    multi_day: bool = False            # trades may last past the day: one position at a time ACROSS days,
+                                       # and nothing is learned from a candidate until all its outcomes are over
     clip: float = 5.0
 
     def __post_init__(self) -> None:
@@ -243,12 +245,27 @@ class AdaptiveLearner:
         ends = np.append(starts[1:], len(t.day))
         rows_t: list[int] = []; geom_t: list[int] = []; p_t: list[float] = []; ev_t: list[float] = []
         res = LearnerResult(np.zeros(0, np.int64), np.zeros(0, np.int64), np.zeros(0), np.zeros(0))
+        carry_busy = -1
+        pending: list[tuple[int, int | None]] = []              # multi_day: candidates whose outcome is not over yet
+        last_exit = np.where(t.valid, t.exit_idx, t.decision_idx[:, None]).max(axis=1)
+
+        def book(out) -> None:
+            pn, sn, pr, sr, ev_list = out
+            res.praise_count += pn; res.scold_count += sn; res.praise_total_r += pr; res.scold_total_r += sr
+            res.bench_events.extend(ev_list)
+
         for di, (a, b) in enumerate(zip(starts, ends)):
             rows = np.arange(a, b)
             taken: dict[int, int] = {}
+            if c.multi_day and pending:
+                now = int(t.decision_idx[a])
+                over = [x for x in pending if last_exit[x[0]] < now]
+                if over:
+                    pending = [x for x in pending if last_exit[x[0]] >= now]
+                    book(self._learn(np.array([r for r, _ in over], dtype=np.int64), {r: g for r, g in over if g is not None}))
             if di >= c.burn_in_days:
                 p, ev = self.predict(rows)                      # frozen before any of today's outcomes
-                busy_until = -1
+                busy_until = carry_busy if c.multi_day else -1
                 for k, row in enumerate(rows):
                     if t.decision_idx[row] <= busy_until:
                         continue
@@ -264,11 +281,13 @@ class AdaptiveLearner:
                     taken[int(row)] = g
                     rows_t.append(int(row)); geom_t.append(g); p_t.append(float(p[k, g])); ev_t.append(float(ev[k, g]))
                     busy_until = int(t.exit_idx[row, g])
+                carry_busy = busy_until
                 if taken:
                     res.days_traded += 1
-            pn, sn, pr, sr, ev_list = self._learn(rows, taken)
-            res.praise_count += pn; res.scold_count += sn; res.praise_total_r += pr; res.scold_total_r += sr
-            res.bench_events.extend(ev_list)
+            if c.multi_day:
+                pending.extend((int(r), taken.get(int(r))) for r in rows)
+            else:
+                book(self._learn(rows, taken))
             res.days_seen += 1
         res.taken_row = np.array(rows_t, dtype=np.int64); res.taken_geom = np.array(geom_t, dtype=np.int64)
         res.taken_p = np.array(p_t); res.taken_ev = np.array(ev_t)
