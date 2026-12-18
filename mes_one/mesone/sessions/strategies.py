@@ -74,8 +74,13 @@ def _signal(i: int, side: int, rule: str, stop_level: float, bars: Bars, frame_n
                   target_hint_ticks=None, max_reward_ticks=None, expiry_bars=EXPIRY_BARS, features=feats)
 
 
-def session_signals(bars: Bars, frame: pd.DataFrame, model_cols: list[str]) -> list[Signal]:
-    """All `sorb` and `noise` signals, ordered by decision bar."""
+def session_signals(bars: Bars, frame: pd.DataFrame, model_cols: list[str], noise_stop: str = "further") -> list[Signal]:
+    """All `sorb` and `noise` signals, ordered by decision bar.
+
+    `noise_stop`: "further" (cycle 004: the band edge or VWAP, whichever is further from the close) or
+    "nearer" (as in the published method: whichever is nearer)."""
+    if noise_stop not in ("further", "nearer"):
+        raise ValueError("noise_stop must be 'further' or 'nearer'")
     c = bars.c.astype(np.float64)
     fn = {k: frame[k].to_numpy() for k in frame.columns}
     ok = _decision_ok(frame)
@@ -114,7 +119,8 @@ def session_signals(bars: Bars, frame: pd.DataFrame, model_cols: list[str]) -> l
     for i in marks[(state[marks] != 0) & (state[marks] != prev_state[marks]) & ok[marks]]:
         i = int(i); side = int(state[i])
         edge = upper[i] if side == 1 else lower[i]
-        stop = min(edge, vwap[i]) if side == 1 else max(edge, vwap[i])
+        lo_, hi_ = min(edge, vwap[i]), max(edge, vwap[i])
+        stop = (lo_ if side == 1 else hi_) if noise_stop == "further" else (hi_ if side == 1 else lo_)
         s = _signal(i, side, "noise", stop, bars, fn, model_cols,
                     {"setup_strength_atr": side * (c[i] - edge) / atr[i], "setup_width_atr": (upper[i] - lower[i]) / atr[i]})
         if s is not None:
