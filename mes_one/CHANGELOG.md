@@ -1,5 +1,22 @@
 # Changelog
 
+## cycle-003 — 2026-12-18
+
+A learner that is praised for gains and scolded for losses, six bracket shapes, and seven years of Nasdaq data.
+
+### Added
+- `mesone/learning/geometry.py`: six bracket shapes, from 3:1 after costs to wide-stop high-win-rate shapes, and
+  a table of every signal simulated under every shape.
+- `mesone/learning/adaptive.py`: test-then-train learner with praise, scolding, benching and reinstatement,
+  daily calibration, and profit-first and win-rate-first goals.
+- `mesone/data/hf_nq.py`: loader for NQ one-minute parquet files, by year.
+- `mesone/pipeline/run_adaptive.py`: the cycle 003 runner, benchmarks, intervals and audit of chosen trades.
+- `tests/test_learning.py`: eight tests, including "learns a planted pattern", "finds nothing in noise" and
+  "identical decisions when the future is scrambled".
+
+### Changed
+- `mesone/strategies/common.py`: stop-distance limits per symbol (MNQ and NQ: 24 to 320 ticks). MES unchanged.
+
 ## cycle-002 — 2026-12-18
 
 Replication of cycle 001 on unseen 2020–2024 data. No strategy, feature, fill rule or risk rule changed.

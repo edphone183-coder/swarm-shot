@@ -52,3 +52,20 @@ Changes to the ranking above:
 - **New: Yahoo Finance and Stooq could not be used.** Yahoo refuses automated clients; Stooq reset the connection.
   No workaround was attempted.
 - The runner's descriptive text still assumes two datasets by name; adding a third needs a small edit.
+
+## Cycle 003 update
+
+- **Resolved in part: reward-to-risk below 3:1 has now been researched** (owner asked for it). The default 3:1
+  profile is unchanged; lower shapes live only in `mesone/learning/`.
+- **New: the $7 round trip is 14 ticks on MNQ.** It is the project's standard cost and may overstate real
+  micro-Nasdaq costs. Real costs have not been verified. The win-rate-first run breaks even only below $1.61.
+- **New: the NQ stream uses NQ prices with MNQ economics**, a proxy, and its roll days are excluded by a price-gap
+  heuristic because the file has no contract identifiers.
+- **New: the two streams overlap in time (2020-11 to 2021-12)** and the markets are correlated. Replication on ES
+  is weaker evidence than a truly separate market period would be.
+- **New: the 127-day ES holdout from cycle 002 is spent.** Unseen data is now only the two sealed vaults.
+- **New: the learner is a simple model** (one linear layer per shape with calibration). A richer model was not
+  tried. With pre-cost results near zero in every cut, model capacity is unlikely to be the constraint.
+- **New: no delay or cost re-simulation in cycle 003.** Cost figures in the report are arithmetic on fixed trades.
+- **New: 100,000 one-at-a-time trades cannot be produced from the data held.** The best run has 4,813.
+- The dashboard does not yet show cycle 003.

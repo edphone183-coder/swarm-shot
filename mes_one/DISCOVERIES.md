@@ -96,3 +96,22 @@ A horizon-aware benchmark (simulated random walks with the same time limits) sho
 With $7 costs a no-skill MES trade loses costs ÷ net risk on average: 41% of risk with a 2-point stop, 26% at
 4 points, 15% at 8 points, 9% at 15 points. Any future strategy should be designed around stops wide enough that
 costs are a small share of risk, with position size reduced to keep dollar risk constant.
+
+## D15 — Win rate is set by the bracket, not by the entry (measured, two datasets)
+Cycle 003 took the same signals under six brackets. The win rate ran from 23.5% (3:1 after costs) to 69.3%
+(stop three times wider, target at the original stop distance) on NQ, and from 20.5% to 70.4% on ES. Every one
+lost money. **A win rate means nothing without the break-even win rate, loss ÷ (loss + win).**
+
+## D16 — A 73% win rate is reachable and loses (measured, two datasets)
+The win-rate-first learner won 73.4% of 3,645 NQ trades and 72.5% of 1,168 ES trades, with average win about $24
+and average loss about $87. Break-even was about 78%. Net −$19,645.50 and −$6,877.25.
+
+## D17 — The learner chose brackets well and trades no better than chance (measured)
+The primary learner's chosen trades earned −0.4 ticks per day (−10.5 to +10.1) against random trades of the same
+shape on NQ and −0.5 (−10.1 to +9.5) on ES. Its win-chance estimates were accurate (73% predicted, 73% realised),
+which is what a learner with correct base rates and no signal looks like.
+
+## D18 — Scolding losses harder reduces losses by reducing trading (measured on NQ, unclear on ES)
+Doubling the weight of the bot's own losses improved net result by $5.02 per day (+0.92 to +9.19) on NQ and by
+$4.00 (−5.50 to +13.43) on ES, with about 10% fewer trades. The interval was added after the first run (L5 was
+registered as descriptive). Scolding cannot create an edge; taken to its limit it produces NO-TRADE.

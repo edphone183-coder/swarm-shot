@@ -1,0 +1,21 @@
+[nq] bars=2408512 days=1726 candidates=29676 features=77 (28s)
+/home/user/swarm-shot/mes_one/mesone/learning/adaptive.py:225: RuntimeWarning: Mean of empty slice
+  m = np.nanmean(np.where(np.isfinite(X), X, np.nan), axis=0)
+/home/user/swarm-shot/mes_one/mesone/learning/adaptive.py:226: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  v = np.nanvar(np.where(np.isfinite(X), X, np.nan), axis=0)
+[nq] V1_profit_first: trades=3009 win_rate=0.5244267198404786 net=$-20691.5 (61s)
+[nq] V2_profit_first_no_scolding: trades=3353 win_rate=0.4962719952281539 net=$-29039.0 (2s)
+[nq] V3_win_rate_first: trades=3645 win_rate=0.7344307270233196 net=$-19645.5 (43s)
+[nq] V4_profit_first_shape_only: trades=1655 win_rate=0.5577039274924471 net=$-16267.0 (1s)
+[nq] V5_win_rate_first_no_benching: trades=5542 win_rate=0.7327679538072898 net=$-37691.5 (2s)
+[es] bars=492529 days=319 candidates=10929 features=77 (6s)
+/home/user/swarm-shot/mes_one/mesone/learning/adaptive.py:225: RuntimeWarning: Mean of empty slice
+  m = np.nanmean(np.where(np.isfinite(X), X, np.nan), axis=0)
+/home/user/swarm-shot/mes_one/mesone/learning/adaptive.py:226: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  v = np.nanvar(np.where(np.isfinite(X), X, np.nan), axis=0)
+[es] V1_profit_first: trades=896 win_rate=0.3872767857142857 net=$-6363.25 (11s)
+[es] V2_profit_first_no_scolding: trades=986 win_rate=0.3661257606490872 net=$-7399.5 (0s)
+[es] V3_win_rate_first: trades=1168 win_rate=0.7251712328767124 net=$-6877.25 (7s)
+[es] V4_profit_first_shape_only: trades=342 win_rate=0.2953216374269006 net=$-3530.25 (0s)
+[es] V5_win_rate_first_no_benching: trades=1589 win_rate=0.7293895531780994 net=$-10130.5 (0s)
+wrote /home/user/swarm-shot/mes_one/reports/cycle_003/results.json

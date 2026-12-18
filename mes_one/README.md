@@ -3,7 +3,8 @@
 A simulation-only research system for Micro E-mini S&P 500 (MES) futures, written from scratch in Python.
 It never connects to a broker, never places orders and has no code path that could.
 
-**Current result (cycles 001 and 002): no trading edge has been found. The protected champion is NO-TRADE.**
+**Current result (cycles 001 to 003): no trading edge has been found. The protected champion is NO-TRADE.**
+Cycle 003's learner reached a 73% win rate and still lost money (small wins, large losses).
 Six rule-based strategies lost money after costs on 58 days of 2026 data and again, unchanged, on 318 days of
 2020–2024 data. All figures are preliminary against the 120,000-trade standard the project sets itself.
 
@@ -12,7 +13,7 @@ Six rule-based strategies lost money after costs on 58 days of 2026 data and aga
 | To do this | Read or run |
 |---|---|
 | Understand where the project stands | `PROJECT_STATE.md` |
-| Read the latest report | `reports/cycle_002/REPORT.md` (and `reports/cycle_001/REPORT.md`) |
+| Read the latest report | `reports/cycle_003/REPORT.md` (earlier: `cycle_002`, `cycle_001`) |
 | See the dashboard | open `reports/dashboard.html` in a browser |
 | See what is weak or missing | `KNOWN_WEAKNESSES.md` |
 | See what was learned | `DISCOVERIES.md`, `RESEARCH_HISTORY.md` |
@@ -26,6 +27,7 @@ pip install -r requirements.txt
 python -m pytest -q                                   # full test suite
 python -m mesone.pipeline.run_cycle                   # cycle 001 on the 2026 MES sample (about 3 minutes)
 python -m mesone.pipeline.run_cycle --dataset hf_es --cycle 002   # 2020–2024 ES proxy (about 8 minutes)
+python -m mesone.pipeline.run_adaptive                # cycle 003 learner on NQ 2015–2021 and ES (about 4 minutes)
 python -m mesone.dashboard.build reports/dashboard_data.json reports/dashboard.html
 ```
 
@@ -43,12 +45,13 @@ mesone/strategies   six transparent rule-based baselines
 mesone/risk         independent risk engine (integer contracts, daily/weekly limits, drawdown halt)
 mesone/memory       SQLite store: decisions frozen before outcomes, hash-chained audit log
 mesone/models       trade-quality models, walk-forward validation, drift monitoring
+mesone/learning     research only: bracket shapes and the praised-and-scolded adaptive learner
 mesone/evaluation   metrics, statistics, champion registry and the 15 promotion rules
 mesone/research     Monte Carlo account simulation, $10k-to-$500k challenge
 mesone/audit        independent replay auditor (shares no code with the simulator)
 mesone/knowledge    vault indexer and note writer
 mesone/ingestion    offline economic calendar (FOMC dates)
-mesone/pipeline     the cycle runner
+mesone/pipeline     the cycle runners (run_cycle, run_adaptive)
 mesone/dashboard    static dashboard generator
 ```
 

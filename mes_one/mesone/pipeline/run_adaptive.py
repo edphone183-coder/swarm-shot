@@ -19,7 +19,7 @@ from mesone.audit import audit_backtest
 from mesone.core.simulator import simulate_trade
 from mesone.core.types import Trade
 from mesone.evaluation import stationary_bootstrap_ci
-from mesone.evaluation.stats import wilson_interval
+from mesone.evaluation.stats import stationary_bootstrap_indices, wilson_interval
 from mesone.learning import GEOMETRIES, AdaptiveLearner, CandidateTable, LearnerConfig, build_candidate_table
 from mesone.learning.geometry import config_for, shaped
 from mesone.pipeline.context import build_context, standard_profile
@@ -88,6 +88,36 @@ def evaluate(t: CandidateTable, rows: np.ndarray, geoms: np.ndarray, eval_days: 
         "by_year": by_year,
     })
     return out
+
+
+def _per_day(t: CandidateTable, rows, geoms, eval_days, field: str) -> tuple[np.ndarray, np.ndarray]:
+    """Per evaluated day: (sum of `field` over the chosen trades, number of chosen trades)."""
+    tot = np.zeros(len(eval_days)); cnt = np.zeros(len(eval_days))
+    if len(rows):
+        idx = np.searchsorted(eval_days, t.day[rows])
+        np.add.at(tot, idx, getattr(t, field)[rows, geoms]); np.add.at(cnt, idx, 1.0)
+    return tot, cnt
+
+
+def paired_intervals(t: CandidateTable, a, b, eval_days, n_boot: int = 4000, mean_block: float = 3.0,
+                     seed: int = 11) -> dict:
+    """Run A minus run B with the SAME resampled days for both (day-block stationary bootstrap):
+    pre-cost ticks per trade, and net USD per day. `a`, `b` are (rows, geoms)."""
+    pa, na = _per_day(t, a[0], a[1], eval_days, "pre_ticks"); pb, nb = _per_day(t, b[0], b[1], eval_days, "pre_ticks")
+    ca, _ = _per_day(t, a[0], a[1], eval_days, "net_cents"); cb, _ = _per_day(t, b[0], b[1], eval_days, "net_cents")
+    if na.sum() == 0 or nb.sum() == 0:
+        return {"note": "one of the runs took no trades"}
+    ix = stationary_bootstrap_indices(len(eval_days), n_boot, mean_block, np.random.default_rng(seed))
+    with np.errstate(invalid="ignore", divide="ignore"):
+        per_trade = pa[ix].sum(1) / na[ix].sum(1) - pb[ix].sum(1) / nb[ix].sum(1)
+    per_trade = per_trade[np.isfinite(per_trade)]
+    daily = ((ca - cb) / 100.0)[ix].mean(1)
+    return {"pre_cost_ticks_per_trade_difference": {"estimate": float(pa.sum() / na.sum() - pb.sum() / nb.sum()),
+                                                    "lo": float(np.percentile(per_trade, 2.5)),
+                                                    "hi": float(np.percentile(per_trade, 97.5))},
+            "net_usd_per_day_difference": {"estimate": float((ca - cb).mean() / 100.0),
+                                           "lo": float(np.percentile(daily, 2.5)), "hi": float(np.percentile(daily, 97.5))},
+            "method": f"day-block stationary bootstrap, {n_boot} resamples, mean block {mean_block} days, same days for both runs"}
 
 
 def always_take(t: CandidateTable, g: int, first_row: int) -> tuple[np.ndarray, np.ndarray]:
@@ -183,10 +213,11 @@ def run_context(name: str, ctx, label: str, t0: float | None = None) -> dict:
         r_, g_ = always_take(table, g, first_row)
         benchmarks[f"always_{geom.name}"] = evaluate(table, r_, g_, eval_days, tick_usd, mean_pre)
 
-    runs, audits, extras = {}, {}, {}
+    runs, audits, extras, taken = {}, {}, {}, {}
     for run_name, cfg in RUNS.items():
         t1 = time.time()
         res = AdaptiveLearner(table, cfg).run()
+        taken[run_name] = (res.taken_row, res.taken_geom)
         ev = evaluate(table, res.taken_row, res.taken_geom, eval_days, tick_usd, mean_pre)
         ev["mean_predicted_win_chance"] = round(float(res.taken_p.mean()), 4) if len(res.taken_p) else None
         ev["praise"] = {"count": res.praise_count, "total_r": round(res.praise_total_r, 2)}
@@ -212,7 +243,11 @@ def run_context(name: str, ctx, label: str, t0: float | None = None) -> dict:
         "L3_V1_pre_cost_selection_interval_above_zero": bool(
             v1["trades"] > 0 and (v1["selection_effect_pre_cost_ticks_per_day"]["lo"] or -1) > 0),
         "L4_pre_cost_ticks_per_trade": {"V1_with_features": v1.get("pre_cost_ticks_per_trade"),
-                                        "V4_shape_only": v4.get("pre_cost_ticks_per_trade")},
+                                        "V4_shape_only": v4.get("pre_cost_ticks_per_trade"),
+                                        "V1_minus_V4": paired_intervals(table, taken["V1_profit_first"],
+                                                                        taken["V4_profit_first_shape_only"], eval_days)},
+        "L5_scolding_V1_minus_V2": paired_intervals(table, taken["V1_profit_first"],
+                                                    taken["V2_profit_first_no_scolding"], eval_days),
         "L5_scolding": {k: {m: runs[k].get(m) for m in ("trades", "net_usd", "max_drawdown_usd", "win_rate")}
                         for k in ("V1_profit_first", "V2_profit_first_no_scolding")},
     }

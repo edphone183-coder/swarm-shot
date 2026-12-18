@@ -1,11 +1,13 @@
 # PROJECT STATE — MES One
 
-Last updated: 2026-12-18, end of cycle 002.
+Last updated: 2026-12-18, end of cycle 003.
 
 ## Current project status
 
-The research platform is built, tested and independently audited. Two research cycles have been run.
-**No trading edge has been found.** Six rule-based intraday strategies lost money after costs on 58 days of 2026
+The research platform is built, tested and independently audited. Three research cycles have been run.
+**No trading edge has been found.** Cycle 003 added a learner that is praised for gains and scolded for losses.
+It reached a 73% win rate on two datasets and lost money on both, because its wins averaged $24 and its losses $87.
+In cycles 001 and 002, six rule-based intraday strategies lost money after costs on 58 days of 2026
 MES data (cycle 001) and again, unchanged, on 318 days of 2020–2024 ES data (cycle 002). Before costs they earn
 almost exactly nothing.
 
@@ -29,7 +31,7 @@ None.
 ## Experimental challengers
 
 None qualifies. Cycle 002 registered a second NO-TRADE version (new dataset hash) as a challenger; the champion
-record was left untouched.
+record was left untouched. The cycle 003 learner failed its pre-registered success test and was not submitted.
 
 ## Historical performance (standard profile: $7 round trip, one-bar delay, one contract)
 
@@ -60,7 +62,17 @@ Cycle 002, ES 2020–2024 prices with MES economics, a proxy (research 191 days 
 The cycle 002 one-contract research book lost more than the whole $10,000 starting balance. That is a bankruptcy
 of the unsized book and is recorded as one.
 
-Official 120,000-trade win rate: **PRELIMINARY RESULTS — INSUFFICIENT SAMPLE SIZE.**
+**Cycle 003 learner (one contract, $7, one-bar delay; full tables in `reports/cycle_003/REPORT.md`):**
+
+| Run | NQ 2015–2021 (MNQ economics) | ES 2020–2024 (MES economics) |
+|---|---|---|
+| V1 profit-first, scold ×2 (primary) | 3,009 trades, 52.4% wins, −$20,691.50 | 896 trades, 38.7%, −$6,363.25 |
+| V3 win-rate-first, scold ×2 | 3,645 trades, 73.4% wins, −$19,645.50 | 1,168 trades, 72.5%, −$6,877.25 |
+
+All five NQ runs lost more than the $10,000 starting balance (bankruptcies of the unsized book).
+
+Official 120,000-trade win rate: **PRELIMINARY RESULTS — INSUFFICIENT SAMPLE SIZE.** The largest single run has
+4,813 trades across both streams.
 
 ## Verified results
 
@@ -89,6 +101,7 @@ Not verified:
 |---|---|---|
 | `data/raw/topstepx_github/` | MES and ES CSVs, 2026-01-20 to 2026-04-15 | No. See `PROVENANCE.md` there |
 | `data/raw/hf_es_continuous_1m/` | ES one-minute parquet, 2020-11-17 to 2024-07-19 | No. See `PROVENANCE.md` there |
+| `data/raw/hf_nq_1min/` | NQ one-minute parquet by year, 2015-01-01 to 2025-07-25 (MIT licence) | No. `PROVENANCE.md` and `SHA256SUMS` are |
 | `data/manifests/topstepx_github.json` | file hashes and row counts | Yes |
 | `data/economic/fomc_meetings.csv` | 63 FOMC meetings 2019–2026 | Yes |
 | `data/processed/memory.sqlite` | trades, decisions, experiments, audit chain (latest cycle) | No |
@@ -99,8 +112,10 @@ Not verified:
 |---|---|
 | MES 2026, research and holdout | Seen. Spent. |
 | ES 2020-11-18 to 2023-02-17 (191 days) | Seen. Open for development work. |
-| ES 2023-02-22 to 2024-02-12 (127 days) | Seen once for the six baseline strategies. Not yet used to select anything. |
+| ES 2023-02-22 to 2024-02-12 (127 days) | Seen. Used by the cycle 003 learner stream. Spent. |
+| NQ 2015–2021 (1,726 days) | Seen in cycle 003. Open for development work. |
 | **ES 2024-02-13 to 2024-07-19 (106 days)** | **Sealed. Never loaded. Reserved for one final validation.** |
+| **NQ 2022-01 to 2025-07** | **Sealed. Downloaded, never loaded. `run_adaptive.py` loads 2015–2021 only.** |
 
 The loader (`mesone/data/hf_es.py`) does not return the sealed days unless `include_sealed=True` is passed. Nothing
 in the pipeline passes it. Opening the vault is a one-time, pre-registered event.
@@ -112,11 +127,15 @@ in the pipeline passes it. Opening the vault is a one-time, pre-registered event
 3. The risk engine sizes the trade in whole contracts, or refuses it.
 4. The simulator fills at the next bar open (plus delay) with conservative rules.
 5. An optional trade-quality model can gate signals. It is off: it has no market skill (see D12).
+6. Research only (`mesone/learning/`): an adaptive learner chooses among six bracket shapes per signal, learns
+   after each day, is praised for gains and scolded for losses, and benches losing combinations. It is not part
+   of the protected model.
 
 ## Completed research
 
 - Cycle 001: `reports/cycle_001/REPORT.md`.
 - Cycle 002: `reports/cycle_002/REPORT.md`.
+- Cycle 003: `reports/cycle_003/REPORT.md`.
 - Full log: `RESEARCH_HISTORY.md`.
 
 ## Rejected hypotheses
@@ -130,6 +149,8 @@ in the pipeline passes it. Opening the vault is a one-time, pre-registered event
 - Gating improves results (H6, R5): the registered test passed in cycle 002 and the effect was shown to be cost
   geometry, not prediction.
 - Trend-filter benefit (H2) and monotone delay decay (H3): inconclusive.
+- A praised-and-scolded learner is profitable (L2) or picks better than chance (L3): rejected on two datasets.
+- Supported: a 70%+ win rate is reachable by bracket choice alone (L1). It does not pay (D15, D16).
 
 ## Existing software modules
 
@@ -152,9 +173,8 @@ See `KNOWN_WEAKNESSES.md` (ranked, with a cycle 002 update).
 1. **Drawdown baseline for the first trading champion.** NO-TRADE has zero drawdown and promotion rules 4 and 5
    forbid any increase, so as written no trading system can replace it. A natural choice is the risk engine's 10%
    halt ($1,000 on $10,000). The rules have not been relaxed.
-2. **May research explore reward-to-risk below 3:1?** The 3:1-after-costs rule puts targets 4 to 6 times the stop
-   away, and the prior system's 58% win rate came with a realised payoff near 1.4. The rule has not been changed
-   and no sub-3:1 trade has been simulated. This asks only whether such research is wanted.
+2. **Reward-to-risk below 3:1: answered.** The owner asked for the highest possible win rate, and cycle 003
+   researched lower shapes in `mesone/learning/`. The default 3:1 profile is unchanged.
 3. **Data licensing.** Both datasets are public mirrors with no stated licence. They are used privately and are
    not committed. The owner may prefer to replace them with data they hold rights to.
 
@@ -169,10 +189,12 @@ See `KNOWN_WEAKNESSES.md` (ranked, with a cycle 002 update).
 
 ## Next research objectives
 
-1. Do not tune the six baselines further. Two datasets agree they have no edge before costs.
-2. Design setups around wide stops, where costs are a small share of risk (D14).
-3. Test whether anything predicts direction before costs at all, measured in ticks, on the open research data.
-4. Validate any survivor once on the 127-day holdout and, only if it passes, once on the sealed vault.
+1. Do not tune the six baselines, their brackets or the learner's settings further. Three datasets agree the
+   entries have no edge before costs, and no bracket or learning rule changes that.
+2. Test the owner's own bot inside this harness once its rules and data are supplied.
+3. Try setups that trade far less often for much larger moves, so $7 is a small share of each trade.
+4. Verify real micro-contract costs; the $7 standard is 14 ticks on MNQ.
+5. Validate any survivor once on a sealed vault (NQ 2022–2025 or ES 2024), pre-registered.
 
 ## Exact commands for continuing
 
@@ -184,6 +206,7 @@ python -m mesone.pipeline.run_cycle --dataset topstepx --cycle 001      # MES 20
 python -m mesone.pipeline.run_cycle --dataset hf_es --cycle 002         # ES 2020–2024, sealed vault excluded
 python -m mesone.pipeline.replication_verdicts reports/cycle_002/results_full.json
 python -m research.exploratory.cycle_002_gate_attribution
+python -m mesone.pipeline.run_adaptive                                  # cycle 003 learner, NQ 2015–2021 and ES (about 4 minutes)
 python -m mesone.dashboard.build reports/dashboard_data.json reports/dashboard.html
 ```
 

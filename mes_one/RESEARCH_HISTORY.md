@@ -219,3 +219,53 @@ NO-TRADE retained. No challenger qualified.
 - The sealed vault has not been loaded by any code path.
 - Data hosts: Yahoo Finance returned "too many requests" to an honestly labelled client and Stooq reset the
   connection. Neither was pursued. No browser impersonation or other workaround was used.
+
+## Cycle 003 — 2026-12-18 — "Can a learner that is praised and scolded reach a high win rate, and does it pay?"
+
+Pre-registration: `research/PREREGISTRATION_cycle_003.md` (commit `398c81d`, before the run).
+Report: `reports/cycle_003/REPORT.md`. Raw figures: `reports/cycle_003/results.json`.
+
+Owner's request: get as close as possible to a 75% win rate, and make the bot learn from every mistake by being
+scolded for losses and praised for gains. The owner also approved research below 3:1 reward-to-risk.
+
+Data: NQ one-minute 2015–2021 with MNQ economics (1,726 days, 1,663 evaluated) and the unsealed ES file with MES
+economics (319 days, 259 evaluated, fresh learner). NQ 2022–2025 and ES 2024-02-13 onward stayed sealed.
+
+### Experiment 18 — the same signals under six brackets (no learning)
+Win rate from 23.5% to 69.3% on NQ and from 20.5% to 70.4% on ES. All twelve books lost, from −$9,462.00 to
+−$83,944.50.
+
+### Experiment 19 — the adaptive learner, five variants
+
+| Run | NQ trades | NQ win rate | NQ net | ES trades | ES win rate | ES net |
+|---|---|---|---|---|---|---|
+| V1 profit-first, scold ×2 (primary) | 3,009 | 52.4% | −$20,691.50 | 896 | 38.7% | −$6,363.25 |
+| V2 profit-first, no extra scolding | 3,353 | 49.6% | −$29,039.00 | 986 | 36.6% | −$7,399.50 |
+| V3 win-rate-first, scold ×2 | 3,645 | 73.4% | −$19,645.50 | 1,168 | 72.5% | −$6,877.25 |
+| V4 profit-first, shape only | 1,655 | 55.8% | −$16,267.00 | 342 | 29.5% | −$3,530.25 |
+| V5 win-rate-first, no benching | 5,542 | 73.3% | −$37,691.50 | 1,589 | 72.9% | −$10,130.50 |
+
+### Experiment 20 — the registered tests
+- L1 (70% wins on 1,000+ trades): supported on both streams, as predicted.
+- L2 (V1 daily profit above zero): not supported. −$12.44/day (−17.67 to −7.15) NQ; −$24.57 (−37.56 to −11.97) ES.
+- L3 (V1 beats same-shape random picks before costs): not supported. −0.4 ticks/day (−10.5 to +10.1) NQ;
+  −0.5 (−10.1 to +9.5) ES.
+- L4 (features, V1 minus V4, pre-cost ticks per trade): +5.9 (−3.3 to +15.6) NQ; +2.6 (−4.3 to +9.8) ES.
+- L5 (scolding, V1 minus V2, net per day): +$5.02 (+0.92 to +9.19) NQ; +$4.00 (−5.50 to +13.43) ES.
+- L6: L1 replicated; L2 and L3 failed on both. **Outcome: no edge.**
+
+### Champion decision
+
+NO-TRADE retained. The learner was not submitted as a challenger.
+
+### Deviations and disclosures
+
+- The first run omitted the interval registered for L4. It was added, with an unregistered interval for L5, and
+  the run was repeated. All earlier figures were identical.
+- The commit preceded the run; the push landed during the minute the run started (two attempts failed on a
+  temporary server error).
+- One timing run on 3,000 NQ signals preceded registration and is disclosed in the pre-registration.
+- The 127 ES days held out in cycle 002 were used here and are no longer unseen.
+- All five NQ runs lost more than the $10,000 starting balance with one unsized contract. Recorded as bankruptcies.
+- Independent audit of all 8,718 V1 and V3 trades: 0 failures, 0 mismatches, 387 heuristic warnings.
+
