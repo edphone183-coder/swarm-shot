@@ -1,5 +1,22 @@
 # Changelog
 
+## cycle-002 — 2026-12-18
+
+Replication of cycle 001 on unseen 2020–2024 data. No strategy, feature, fill rule or risk rule changed.
+
+### Added
+- `mesone/data/hf_es.py`: loader for the ES one-minute parquet with exact roll and data-hole exclusions from
+  contract identifiers, and a sealed vault (last 25% of tradable days) that it does not return.
+- `--dataset` and `--cycle` options on the cycle runner; each cycle keeps its own `dashboard_data.json`.
+- `mesone/pipeline/replication_verdicts.py`: verdict logic for the cycle 002 hypotheses, committed before the run.
+- `ModelRegistry.bootstrap_no_trade_champion`: records NO-TRADE with true zeros and an undefined payoff.
+- `research/exploratory/cycle_002_gate_attribution.py`: exploratory check of the gate result.
+- A note in the cycle output when a one-contract book loses more than the starting balance.
+
+### Changed
+- `build_context` accepts exclusions supplied by the data source in place of the price-gap roll heuristic.
+- Hypothesis evidence strings are rounded.
+
 ## cycle-001 — 2026-12-18
 
 First version. Everything was written from scratch in this cycle; there is no earlier code.

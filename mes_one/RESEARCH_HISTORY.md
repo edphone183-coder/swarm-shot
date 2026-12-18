@@ -130,3 +130,92 @@ Pre-registered rule applied: **NO-TRADE**. Recorded in `checkpoints/model_regist
   made before the first complete run.
 - The pre-registration listed days "with full RTH coverage" as tradable. The first session after the contract roll
   was also excluded; this was decided from the data-quality report before any backtest.
+
+---
+
+## Cycle 002 — 2026-12-18 — "Does cycle 001's no-edge result hold on seven times the data?"
+
+**Pre-registration:** `research/PREREGISTRATION_cycle_002.md`, committed and pushed (`13daf40`) before any
+strategy or model was run on the new data. The verdict logic (`mesone/pipeline/replication_verdicts.py`) was
+committed with it.
+
+**Data:** ES one-minute bars from a Hugging Face mirror, 2020-11-17 to 2024-07-19, evaluated with MES economics
+as a proxy. Found after the owner approved access to additional data hosts. 425 tradable days.
+
+**Split:** research 191 days (2020-11-18 to 2023-02-17), embargo 1, holdout 127 days (2023-02-22 to 2024-02-12),
+**sealed vault 106 days (2024-02-13 to 2024-07-19), not loaded.**
+
+**Procedure:** cycle 001's runner, unchanged apart from the data source.
+
+### Experiment 11 — the six frozen strategies on new data
+
+Research (trades / wins / net): trend_retest 937 / 183 / −$7,246.50; retest_plain 1,195 / 232 / −$9,321.25;
+orb 190 / 71 / −$653.75; vwap_reversion 411 / 48 / −$5,097.00; failed_breakout 816 / 148 / −$8,397.00;
+trend_pullback 544 / 127 / −$3,188.00; combined 1,364 / 288 / −$12,234.25.
+
+Holdout: trend_retest 597 / 112 / −$5,191.50; retest_plain 741 / 143 / −$5,302.00; orb 167 / 44 / −$1,466.50;
+vwap_reversion 236 / 42 / −$1,282.00; failed_breakout 524 / 105 / −$2,523.00; trend_pullback 370 / 86 / −$2,507.50;
+combined 873 / 179 / −$5,962.25.
+
+**Outcome: failed, on both parts (R1 not supported).** The combined one-contract research book lost more than the
+$10,000 starting balance.
+
+### Experiment 12 — cost and delay matrix (research, combined book)
+
+| Round-trip cost | No delay | One-bar delay | Two-bar delay |
+|---|---|---|---|
+| $4.50 | −$9,763.50 (1,743 trades) | −$9,291.50 (1,427) | −$7,905.00 (1,210) |
+| $7.00 | −$13,602.75 (1,617) | −$12,234.25 (1,364) | −$10,769.00 (1,167) |
+| $12.00 | −$20,476.00 (1,503) | −$16,868.25 (1,261) | −$14,408.00 (1,079) |
+
+**Outcome:** negative in all nine cells. Cycle 001's zero-delay opening-range profit did not recur (−$174.25).
+
+### Experiment 13 — skill before costs and against a random walk
+
+Before costs, per day: research −11.3 ticks (interval −30.8 to +7.4); holdout +0.9 (−14.2 to +16.8).
+Target rate: research 13.5% against 18.3% (z = −4.65); holdout 13.7% against 17.4% (z = −2.83).
+`trend_pullback` before costs: +2.6 ticks a day (−7.9 to +13.4).
+
+**Outcome: no skill (R2, R3 not supported).** The negative z-scores are partly mechanical (D13).
+
+### Experiment 14 — trade-quality model, five times the training data
+
+5,220 examples, 4,890 scored out of fold. Logistic: AUC 0.537 (0.510 to 0.564), Brier skill −0.004.
+Gradient boosting: AUC 0.543 (0.519 to 0.569), Brier skill −0.001.
+
+**Outcome: failed as registered (R4 not supported)**: ranking is detectably better than chance, calibration is
+worse than a constant forecast.
+
+### Experiment 15 — the gate
+
+Kept 1,177 of 4,890 trades: −173.2R against −1,318.9R ungated. Selection effect +144R, interval +37R to +257R.
+
+**Outcome: passed as registered (R5 supported).**
+
+### Experiment 16 — is the gate result skill or cost geometry? (EXPLORATORY, post hoc)
+
+`research/exploratory/cycle_002_gate_attribution.py`. The gate kept wide stops (31.4 ticks on average against 16.7
+for skipped trades; costs 19% of risk against 29%). In pre-cost ticks the selection effect is +369, interval
+−3,302 to +4,265. Stop and target distance alone give AUC 0.590, better than the model.
+
+**Outcome: the gate result is cost geometry, not prediction.** R5 stays recorded as "supported as registered" with
+this explanation attached. The lesson is D12.
+
+### Experiment 17 — Monte Carlo (resampled, not independent evidence)
+
+One million 252-day paths from the 190 research trades of `orb` (the least bad strategy). Probability of reaching
+$500,000: 0. Probability of ruin: 0. Median ending equity $9,939 from $10,000.
+
+### Champion decision
+
+NO-TRADE retained. No challenger qualified.
+
+### Deviations and disclosures
+
+- The runner was executed twice on this dataset with identical frozen settings. The second run corrected two
+  descriptive data-quality notes copied from cycle 001 that were wrong for this file, summarised the list of
+  excluded days, and added the bankruptcy note. No numerical result changed.
+- Experiment 16 was not pre-registered. It was run because a positive result deserved an attempt to break it.
+- The sealed vault has not been loaded by any code path.
+- Data hosts: Yahoo Finance returned "too many requests" to an honestly labelled client and Stooq reset the
+  connection. Neither was pursued. No browser impersonation or other workaround was used.

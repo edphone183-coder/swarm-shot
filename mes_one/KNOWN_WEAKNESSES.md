@@ -28,3 +28,27 @@
 13. **Dashboard is a static generated page**, not a live application with start/pause controls or a FastAPI backend.
 14. **Vault facts rest on search extracts.** cmegroup.com and federalreserve.gov could not be fetched directly;
     26 lines are flagged UNVERIFIED inside the notes.
+
+
+---
+
+## Update after cycle 002 (2026-12-18)
+
+Changes to the ranking above:
+
+- **Item 1 (no demonstrated edge) is now firmer.** The result replicated on 318 further days. The strategy family
+  tested earns nothing before costs. This is the dominant weakness and no amount of engineering around it helps.
+- **Item 2 (too little data) is partly relieved.** 425 tradable days of ES one-minute data are now available, 106
+  of them sealed. It is still one unverified source with patchy coverage, and it is ES, not MES.
+- **New: the 3:1-after-costs rule is a structural handicap.** It pushes targets 4 to 6 times the stop away and
+  makes fixed costs a large share of risk on tight stops (`DISCOVERIES.md`, D1 and D14). The rule is the owner's and
+  has not been changed. Whether research may explore lower reward-to-risk is an open question for the owner.
+- **New: results on the 2020–2024 file are a proxy.** ES prices with MES economics. MES spreads and fills are not
+  modelled separately.
+- **New: the random-walk target benchmark is biased** for time-limited trades (D13) and needs a horizon-aware
+  replacement.
+- **New: the trade-quality model's validation must include a cost-free measure** (D12). The existing gate test is
+  correct as written but can be satisfied by stop-width selection alone.
+- **New: Yahoo Finance and Stooq could not be used.** Yahoo refuses automated clients; Stooq reset the connection.
+  No workaround was attempted.
+- The runner's descriptive text still assumes two datasets by name; adding a third needs a small edit.

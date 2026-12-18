@@ -643,11 +643,27 @@ def main(argv=None) -> int:
     # ---- 15. write outputs ---------------------------------------------------------------------------------
     store.audit_append({"event": "cycle_end", "champion": champ_name, "unique_trades": uniq_trades})
     chain_ok = bool(store.audit_verify())
-    dq_flags = [f"{len(ctx.excluded_days)} trading days excluded: " +
-                "; ".join(f"{fmt(d)} ({why})" for d, why in sorted(ctx.excluded_days.items())),
-                "Third-party file of stated TopstepX origin; no licence; not an official CME feed.",
-                "Unadjusted continuous front-month series with a contract roll in the 13–15 March 2026 weekend break; "
-                "positions are flat across every break, but multi-day price levels just after the roll are distorted."]
+    if args.dataset == "hf_es":
+        from collections import Counter as _Counter
+        why_counts = _Counter(w.split(" (")[0] for w in ctx.excluded_days.values())
+        dq_flags = [f"{len(ctx.excluded_days)} trading days excluded: " +
+                    "; ".join(f"{n} × {w}" for w, n in why_counts.most_common()) +
+                    ". The full list is in results_full.json.",
+                    "Third-party file from a Hugging Face mirror; original vendor unknown; no licence; "
+                    "not an official CME feed.",
+                    "ES prices evaluated with MES contract economics: a proxy, not MES fills.",
+                    "Coverage is patchy: whole weeks and months are missing. Contract rolls are identified "
+                    "exactly from the file's contract identifiers.",
+                    sealed_note]
+    else:
+        dq_flags = [f"{len(ctx.excluded_days)} trading days excluded: " +
+                    "; ".join(f"{fmt(d)} ({why})" for d, why in sorted(ctx.excluded_days.items())),
+                    "Third-party file of stated TopstepX origin; no licence; not an official CME feed.",
+                    "Unadjusted continuous front-month series with a contract roll in the 13–15 March 2026 weekend break; "
+                    "positions are flat across every break, but multi-day price levels just after the roll are distorted."]
+    if research_metrics["all_combined"]["pnl"]["net_usd"] <= -10000.0:
+        notes.append("Run at one contract with no risk engine, the combined research book lost more than the entire "
+                     "$10,000 starting balance. An account traded this way would have been wiped out.")
     data_block = {"symbol": "MES", "source": bars.source, "provenance_note": provenance_note or "Third-party, unverified (GitHub mirror of "
                   "TopstepX/ProjectX data). Preliminary evidence only.", "first": fmt(ctx.tradable_days[0]),
                   "last": fmt(ctx.tradable_days[-1]), "trading_days": len(ctx.tradable_days), "bars": len(bars),

@@ -14,6 +14,12 @@
       "seq": 2,
       "ts": 1797621069.3832767,
       "version_id": "968ded4fb6b728e9b4f0faaae2cf5102b4d95587f523ac5df5fff34051ffd2bf"
+    },
+    {
+      "event": "register",
+      "seq": 3,
+      "ts": 1797622122.5523968,
+      "version_id": "a34a77ec5e469d29e1c48814f109f1a614ed442fead95de5b45d24af007fde62"
     }
   ],
   "pareto_frontier": [],
@@ -52,6 +58,22 @@
       "rejections": [],
       "status": "champion",
       "version_id": "968ded4fb6b728e9b4f0faaae2cf5102b4d95587f523ac5df5fff34051ffd2bf"
+    },
+    "a34a77ec5e469d29e1c48814f109f1a614ed442fead95de5b45d24af007fde62": {
+      "code_version": "cycle-002",
+      "config": {
+        "gate": false,
+        "min_rr": 3.0,
+        "profile": "c700_d1",
+        "strategy": "NO-TRADE"
+      },
+      "dataset_hash": "703399eee816adf3861ee3b77b4f05db9a7f918f783893c07e37da21cb228398",
+      "notes": "cycle 001 pre-registered champion rule -> NO-TRADE",
+      "promotion": null,
+      "provisional": false,
+      "rejections": [],
+      "status": "challenger",
+      "version_id": "a34a77ec5e469d29e1c48814f109f1a614ed442fead95de5b45d24af007fde62"
     }
   }
 }

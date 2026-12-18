@@ -60,3 +60,39 @@ distinguishable from zero. Any filter looks good on a losing strategy — that c
 The source stamps bar OPEN times (proved by rebuilding minutes from seconds: 99.67% exact match). The series rolls
 from the March to the June contract over the 13–15 March weekend, producing a false +36-point "gap" (true move
 about −13.5 points). MES and ES minute returns correlate 0.986, supporting the data's genuineness.
+
+---
+
+# Cycle 002 (2026-12-18) — ES 2020–2024 proxy data
+
+## D10 — The no-edge result replicates on seven times the data (measured)
+All six frozen strategies lost money after costs on 191 research days and again on 127 holdout days
+(`reports/cycle_002/REPORT.md`). The two that looked near break-even in cycle 001 were noise: `trend_pullback`
+went from −$19.50 / +$143.50 (168 trades) to −$3,188.00 / −$2,507.50 (914 trades); `orb` from +$368.75 on holdout
+to −$653.75 / −$1,466.50. **Do not spend further cycles tuning this strategy family.**
+
+## D11 — Before costs these entries earn almost exactly nothing (measured)
+4,890 independently simulated candidate trades averaged −0.05 ticks before costs. The combined one-position book's
+daily profit before costs has an interval of −30.8 to +7.4 ticks (research) and −14.2 to +16.8 (holdout). The
+signals are neither good nor bad; the loss is the cost of trading. A strategy family with zero edge before costs
+cannot be rescued by filtering, sizing or exits.
+
+## D12 — A gate scored in R can "work" by preferring wide stops (measured, exploratory)
+The pre-registered gate test passed (selection effect +37R to +257R). The follow-up
+(`reports/cycle_002/gate_attribution.json`) showed the gate kept trades with stops of 31.4 ticks on average and
+skipped trades with 16.7. Costs are 19% of risk for the first group and 29% for the second, so mean R improves
+with no prediction at all. In pre-cost ticks the selection effect is +369 with an interval of −3,302 to +4,265.
+Stop and target distance alone give AUC 0.590 against the model's 0.537.
+**Rule for future cycles: test any model or filter in pre-cost ticks (or dollars at fixed size) as well as in R,
+and always compare its AUC with the geometry-only baseline risk ÷ (risk + reward).**
+
+## D13 — The random-walk target benchmark is biased against time-limited trades (reasoning)
+The benchmark risk ÷ (risk + reward) assumes a trade runs until it hits one level. Trades closed at 15:55 ET or
+after 240 bars cannot reach their target, so observed target rates sit below the benchmark even with no "anti-skill".
+Cycle 002's z-scores of −4.65 and −2.83 overstate the shortfall. Pre-cost profit is the unbiased skill test.
+A horizon-aware benchmark (simulated random walks with the same time limits) should replace the formula.
+
+## D14 — Fixed costs are a handicap that scales with how tight the stop is (arithmetic)
+With $7 costs a no-skill MES trade loses costs ÷ net risk on average: 41% of risk with a 2-point stop, 26% at
+4 points, 15% at 8 points, 9% at 15 points. Any future strategy should be designed around stops wide enough that
+costs are a small share of risk, with position size reduced to keep dollar risk constant.

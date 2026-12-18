@@ -1,0 +1,99 @@
+{
+ "label": "EXPLORATORY, POST HOC. Research set of cycle 002 only. Not a pre-registered result.",
+ "tested_all": {
+  "n": 4890,
+  "mean_risk_ticks": 20.259100204498978,
+  "mean_cost_share_of_risk": 0.26739361454944965,
+  "win_rate": 0.20408997955010225,
+  "no_skill_win_rate": 0.18054397295110083,
+  "mean_r_net": -0.2697040629951656,
+  "mean_pre_cost_ticks": -0.04621676891615542,
+  "mean_pre_cost_r_gross": -0.010184674210959367,
+  "strategy_mix": {
+   "retest_plain": 2241,
+   "failed_breakout": 1219,
+   "trend_pullback": 820,
+   "vwap_reversion": 437,
+   "orb": 173
+  }
+ },
+ "gate_kept": {
+  "n": 1177,
+  "mean_risk_ticks": 31.368734069668648,
+  "mean_cost_share_of_risk": 0.190202852629508,
+  "win_rate": 0.2497875955819881,
+  "no_skill_win_rate": 0.20107149768907617,
+  "mean_r_net": -0.14713612794505757,
+  "mean_pre_cost_ticks": 0.2676295666949873,
+  "mean_pre_cost_r_gross": 0.061108304950685255,
+  "strategy_mix": {
+   "retest_plain": 461,
+   "trend_pullback": 376,
+   "failed_breakout": 191,
+   "orb": 117,
+   "vwap_reversion": 32
+  }
+ },
+ "gate_skipped": {
+  "n": 3713,
+  "mean_risk_ticks": 16.73740910315109,
+  "mean_cost_share_of_risk": 0.2918626495022563,
+  "win_rate": 0.18960409372475087,
+  "no_skill_win_rate": 0.1740368637088178,
+  "mean_r_net": -0.30855740518584085,
+  "mean_pre_cost_ticks": -0.1457042822515486,
+  "mean_pre_cost_r_gross": -0.032784145386088835,
+  "strategy_mix": {
+   "retest_plain": 1780,
+   "failed_breakout": 1028,
+   "trend_pullback": 444,
+   "vwap_reversion": 405,
+   "orb": 56
+  }
+ },
+ "selection_effect": {
+  "net_R (the pre-registered measure)": {
+   "point": 144.26245955397718,
+   "lo": 42.43235790421759,
+   "hi": 258.1392887183627
+  },
+  "pre_cost_ticks": {
+   "point": 369.3971370143149,
+   "lo": -3301.896756345177,
+   "hi": 4265.165124981608
+  },
+  "pre_cost_R_gross": {
+   "point": 83.91183647325572,
+   "lo": -47.3640303543879,
+   "hi": 230.44143212018002
+  }
+ },
+ "auc": {
+  "model_oof": 0.5368007340477461,
+  "geometry_only (no-skill win chance from stop and target distance)": 0.5901278404702519,
+  "stop_distance_only": 0.5869979939323663,
+  "model_oof_within_strategy": {
+   "failed_breakout": 0.5276939702703894,
+   "orb": 0.5405676605504587,
+   "retest_plain": 0.5107729492736425,
+   "trend_pullback": 0.5395108810562337,
+   "vwap_reversion": 0.4899224806201551
+  },
+  "n_within_strategy": {
+   "failed_breakout": 1219,
+   "orb": 173,
+   "retest_plain": 2241,
+   "trend_pullback": 820,
+   "vwap_reversion": 437
+  }
+ },
+ "rank_correlation_of_model_score_with": {
+  "stop_distance": 0.3971877578747799,
+  "no_skill_win_chance": 0.395685960289083
+ },
+ "gate_kept_pre_cost_ticks_per_day": {
+  "mean": 1.7897727272727273,
+  "lo": -28.490767045454536,
+  "hi": 32.08053977272728
+ }
+}

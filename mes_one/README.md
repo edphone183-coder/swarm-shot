@@ -3,15 +3,16 @@
 A simulation-only research system for Micro E-mini S&P 500 (MES) futures, written from scratch in Python.
 It never connects to a broker, never places orders and has no code path that could.
 
-**Current result (cycle 001): no trading edge has been found. The protected champion is NO-TRADE.**
-All figures are preliminary: the sample is tiny against the 120,000-trade standard the project sets itself.
+**Current result (cycles 001 and 002): no trading edge has been found. The protected champion is NO-TRADE.**
+Six rule-based strategies lost money after costs on 58 days of 2026 data and again, unchanged, on 318 days of
+2020–2024 data. All figures are preliminary against the 120,000-trade standard the project sets itself.
 
 ## Start here
 
 | To do this | Read or run |
 |---|---|
 | Understand where the project stands | `PROJECT_STATE.md` |
-| Read the cycle 001 report | `reports/cycle_001/REPORT.md` |
+| Read the latest report | `reports/cycle_002/REPORT.md` (and `reports/cycle_001/REPORT.md`) |
 | See the dashboard | open `reports/dashboard.html` in a browser |
 | See what is weak or missing | `KNOWN_WEAKNESSES.md` |
 | See what was learned | `DISCOVERIES.md`, `RESEARCH_HISTORY.md` |
@@ -23,12 +24,13 @@ All figures are preliminary: the sample is tiny against the 120,000-trade standa
 cd mes_one
 pip install -r requirements.txt
 python -m pytest -q                                   # full test suite
-python -m mesone.pipeline.run_cycle                   # full research cycle (about 3 minutes)
+python -m mesone.pipeline.run_cycle                   # cycle 001 on the 2026 MES sample (about 3 minutes)
+python -m mesone.pipeline.run_cycle --dataset hf_es --cycle 002   # 2020–2024 ES proxy (about 8 minutes)
 python -m mesone.dashboard.build reports/dashboard_data.json reports/dashboard.html
 ```
 
 The cycle needs market data in `data/raw/`. Raw third-party data is deliberately not committed; see
-`data/raw/topstepx_github/PROVENANCE.md` for how to fetch the sample used in cycle 001, and
+the `PROVENANCE.md` file in each folder under `data/raw/` for how to fetch the samples used so far, and
 `mesone/data/loaders.py` (`load_ninjatrader_export`) for loading your own NinjaTrader exports.
 
 ## Layout

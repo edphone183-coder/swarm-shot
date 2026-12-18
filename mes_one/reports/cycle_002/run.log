@@ -1,0 +1,49 @@
+Sealed vault not loaded: 106 tradable days from 20240213 to 20240719.
+bars=492529 tradable_days=319 research=191 holdout=127 signals=15903
+research trend_retest: n=937 net=$-7246.5
+research retest_plain: n=1195 net=$-9321.25
+research orb: n=190 net=$-653.75
+research vwap_reversion: n=411 net=$-5097.0
+research failed_breakout: n=816 net=$-8397.0
+research trend_pullback: n=544 net=$-3188.0
+research all_combined: n=1364 net=$-12234.25
+champion: NO-TRADE
+{
+ "champion": "NO-TRADE",
+ "headline": {
+  "label": "NO-TRADE champion on holdout",
+  "split": "holdout",
+  "completed": 0,
+  "wins": 0,
+  "win_rate": null,
+  "wilson": [
+   null,
+   null
+  ],
+  "net": 0.0,
+  "expectancy": null,
+  "profit_factor": null,
+  "payoff": null,
+  "planned_rr": null,
+  "max_dd": 0.0,
+  "marked_dd": 0.0,
+  "official_120k_win_rate": 0.0
+ },
+ "counts": {
+  "unique_market_dates": 319,
+  "unique_signals": 15903,
+  "unique_trades": 6728,
+  "training_examples": 5220,
+  "simulated_scenarios": 252000907,
+  "bootstrap_paths": 1000000,
+  "strategy_profile_evaluations": 66,
+  "expected_max_tstat_from_luck": 2.38
+ },
+ "audit": 0,
+ "tests": "702 passed, 1 xfailed in 88.85s (0:01:28)",
+ "runtime_s": 500.7
+}
+
+real	8m22.010s
+user	8m41.148s
+sys	0m18.692s
