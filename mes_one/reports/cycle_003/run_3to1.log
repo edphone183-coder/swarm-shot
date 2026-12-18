@@ -1,0 +1,11 @@
+[nq] T1_profit_first: trades=448 win_rate=0.22544642857142858 net=$-5038.0
+[nq] T2_win_chance_30: trades=1016 win_rate=0.21358267716535434 net=$-13290.0
+[nq] T3_win_chance_35: trades=500 win_rate=0.234 net=$-6868.5
+[nq] T4_win_chance_40: trades=350 win_rate=0.24571428571428572 net=$-3774.0
+[nq] T5_win_chance_50: trades=76 win_rate=0.25 net=$-971.5
+[es] T1_profit_first: trades=391 win_rate=0.20971867007672634 net=$-4132.0
+[es] T2_win_chance_30: trades=219 win_rate=0.1872146118721461 net=$-2955.5
+[es] T3_win_chance_35: trades=156 win_rate=0.21794871794871795 net=$-1374.5
+[es] T4_win_chance_40: trades=106 win_rate=0.1792452830188679 net=$-1580.75
+[es] T5_win_chance_50: trades=4 win_rate=0.25 net=$-100.5
+wrote /home/user/swarm-shot/mes_one/reports/cycle_003/results_3to1.json

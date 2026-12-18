@@ -71,6 +71,10 @@ of the unsized book and is recorded as one.
 
 All five NQ runs lost more than the $10,000 starting balance (bankruptcies of the unsized book).
 
+**Owner's rule, restated after cycle 003: the bot must trade 3:1.** The 73% runs above are comparisons only.
+Locked to 3:1 (addendum 003b) the learner won 22.5% of 448 NQ trades (−$5,038.00) and 21.0% of 391 ES trades
+(−$4,132.00). Break-even is 25% planned and about 31% realised. Do not present sub-3:1 results as the bot's.
+
 Official 120,000-trade win rate: **PRELIMINARY RESULTS — INSUFFICIENT SAMPLE SIZE.** The largest single run has
 4,813 trades across both streams.
 
@@ -207,6 +211,7 @@ python -m mesone.pipeline.run_cycle --dataset hf_es --cycle 002         # ES 202
 python -m mesone.pipeline.replication_verdicts reports/cycle_002/results_full.json
 python -m research.exploratory.cycle_002_gate_attribution
 python -m mesone.pipeline.run_adaptive                                  # cycle 003 learner, NQ 2015–2021 and ES (about 4 minutes)
+python -m mesone.pipeline.run_adaptive_3to1                             # the same learner locked to 3:1
 python -m mesone.dashboard.build reports/dashboard_data.json reports/dashboard.html
 ```
 

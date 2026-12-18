@@ -201,6 +201,47 @@ Yes, in the narrow sense, and it shows in three places.
 What it did not learn is the one thing that makes money: **which trades will win more often than their bracket
 predicts.** Chosen trades did no better than random trades of the same shape (L3).
 
+## Addendum 003b — the same learner locked to 3:1
+
+The owner's rule is 3:1 reward-to-risk, so the 73% result above does not count as the bot's result. This run
+uses **only** the 3:1-after-costs bracket. Registered in the pre-registration addendum (commit `d16614a`) before the run. Figures: `reports/cycle_003/results_3to1.json`.
+
+At 3:1 after costs a trade must win **25%** of the time to break even. With no skill these signals win about 19%.
+
+| Run | NQ trades | NQ win rate | NQ net | ES trades | ES win rate | ES net |
+|---|---|---|---|---|---|---|
+| Take every 3:1 signal (no learning) | 6,782 | 23.5% | −$50,026.50 | 1,847 | 20.5% | −$14,196.50 |
+| T1 profit-first (primary) | 448 | 22.5% (18.9–26.6) | −$5,038.00 | 391 | 21.0% (17.2–25.3) | −$4,132.00 |
+| T2 win chance ≥ 30% | 1,016 | 21.4% (19.0–24.0) | −$13,290.00 | 219 | 18.7% (14.1–24.4) | −$2,955.50 |
+| T3 win chance ≥ 35% | 500 | 23.4% (19.9–27.3) | −$6,868.50 | 156 | 21.8% (16.0–28.9) | −$1,374.50 |
+| T4 win chance ≥ 40% | 350 | 24.6% (20.4–29.3) | −$3,774.00 | 106 | 17.9% (11.8–26.3) | −$1,580.75 |
+| T5 win chance ≥ 50% | 76 | 25.0% | −$971.50 | 4 | 25.0% | −$100.50 |
+
+T5 has too few trades to interpret (registered rule: fewer than 100).
+
+- **M1 (T1 profitable): not supported.** −$3.03 per day (−5.24 to −0.94) on NQ; −$15.95 (−26.72 to −6.24) on ES.
+- **M2 (a win rate reliably above 25%): not supported.** No run's lower bound is above 25% on either stream.
+- **M3 (does being pickier help):** barely on NQ (21% → 23% → 25%) and not on ES. When the bot said "40% or
+  better" the trades won 25% on NQ and 18% on ES. **Its confidence was not real.**
+
+**What the learner did achieve at 3:1:** it lost about a tenth as much as taking everything, by refusing 93% of
+the trades. It was scolded 347 times and praised 101 times on NQ and benched ten setups. That is the learning
+working as designed. It is damage control, not an edge.
+
+**The highest honest 3:1 win rate with at least 300 trades is 24.6%** (NQ, T4). Realised wins were also only
+about 2.2 times the losses, not 3, because trades closed at the end of the session before reaching target, so
+the real break-even was nearer 31%.
+
+Independent audit of all 839 T1 trades: 0 failures, 0 mismatches, 6 heuristic warnings.
+
+### Why 75% at 3:1 will not appear
+
+A 75% win rate at 3:1 means gaining 3 on three trades in four and losing 1 on the fourth: an average of +2 times
+the risk on every trade. Risking 1% per trade, an account would double about every 35 trades. Nothing in public
+market data supports that, and no amount of praise or scolding can find a pattern that is not there. A
+believable 3:1 system wins 30% to 40% and is very good at 40%. The honest target for this project at 3:1 is
+**clearing about 31% after costs on data it has never seen**, and the bot is at 21–25%.
+
 ## Disclosures
 
 - The pre-registration and code were committed (`398c81d`) before the run. The push completed during the same

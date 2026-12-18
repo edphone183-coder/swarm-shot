@@ -269,3 +269,14 @@ NO-TRADE retained. The learner was not submitted as a challenger.
 - All five NQ runs lost more than the $10,000 starting balance with one unsized contract. Recorded as bankruptcies.
 - Independent audit of all 8,718 V1 and V3 trades: 0 failures, 0 mismatches, 387 heuristic warnings.
 
+### Experiment 21 — addendum 003b: the learner locked to 3:1 (owner's rule)
+
+Registered in the addendum to `research/PREREGISTRATION_cycle_003.md` before the run. Same learner, streams and
+settings; only the `net3.0` bracket. Figures: `reports/cycle_003/results_3to1.json`.
+
+- T1 profit-first: NQ 448 trades, 22.5% wins, −$5,038.00; ES 391 trades, 21.0%, −$4,132.00.
+- Pickier runs (win chance ≥ 30/35/40/50%): NQ 21.4%, 23.4%, 24.6%, 25.0% (76 trades); ES 18.7%, 21.8%, 17.9%,
+  25.0% (4 trades). All lost.
+- M1 (profit) not supported; M2 (win rate reliably above 25%) not supported; M3 weak on NQ, absent on ES.
+- The owner's correction is recorded: results presented as the bot's must use 3:1. The 73% runs are comparisons.
+

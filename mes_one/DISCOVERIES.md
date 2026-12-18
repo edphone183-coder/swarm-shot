@@ -115,3 +115,10 @@ which is what a learner with correct base rates and no signal looks like.
 Doubling the weight of the bot's own losses improved net result by $5.02 per day (+0.92 to +9.19) on NQ and by
 $4.00 (−5.50 to +13.43) on ES, with about 10% fewer trades. The interval was added after the first run (L5 was
 registered as descriptive). Scolding cannot create an edge; taken to its limit it produces NO-TRADE.
+
+## D19 — Locked to 3:1, the learner wins 21–25% and its confidence is not real (measured, two datasets)
+With only the 3:1-after-costs bracket the primary learner won 22.5% of 448 NQ trades and 21.0% of 391 ES trades
+(break-even 25% planned, about 31% realised). Trades it rated "40% or better" won 24.6% on NQ and 17.9% on ES.
+Picking the highest of many noisy estimates overstates every estimate. Scolding cut losses to a tenth of the
+take-everything book by refusing 93% of trades; it did not raise the win rate above break-even.
+
