@@ -1,0 +1,807 @@
+{
+ "generated_at": "2026-12-18T21:44:00Z",
+ "cycle": "006",
+ "run": "3A",
+ "banner": "PRELIMINARY RESULTS \u2014 INSUFFICIENT SAMPLE SIZE",
+ "category": "historical simulation of a frozen rule on data not simulated on before; not live, not paper",
+ "streams": {
+  "nq": {
+   "stream": "nq",
+   "label": "NQ 2026 contracts with MNQ economics (third-party sample, unverified)",
+   "symbol": "MNQ",
+   "tick_usd": 0.5,
+   "first_day": 20251222,
+   "last_day": 20260710,
+   "evaluated_days": 131,
+   "books": {
+    "swing_long": {
+     "trades": 11,
+     "wins": 5,
+     "win_rate": 0.45454545454545453,
+     "win_rate_wilson95": [
+      0.21271271622459764,
+      0.719908462590678
+     ],
+     "net_usd": 6483.0,
+     "expectancy_usd": 589.3636,
+     "profit_before_costs_usd": 6560.0,
+     "avg_win_usd": 2469.3,
+     "avg_loss_usd": -977.25,
+     "payoff": 2.5268,
+     "profit_factor": 2.1057,
+     "max_drawdown_usd": 4120.0,
+     "trades_per_day": 0.084,
+     "daily_net_usd": {
+      "mean": 49.48854961832061,
+      "lo": -33.17566793893123,
+      "hi": 147.23921755725192
+     },
+     "by_year": {
+      "2026": {
+       "trades": 11,
+       "win_rate": 0.4545,
+       "net_usd": 6483.0
+      }
+     },
+     "ended_at": {
+      "target_share": 0.3636,
+      "stop_share": 0.5455,
+      "time_exit_share": 0.0909
+     },
+     "mean_planned_risk_usd": 1002.95,
+     "median_planned_risk_usd": 944.5,
+     "mean_r": 0.6143,
+     "cost_sensitivity_same_trades_usd": {
+      "$2.50": 6532.5,
+      "$4.50": 6510.5,
+      "$7.00": 6483.0,
+      "$9.50": 6455.5,
+      "$12.00": 6428.0
+     },
+     "concentration": {
+      "best_day_usd": 2920.5,
+      "worst_day_usd": -1249.0,
+      "net_without_best_5_days_usd": -5863.5
+     },
+     "held_days": {
+      "mean": 5.87,
+      "median": 4.75,
+      "max": 14.67
+     },
+     "risk_share_of_10k": {
+      "mean": 0.1003,
+      "max": 0.1414
+     },
+     "held_across_roll_week": 0,
+     "time_in_market_share": 0.321
+    },
+    "swing_short": {
+     "trades": 4,
+     "wins": 2,
+     "win_rate": 0.5,
+     "win_rate_wilson95": [
+      0.15003898915214947,
+      0.8499610108478506
+     ],
+     "net_usd": -1152.5,
+     "expectancy_usd": -288.125,
+     "profit_before_costs_usd": -1124.5,
+     "avg_win_usd": 387.75,
+     "avg_loss_usd": -964.0,
+     "payoff": 0.4022,
+     "profit_factor": 0.4022,
+     "max_drawdown_usd": 1928.0,
+     "trades_per_day": 0.031,
+     "daily_net_usd": {
+      "mean": -8.797709923664122,
+      "lo": -42.083969465648856,
+      "hi": 12.874045801526718
+     },
+     "by_year": {
+      "2026": {
+       "trades": 4,
+       "win_rate": 0.5,
+       "net_usd": -1152.5
+      }
+     },
+     "ended_at": {
+      "target_share": 0.0,
+      "stop_share": 0.5,
+      "time_exit_share": 0.5
+     },
+     "mean_planned_risk_usd": 958.88,
+     "median_planned_risk_usd": 964.75,
+     "mean_r": -0.2971,
+     "cost_sensitivity_same_trades_usd": {
+      "$2.50": -1134.5,
+      "$4.50": -1142.5,
+      "$7.00": -1152.5,
+      "$9.50": -1162.5,
+      "$12.00": -1172.5
+     },
+     "concentration": {
+      "best_day_usd": 640.0,
+      "worst_day_usd": -995.5,
+      "net_without_best_5_days_usd": 0.0
+     },
+     "held_days": {
+      "mean": 12.11,
+      "median": 9.51,
+      "max": 28.89
+     },
+     "risk_share_of_10k": {
+      "mean": 0.0959,
+      "max": 0.0982
+     },
+     "held_across_roll_week": 0,
+     "time_in_market_share": 0.241
+    },
+    "hold_long": {
+     "trades": 22,
+     "wins": 8,
+     "win_rate": 0.36363636363636365,
+     "win_rate_wilson95": [
+      0.19733204670366125,
+      0.5704829190986899
+     ],
+     "net_usd": 5750.0,
+     "expectancy_usd": 261.3636,
+     "profit_before_costs_usd": 5904.0,
+     "avg_win_usd": 2182.19,
+     "avg_loss_usd": -836.25,
+     "payoff": 2.6095,
+     "profit_factor": 1.4911,
+     "max_drawdown_usd": 4315.0,
+     "trades_per_day": 0.168,
+     "daily_net_usd": {
+      "mean": 43.89312977099237,
+      "lo": -65.81097328244275,
+      "hi": 163.01154580152672
+     },
+     "by_year": {
+      "2025": {
+       "trades": 1,
+       "win_rate": 0.0,
+       "net_usd": -706.5
+      },
+      "2026": {
+       "trades": 21,
+       "win_rate": 0.381,
+       "net_usd": 6456.5
+      }
+     },
+     "ended_at": {
+      "target_share": 0.2727,
+      "stop_share": 0.6364,
+      "time_exit_share": 0.0909
+     },
+     "mean_planned_risk_usd": 871.73,
+     "median_planned_risk_usd": 892.5,
+     "mean_r": 0.2271,
+     "cost_sensitivity_same_trades_usd": {
+      "$2.50": 5849.0,
+      "$4.50": 5805.0,
+      "$7.00": 5750.0,
+      "$9.50": 5695.0,
+      "$12.00": 5640.0
+     },
+     "concentration": {
+      "best_day_usd": 3111.0,
+      "worst_day_usd": -1249.0,
+      "net_without_best_5_days_usd": -8714.5
+     },
+     "held_days": {
+      "mean": 7.0,
+      "median": 5.52,
+      "max": 31.11
+     },
+     "risk_share_of_10k": {
+      "mean": 0.0872,
+      "max": 0.1414
+     },
+     "held_across_roll_week": 0,
+     "time_in_market_share": 0.767
+    }
+   },
+   "audit": {
+    "swing_long": {
+     "checked": 11,
+     "failed": 0,
+     "warnings": 0,
+     "mismatch_with_table": 0
+    },
+    "swing_short": {
+     "checked": 4,
+     "failed": 0,
+     "warnings": 0,
+     "mismatch_with_table": 0
+    },
+    "hold_long": {
+     "checked": 22,
+     "failed": 0,
+     "warnings": 0,
+     "mismatch_with_table": 0
+    }
+   },
+   "held_across_roll_week": 0,
+   "just_holding_one_contract": {
+    "what": "price change of one contract held on every evaluated day outside roll weeks; roll cost of four round trips a year deducted",
+    "net_usd": 8433.94,
+    "max_drawdown_usd": 5587.0,
+    "by_year": {
+     "2025": -551.5,
+     "2026": 9000.0
+    }
+   },
+   "hypotheses": {
+    "Q1_swing_long_interval_above_zero": false,
+    "Q2_swing_short_loses": true,
+    "Q3_filter_beats_no_filter": true,
+    "Q4_beats_just_holding": false
+   },
+   "verdict": "ENCOURAGING, NOT PROVEN",
+   "runtime_s": 4.5,
+   "contracts_used": [
+    "NQH26",
+    "NQM26",
+    "NQU26"
+   ]
+  },
+  "es": {
+   "stream": "es",
+   "label": "ES 2026 contracts with MES economics (third-party sample, unverified)",
+   "symbol": "MES",
+   "tick_usd": 1.25,
+   "first_day": 20251222,
+   "last_day": 20260710,
+   "evaluated_days": 132,
+   "books": {
+    "swing_long": {
+     "trades": 13,
+     "wins": 3,
+     "win_rate": 0.23076923076923078,
+     "win_rate_wilson95": [
+      0.08179528718498569,
+      0.5025637594672749
+     ],
+     "net_usd": -21.0,
+     "expectancy_usd": -1.6154,
+     "profit_before_costs_usd": 70.0,
+     "avg_win_usd": 1343.42,
+     "avg_loss_usd": -405.12,
+     "payoff": 3.3161,
+     "profit_factor": 0.9948,
+     "max_drawdown_usd": 2362.0,
+     "trades_per_day": 0.098,
+     "daily_net_usd": {
+      "mean": -0.1590909090909091,
+      "lo": -37.95809659090908,
+      "hi": 43.93248106060608
+     },
+     "by_year": {
+      "2026": {
+       "trades": 13,
+       "win_rate": 0.2308,
+       "net_usd": -21.0
+      }
+     },
+     "ended_at": {
+      "target_share": 0.1538,
+      "stop_share": 0.6923,
+      "time_exit_share": 0.1538
+     },
+     "mean_planned_risk_usd": 442.88,
+     "median_planned_risk_usd": 433.75,
+     "mean_r": -0.1078,
+     "cost_sensitivity_same_trades_usd": {
+      "$2.50": 37.5,
+      "$4.50": 11.5,
+      "$7.00": -21.0,
+      "$9.50": -53.5,
+      "$12.00": -86.0
+     },
+     "concentration": {
+      "best_day_usd": 1649.25,
+      "worst_day_usd": -460.75,
+      "net_without_best_5_days_usd": -3498.5
+     },
+     "held_days": {
+      "mean": 6.49,
+      "median": 3.71,
+      "max": 21.72
+     },
+     "risk_share_of_10k": {
+      "mean": 0.0443,
+      "max": 0.0549
+     },
+     "held_across_roll_week": 0,
+     "time_in_market_share": 0.42
+    },
+    "swing_short": {
+     "trades": 10,
+     "wins": 1,
+     "win_rate": 0.1,
+     "win_rate_wilson95": [
+      0.017876213095072896,
+      0.4041500267952385
+     ],
+     "net_usd": -2656.25,
+     "expectancy_usd": -265.625,
+     "profit_before_costs_usd": -2586.25,
+     "avg_win_usd": 165.5,
+     "avg_loss_usd": -313.53,
+     "payoff": 0.5279,
+     "profit_factor": 0.0587,
+     "max_drawdown_usd": 2656.25,
+     "trades_per_day": 0.076,
+     "daily_net_usd": {
+      "mean": -20.123106060606062,
+      "lo": -38.67552083333332,
+      "hi": -5.304924242424242
+     },
+     "by_year": {
+      "2026": {
+       "trades": 10,
+       "win_rate": 0.1,
+       "net_usd": -2656.25
+      }
+     },
+     "ended_at": {
+      "target_share": 0.0,
+      "stop_share": 0.3,
+      "time_exit_share": 0.7
+     },
+     "mean_planned_risk_usd": 460.62,
+     "median_planned_risk_usd": 451.25,
+     "mean_r": -0.5673,
+     "cost_sensitivity_same_trades_usd": {
+      "$2.50": -2611.25,
+      "$4.50": -2631.25,
+      "$7.00": -2656.25,
+      "$9.50": -2681.25,
+      "$12.00": -2706.25
+     },
+     "concentration": {
+      "best_day_usd": 165.5,
+      "worst_day_usd": -543.25,
+      "net_without_best_5_days_usd": -2011.25
+     },
+     "held_days": {
+      "mean": 3.39,
+      "median": 0.99,
+      "max": 15.01
+     },
+     "risk_share_of_10k": {
+      "mean": 0.0461,
+      "max": 0.0549
+     },
+     "held_across_roll_week": 0,
+     "time_in_market_share": 0.169
+    },
+    "hold_long": {
+     "trades": 17,
+     "wins": 6,
+     "win_rate": 0.35294117647058826,
+     "win_rate_wilson95": [
+      0.17309720397243744,
+      0.5869963651478132
+     ],
+     "net_usd": 3396.0,
+     "expectancy_usd": 199.7647,
+     "profit_before_costs_usd": 3515.0,
+     "avg_win_usd": 1292.79,
+     "avg_loss_usd": -396.43,
+     "payoff": 3.2611,
+     "profit_factor": 1.7788,
+     "max_drawdown_usd": 2229.5,
+     "trades_per_day": 0.129,
+     "daily_net_usd": {
+      "mean": 25.727272727272727,
+      "lo": -25.65563446969696,
+      "hi": 81.46107954545455
+     },
+     "by_year": {
+      "2025": {
+       "trades": 1,
+       "win_rate": 0.0,
+       "net_usd": -353.25
+      },
+      "2026": {
+       "trades": 16,
+       "win_rate": 0.375,
+       "net_usd": 3749.25
+      }
+     },
+     "ended_at": {
+      "target_share": 0.2353,
+      "stop_share": 0.6471,
+      "time_exit_share": 0.1176
+     },
+     "mean_planned_risk_usd": 412.5,
+     "median_planned_risk_usd": 393.75,
+     "mean_r": 0.2565,
+     "cost_sensitivity_same_trades_usd": {
+      "$2.50": 3472.5,
+      "$4.50": 3438.5,
+      "$7.00": 3396.0,
+      "$9.50": 3353.5,
+      "$12.00": 3311.0
+     },
+     "concentration": {
+      "best_day_usd": 1866.75,
+      "worst_day_usd": -525.75,
+      "net_without_best_5_days_usd": -3527.75
+     },
+     "held_days": {
+      "mean": 9.58,
+      "median": 4.81,
+      "max": 30.95
+     },
+     "risk_share_of_10k": {
+      "mean": 0.0413,
+      "max": 0.0611
+     },
+     "held_across_roll_week": 0,
+     "time_in_market_share": 0.81
+    }
+   },
+   "audit": {
+    "swing_long": {
+     "checked": 13,
+     "failed": 0,
+     "warnings": 1,
+     "mismatch_with_table": 0
+    },
+    "swing_short": {
+     "checked": 10,
+     "failed": 0,
+     "warnings": 0,
+     "mismatch_with_table": 0
+    },
+    "hold_long": {
+     "checked": 17,
+     "failed": 0,
+     "warnings": 2,
+     "mismatch_with_table": 0
+    }
+   },
+   "held_across_roll_week": 0,
+   "just_holding_one_contract": {
+    "what": "price change of one contract held on every evaluated day outside roll weeks; roll cost of four round trips a year deducted",
+    "net_usd": 4519.08,
+    "max_drawdown_usd": 1836.25,
+    "by_year": {
+     "2025": -168.75,
+     "2026": 4702.5
+    }
+   },
+   "hypotheses": {
+    "Q1_swing_long_interval_above_zero": false,
+    "Q2_swing_short_loses": true,
+    "Q3_filter_beats_no_filter": false,
+    "Q4_beats_just_holding": false
+   },
+   "verdict": "FAILED",
+   "runtime_s": 4.9,
+   "contracts_used": [
+    "ESH26",
+    "ESM26",
+    "ESU26"
+   ]
+  },
+  "rty": {
+   "stream": "rty",
+   "label": "RTY 2026 contracts with M2K economics (third-party sample, unverified)",
+   "symbol": "M2K",
+   "tick_usd": 0.5,
+   "first_day": 20251222,
+   "last_day": 20260710,
+   "evaluated_days": 125,
+   "books": {
+    "swing_long": {
+     "trades": 9,
+     "wins": 5,
+     "win_rate": 0.5555555555555556,
+     "win_rate_wilson95": [
+      0.26665129349549305,
+      0.8112214789023355
+     ],
+     "net_usd": 1808.0,
+     "expectancy_usd": 200.8889,
+     "profit_before_costs_usd": 1871.0,
+     "avg_win_usd": 566.4,
+     "avg_loss_usd": -256.0,
+     "payoff": 2.2125,
+     "profit_factor": 2.7656,
+     "max_drawdown_usd": 756.0,
+     "trades_per_day": 0.072,
+     "daily_net_usd": {
+      "mean": 14.464,
+      "lo": -6.520099999999999,
+      "hi": 39.5334
+     },
+     "by_year": {
+      "2026": {
+       "trades": 9,
+       "win_rate": 0.5556,
+       "net_usd": 1808.0
+      }
+     },
+     "ended_at": {
+      "target_share": 0.3333,
+      "stop_share": 0.4444,
+      "time_exit_share": 0.2222
+     },
+     "mean_planned_risk_usd": 261.61,
+     "median_planned_risk_usd": 256.0,
+     "mean_r": 0.6843,
+     "cost_sensitivity_same_trades_usd": {
+      "$2.50": 1848.5,
+      "$4.50": 1830.5,
+      "$7.00": 1808.0,
+      "$9.50": 1785.5,
+      "$12.00": 1763.0
+     },
+     "concentration": {
+      "best_day_usd": 936.0,
+      "worst_day_usd": -268.0,
+      "net_without_best_5_days_usd": -1024.0
+     },
+     "held_days": {
+      "mean": 8.15,
+      "median": 7.91,
+      "max": 18.95
+     },
+     "risk_share_of_10k": {
+      "mean": 0.0262,
+      "max": 0.0313
+     },
+     "held_across_roll_week": 0,
+     "time_in_market_share": 0.365
+    },
+    "swing_short": {
+     "trades": 2,
+     "wins": 0,
+     "win_rate": 0.0,
+     "win_rate_wilson95": [
+      0.0,
+      0.6576197724933469
+     ],
+     "net_usd": -685.0,
+     "expectancy_usd": -342.5,
+     "profit_before_costs_usd": -671.0,
+     "avg_win_usd": null,
+     "avg_loss_usd": -342.5,
+     "payoff": null,
+     "profit_factor": 0.0,
+     "max_drawdown_usd": 685.0,
+     "trades_per_day": 0.016,
+     "daily_net_usd": {
+      "mean": -5.48,
+      "lo": -16.44,
+      "hi": 0.0
+     },
+     "by_year": {
+      "2026": {
+       "trades": 2,
+       "win_rate": 0.0,
+       "net_usd": -685.0
+      }
+     },
+     "ended_at": {
+      "target_share": 0.0,
+      "stop_share": 1.0,
+      "time_exit_share": 0.0
+     },
+     "mean_planned_risk_usd": 330.0,
+     "median_planned_risk_usd": 330.0,
+     "mean_r": -1.0183,
+     "cost_sensitivity_same_trades_usd": {
+      "$2.50": -676.0,
+      "$4.50": -680.0,
+      "$7.00": -685.0,
+      "$9.50": -690.0,
+      "$12.00": -695.0
+     },
+     "concentration": {
+      "best_day_usd": -340.0,
+      "worst_day_usd": -345.0,
+      "net_without_best_5_days_usd": 0.0
+     },
+     "held_days": {
+      "mean": 7.76,
+      "median": 7.76,
+      "max": 14.99
+     },
+     "risk_share_of_10k": {
+      "mean": 0.033,
+      "max": 0.0334
+     },
+     "held_across_roll_week": 0,
+     "time_in_market_share": 0.077
+    },
+    "hold_long": {
+     "trades": 14,
+     "wins": 7,
+     "win_rate": 0.5,
+     "win_rate_wilson95": [
+      0.26799202452413634,
+      0.7320079754758637
+     ],
+     "net_usd": 2597.5,
+     "expectancy_usd": 185.5357,
+     "profit_before_costs_usd": 2695.5,
+     "avg_win_usd": 613.21,
+     "avg_loss_usd": -242.14,
+     "payoff": 2.5324,
+     "profit_factor": 2.5324,
+     "max_drawdown_usd": 704.5,
+     "trades_per_day": 0.112,
+     "daily_net_usd": {
+      "mean": 20.78,
+      "lo": -6.3081,
+      "hi": 51.95700000000001
+     },
+     "by_year": {
+      "2025": {
+       "trades": 1,
+       "win_rate": 0.0,
+       "net_usd": -220.0
+      },
+      "2026": {
+       "trades": 13,
+       "win_rate": 0.5385,
+       "net_usd": 2817.5
+      }
+     },
+     "ended_at": {
+      "target_share": 0.2857,
+      "stop_share": 0.5,
+      "time_exit_share": 0.2143
+     },
+     "mean_planned_risk_usd": 252.07,
+     "median_planned_risk_usd": 255.0,
+     "mean_r": 0.5887,
+     "cost_sensitivity_same_trades_usd": {
+      "$2.50": 2660.5,
+      "$4.50": 2632.5,
+      "$7.00": 2597.5,
+      "$9.50": 2562.5,
+      "$12.00": 2527.5
+     },
+     "concentration": {
+      "best_day_usd": 1014.0,
+      "worst_day_usd": -268.0,
+      "net_without_best_5_days_usd": -1395.0
+     },
+     "held_days": {
+      "mean": 11.68,
+      "median": 9.46,
+      "max": 28.61
+     },
+     "risk_share_of_10k": {
+      "mean": 0.0252,
+      "max": 0.0326
+     },
+     "held_across_roll_week": 0,
+     "time_in_market_share": 0.814
+    }
+   },
+   "audit": {
+    "swing_long": {
+     "checked": 9,
+     "failed": 0,
+     "warnings": 1,
+     "mismatch_with_table": 0
+    },
+    "swing_short": {
+     "checked": 2,
+     "failed": 0,
+     "warnings": 0,
+     "mismatch_with_table": 0
+    },
+    "hold_long": {
+     "checked": 14,
+     "failed": 0,
+     "warnings": 1,
+     "mismatch_with_table": 0
+    }
+   },
+   "held_across_roll_week": 0,
+   "just_holding_one_contract": {
+    "what": "price change of one contract held on every evaluated day outside roll weeks; roll cost of four round trips a year deducted",
+    "net_usd": 1917.11,
+    "max_drawdown_usd": 828.0,
+    "by_year": {
+     "2025": -221.5,
+     "2026": 2152.5
+    }
+   },
+   "hypotheses": {
+    "Q1_swing_long_interval_above_zero": false,
+    "Q2_swing_short_loses": true,
+    "Q3_filter_beats_no_filter": false,
+    "Q4_beats_just_holding": false
+   },
+   "verdict": "ENCOURAGING, NOT PROVEN",
+   "runtime_s": 4.5,
+   "contracts_used": [
+    "RTYH26",
+    "RTYM26",
+    "RTYU26"
+   ]
+  }
+ },
+ "pooled": {
+  "swing_long": {
+   "net_usd": 8270.0,
+   "days": 133,
+   "trades": 33,
+   "wins": 13,
+   "daily_net_usd": {
+    "estimate": 62.18,
+    "lo": -54.95,
+    "hi": 199.11
+   }
+  },
+  "swing_short": {
+   "net_usd": -4493.75,
+   "days": 133,
+   "trades": 16,
+   "wins": 3,
+   "daily_net_usd": {
+    "estimate": -33.79,
+    "lo": -88.72,
+    "hi": 0.79
+   }
+  },
+  "hold_long": {
+   "net_usd": 11743.5,
+   "days": 133,
+   "trades": 53,
+   "wins": 21,
+   "daily_net_usd": {
+    "estimate": 88.3,
+    "lo": -79.63,
+    "hi": 268.96
+   }
+  },
+  "just_holding": 14870.13
+ },
+ "verdict": "CONSISTENT (too small to prove)",
+ "account_10k_three_markets": {
+  "one_contract_always": {
+   "start_usd": 10000.0,
+   "end_usd": 18270.0,
+   "lowest_usd": 7638.0,
+   "trades_taken": 33,
+   "trades_skipped_too_risky": 0,
+   "most_contracts": 1,
+   "max_drawdown_share_of_peak": 0.2362,
+   "largest_planned_risk_share_of_account": 0.0966,
+   "bankrupt_on": null
+  },
+  "project_limit_0.5pct_max_$100": {
+   "start_usd": 10000.0,
+   "end_usd": 10000.0,
+   "lowest_usd": 10000.0,
+   "trades_taken": 0,
+   "trades_skipped_too_risky": 33,
+   "most_contracts": 0,
+   "max_drawdown_share_of_peak": 0.0,
+   "largest_planned_risk_share_of_account": 0.0,
+   "bankrupt_on": null
+  },
+  "risk_2pct_of_account": {
+   "start_usd": 10000.0,
+   "end_usd": 10000.0,
+   "lowest_usd": 10000.0,
+   "trades_taken": 0,
+   "trades_skipped_too_risky": 33,
+   "most_contracts": 0,
+   "max_drawdown_share_of_peak": 0.0,
+   "largest_planned_risk_share_of_account": 0.0,
+   "bankrupt_on": null
+  }
+ }
+}

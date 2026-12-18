@@ -1,0 +1,9 @@
+[nq] swing_long: trades=314 win=0.37579617834394907 net=$25241.0 held={'mean': 7.22, 'median': 3.66, 'max': 53.65}
+[nq] swing_long_learner: trades=104 win=0.3076923076923077 net=$-185.5 held={'mean': 7.1, 'median': 5.39, 'max': 28.64}
+[nq] swing_short: trades=105 win=0.23809523809523808 net=$-6604.0 held={'mean': 5.64, 'median': 3.65, 'max': 29.93}
+[nq] hold_long: trades=388 win=0.36597938144329895 net=$29731.5 held={'mean': 7.36, 'median': 3.54, 'max': 53.08}
+[es] swing_long: trades=20 win=0.3 net=$288.75 held={'mean': 6.06, 'median': 3.53, 'max': 23.99}
+[es] swing_long_learner: trades=6 win=0.5 net=$1380.5 held={'mean': 12.55, 'median': 14.04, 'max': 19.93}
+[es] swing_short: trades=19 win=0.15789473684210525 net=$-5264.25 held={'mean': 7.62, 'median': 1.89, 'max': 30.07}
+[es] hold_long: trades=31 win=0.3548387096774194 net=$3836.75 held={'mean': 8.54, 'median': 3.65, 'max': 38.66}
+wrote /home/user/swarm-shot/mes_one/reports/cycle_006/results_run3_seen.json; verdict=PASSED ON SEEN DATA

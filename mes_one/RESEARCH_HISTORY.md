@@ -341,3 +341,33 @@ NO-TRADE retained.
 - None after the sealed data was opened. No setting changed; no repeat run.
 - Independent audit of all 841 sealed-data trades: 0 failures, 0 warnings, 0 mismatches.
 - The NQ sealed data is spent.
+
+## Cycle 006 — 2026-12-18 — "Does the long side survive costs if it trades less often?"
+
+Three runs granted by the owner. Each registered and pushed before execution
+(`research/PREREGISTRATION_cycle_006.md`). Report: `reports/cycle_006/REPORT.md`.
+
+### Experiment 28 — run 1, the overnight premium at 3:1 (NQ 2015–2025, ES)
+Long every evening, out by morning. **FAILED:** +$11,834 before costs, −$5,043 after, 2,411 trades, 44.7% wins,
+realised payoff 1.19. Short placebo −$28,653. Daytime long −$8,033. Learner −$10,187.50.
+
+### Experiment 29 — run 2, multi-day holds behind a trend filter (same data)
+**PASSED ON SEEN DATA:** 314 trades, 37.6% wins, +$25,241, drawdown $5,190, daily +$10.20 (+0.93 to +19.73).
+Short placebo −$6,604. No filter +$29,731.50 (drawdown $13,807.50). Just holding +$32,244.11.
+
+### Experiment 30 — run 3A, the frozen rule on unseen 2026 contracts (NQ, ES, RTY)
+**CONSISTENT (too small to prove):** 33 trades, 13 wins, +$8,270.00; interval includes zero.
+
+### Experiment 31 — run 3B and 3C, corrected learner and a $10,000 account
+Learner −$185.50 on 104 trades. Account: 0 trades under the project limit; $14,164.50 at 2% risk; $35,241.00 with
+one contract always.
+
+### Champion decision
+NO-TRADE retained. `swing_long` registered as a challenger. Not eligible for promotion: 33 unseen trades, and one
+contract breaks the risk limit on $10,000.
+
+### Deviations and disclosures
+- Run 2's learner arm was invalid (stacked positions, graded trades early). Found before run 3, disclosed,
+  corrected with tests, and re-run; the original file is kept.
+- Run 2 was designed after run 1 on the same data.
+- Long-history daily data could not be fetched; 2000–2002 and 2008 remain untested.

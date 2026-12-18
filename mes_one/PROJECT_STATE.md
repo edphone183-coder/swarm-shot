@@ -1,11 +1,18 @@
 # PROJECT STATE — MES One
 
-Last updated: 2026-12-18, end of cycle 005.
+Last updated: 2026-12-18, end of cycle 006.
 
 ## Current project status
 
-The research platform is built, tested and independently audited. Five research cycles have been run.
-**No trading edge has been found.** Cycle 003 added a learner that is praised for gains and scolded for losses.
+The research platform is built, tested and independently audited. Six research cycles have been run.
+
+**Cycle 006 produced the first rule that makes money after costs:** `swing_long`, a multi-day, long-only, trend-
+filtered rule at a planned 3:1. One micro contract: +$25,241 on 314 trades on seen NQ data (2015–2025) and
++$8,270 on 33 trades on unseen 2026 contracts. It is the market's long-run rise with the worst falls cut, not
+prediction; it made less than simply holding; it is too large for a $10,000 account under the project's risk
+limit; and 33 unseen trades prove nothing. See `reports/cycle_006/REPORT.md`.
+
+**No intraday trading edge has been found.** Cycle 003 added a learner that is praised for gains and scolded for losses.
 It reached a 73% win rate on two datasets and lost money on both, because its wins averaged $24 and its losses $87.
 In cycles 001 and 002, six rule-based intraday strategies lost money after costs on 58 days of 2026
 MES data (cycle 001) and again, unchanged, on 318 days of 2020–2024 ES data (cycle 002). Before costs they earn
@@ -30,7 +37,14 @@ None.
 
 ## Experimental challengers
 
-None qualifies. Cycle 002 registered a second NO-TRADE version (new dataset hash) as a challenger; the champion
+**`swing_long` (cycle-006), registered as a challenger, not eligible for promotion.** Rule: buy at the evening
+reopen when yesterday's close is above its 200-day average; stop one usual daily range below; 3:1 net target; out
+on a trend change; nothing held in contract-roll weeks (`mesone/sessions/swing.py`). Evidence: seen NQ 2015–2025,
+314 trades, 37.6% wins, +$25,241, drawdown $5,190; unseen 2026 NQ/ES/RTY, 33 trades, 39.4% wins, +$8,270, interval
+includes zero. Blocking promotion: the unseen sample is far too small, and one contract's planned risk ($312 on
+average, about $1,000 on MNQ in 2026) breaks the 0.5% risk limit on $10,000.
+
+Earlier: none qualified. Cycle 002 registered a second NO-TRADE version (new dataset hash) as a challenger; the champion
 record was left untouched. The cycle 003 learner failed its pre-registered success test and was not submitted.
 
 ## Historical performance (standard profile: $7 round trip, one-bar delay, one contract)
@@ -196,6 +210,9 @@ See `KNOWN_WEAKNESSES.md` (ranked, with a cycle 002 update).
    researched lower shapes in `mesone/learning/`. The default 3:1 profile is unchanged.
 3. **Data licensing.** Both datasets are public mirrors with no stated licence. They are used privately and are
    not committed. The owner may prefer to replace them with data they hold rights to.
+4. **Account size for the swing rule (new, cycle 006).** One micro contract risks 3% to 10% of $10,000 per
+   trade. Either the account is larger, or the 0.5% limit is deliberately raised by the owner, or the rule is not
+   traded. The limit has not been changed.
 
 ## Outstanding tasks
 
@@ -207,6 +224,14 @@ See `KNOWN_WEAKNESSES.md` (ranked, with a cycle 002 update).
 6. Implement the Monte Carlo sensitivity grids. Model early-close sessions.
 
 ## Next research objectives
+
+A. **Follow `swing_long` forward on paper.** Its rule is frozen. New unseen evidence can only come from new dates
+   or from older history. Do not tune it on NQ 2015–2025 or on the 2026 sample; both are seen.
+B. **Find daily index or futures data back to 2000** (the two free sources tried refused the connection) and run
+   the frozen rule through 2000–2002 and 2008, pre-registered.
+C. **Owner decision needed:** account size and risk limit. At 0.5% risk per trade the rule needs roughly $60,000
+   or more per micro contract; at $10,000 it cannot be traded within the limit.
+D. The learner adds nothing at thirty trades a year. Leave it out of the swing rule.
 
 0. The noise rule in New York hours had its one fair test and failed (cycle 005). Do not tune it further on NQ.
    A tradable edge must exceed about $1 per micro contract per trade, the precision of the cost assumption.
@@ -232,6 +257,9 @@ python -m mesone.pipeline.run_adaptive                                  # cycle 
 python -m mesone.pipeline.run_adaptive_3to1                             # the same learner locked to 3:1
 python -m mesone.pipeline.run_sessions                                  # cycle 004: sessions and news at 3:1 (about 1 minute)
 python -m mesone.pipeline.run_noise_ny develop                          # cycle 005 run 1 (seen data)
+python -m mesone.pipeline.run_night                                     # cycle 006 run 1: overnight rule (FAILED after costs)
+python -m mesone.pipeline.run_swing run3_seen                           # cycle 006: swing rule on seen NQ and ES, corrected learner, $10,000 account
+# python -m mesone.pipeline.run_swing exam                              # cycle 006 run 3A: ALREADY RUN ONCE on the 2026 sample; it is now seen
 # python -m mesone.pipeline.run_noise_ny exam                           # cycle 005 run 2: ALREADY RUN ONCE on sealed data; do not re-run to tune
 python -m mesone.dashboard.build reports/dashboard_data.json reports/dashboard.html
 ```

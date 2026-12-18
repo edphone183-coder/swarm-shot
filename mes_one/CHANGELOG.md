@@ -1,5 +1,21 @@
 # Changelog
 
+## cycle-006 — 2026-12-18
+
+Overnight and multi-day holding at 3:1. First rule profitable after costs; champion still NO-TRADE.
+
+### Added
+- `mesone/sessions/night.py`: overnight and daytime holding rules with a short placebo.
+- `mesone/sessions/swing.py`: multi-day trend-filtered long, placebo short, no-filter long, roll-week guard,
+  buy-and-hold comparison.
+- `mesone/data/lynx_2026.py`: loader for individual 2026 NQ, ES and RTY contracts.
+- `mesone/pipeline/run_night.py` (run 1) and `mesone/pipeline/run_swing.py` (runs 2 and 3, account simulation).
+- M2K and RTY instruments. Tests: `tests/test_night.py`, `tests/test_swing.py`.
+
+### Fixed
+- `AdaptiveLearner` gains `multi_day` mode: one position at a time across days, and no lesson from a trade until
+  it has ended. Without it the learner stacked positions and graded early on multi-day trades.
+
 ## cycle-005 — 2026-12-18
 
 One rule sharpened on seen data, then examined once on sealed NQ 2022–2025. Verdict as registered: FAILED.

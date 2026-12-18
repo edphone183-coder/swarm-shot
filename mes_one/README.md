@@ -20,6 +20,9 @@ Six rule-based strategies lost money after costs on 58 days of 2026 data and aga
 | See what was learned | `DISCOVERIES.md`, `RESEARCH_HISTORY.md` |
 | Open the knowledge vault | open `knowledge/vault/MES ONE — Trading Intelligence Academy` as an Obsidian vault |
 
+**Latest result:** `reports/cycle_006/REPORT.md` — a multi-day long rule is the first to make money after
+costs (+$25,241 on seen data, +$8,270 on 33 unseen trades). It is not proven and the champion is still NO-TRADE.
+
 ## Run it
 
 ```bash

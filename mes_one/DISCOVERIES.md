@@ -150,3 +150,30 @@ after costs, +$3,129.00 before. Daily result −$0.52 (−7.40 to +6.45). The le
 The same rule made +$3.05 per trade on the data used to choose it and −$0.89 per trade on sealed data. The gap is
 the price of choosing the best of six arms and then of four versions. The result flips sign for a cost change of
 about $1 per trade, which is finer than costs are known.
+
+## D26 — The long side earns before costs all day and all night; the short side loses (measured, NQ 2015–2025)
+One trade a night, long, stop at half the usual range: +$11,834 before costs on 2,411 trades. The same by day:
++$9,705. The mirror-image shorts: −$11,776 and −$4,177. At $7 a trade both longs lose (−$5,043 and −$8,033).
+
+## D27 — Trading less often turned the same drift into a profit after costs (measured on seen data)
+Holding for days behind a 200-day trend filter: 314 trades, 37.6% wins, +$25,241 after costs, realised payoff
+2.36, drawdown $5,190. Before-cost profit per trade rose from about $5 to about $87 while the fee stayed $7. The
+result moves by under $3,000 between a $2.50 and a $12 fee.
+
+## D28 — The swing rule is the market's rise with the worst falls cut, not prediction (measured)
+Simply holding one contract made +$32,244 with a $13,289 drawdown. The rule made less and risked less; in 2022 it
+lost $2,009 while holding lost $8,997. The trend filter lowered profit and halved drawdown against the same rule
+with no filter (+$29,732, drawdown $13,808).
+
+## D29 — On unseen 2026 contracts the frozen rule was profitable, on too few trades to prove (measured once)
+33 trades across Nasdaq, S&P and Russell micros: 13 wins, +$8,270, daily interval −$54.95 to +$199.11. Each
+market is negative without its five best days. Holding made +$14,870.
+
+## D30 — At $10,000 one micro contract is too large for this rule (arithmetic on the trade list)
+Planned risk per trade averaged $312 in 2015–2025 and about $1,000 on MNQ in 2026. The project's 0.5% limit
+allowed 0 of 314 trades. A 2% limit allowed 160 and ended at $14,164. One contract regardless ended at $35,241
+with single risks up to 8.1% of the account.
+
+## D31 — The learner cannot learn from thirty trades a year (measured, after correcting an error)
+Corrected for multi-day trades, the learner took 104 of 314 entries and finished at −$185.50. Its first run-2
+figure (+$35,874) came from stacking positions and grading trades before they ended, and is void.

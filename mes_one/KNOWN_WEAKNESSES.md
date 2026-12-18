@@ -90,3 +90,19 @@ Changes to the ranking above:
   106-day ES vault (2024-02-13 to 2024-07-19), too short to settle anything alone.
 - **No edge has survived an out-of-sample test in five cycles.** The best rule is break-even after costs.
 - **Results near break-even depend on the cost assumption.** $7 per round trip has not been verified for MNQ.
+
+## Cycle 006 update
+
+1. **The one profitable rule is long-only and was measured in a bull market.** NQ rose about fivefold in the test
+   decade. It has not been tested through 2000–2002 or 2008. Its only bear-market evidence is 2022 (4 trades).
+2. **Unseen evidence is 33 trades.** Three markets that move together, under seven months.
+3. **It is too large for $10,000.** Planned risk per micro contract is 3% to 10% of that account. Under the
+   project's 0.5% limit it cannot be traded at all.
+4. **It earns less than holding the index.** Its case rests on lower drawdown, which is a risk preference.
+5. **Few large winners carry it.** Unseen-data profit is negative in each market without the five best days.
+6. **Overnight and weekend gaps are borne in full.** 59 session-break jumps of 0.5% or more sit outside roll weeks.
+7. **Roll handling is by calendar.** The rule holds nothing for about 12% of days. A vendor rolling outside that
+   window would put a false jump into the series; none of 0.5% or more was found outside it that was not news.
+8. **The learner adds nothing at this trade frequency**, and its intraday design hid an error on multi-day trades
+   until it was checked.
+9. **Daily intervals book a multi-day trade's profit on its entry day.**

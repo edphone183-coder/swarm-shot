@@ -176,5 +176,16 @@ one contract always; the project's standing limit (0.5% of the account, at most 
 account per trade. The second is the project's risk rule. The first and third exceed it and are shown only to
 answer "what would $10,000 have become"; they are not recommendations and change no risk control.
 
-## After run 3
+## Run 3 — result
 
+**Part A: CONSISTENT (too small to prove).** swing_long on 2026 contracts: NQ 11 trades +$6,483.00; ES 13 trades
+−$21.00; RTY 9 trades +$1,808.00. Pooled 33 trades, 13 wins, **+$8,270.00**, daily +$62.18 (−54.95 to +199.11).
+Short placebo −$4,493.75. Just holding +$14,870.13. Audit: 102 trades, 0 failures.
+
+**Part B.** Corrected learner on NQ: 104 trades, 30.8% wins, −$185.50, against +$25,241.00 for every entry. The
+three rule arms reproduced run 2 exactly.
+
+**Part C.** $10,000 on the 314 NQ trades: the project limit allowed 0 trades; 2% risk ended at $14,164.50 (160
+trades); one contract always ended at $35,241.00 with a 22.1% drawdown and single risks up to 8.1% of the account.
+
+No deviation from the registration in any of the three runs. The 2026 sample is now seen.

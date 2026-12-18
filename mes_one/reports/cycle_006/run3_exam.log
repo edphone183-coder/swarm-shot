@@ -1,0 +1,10 @@
+[nq] swing_long: trades=11 win=0.45454545454545453 net=$6483.0 held={'mean': 5.87, 'median': 4.75, 'max': 14.67}
+[nq] swing_short: trades=4 win=0.5 net=$-1152.5 held={'mean': 12.11, 'median': 9.51, 'max': 28.89}
+[nq] hold_long: trades=22 win=0.36363636363636365 net=$5750.0 held={'mean': 7.0, 'median': 5.52, 'max': 31.11}
+[es] swing_long: trades=13 win=0.23076923076923078 net=$-21.0 held={'mean': 6.49, 'median': 3.71, 'max': 21.72}
+[es] swing_short: trades=10 win=0.1 net=$-2656.25 held={'mean': 3.39, 'median': 0.99, 'max': 15.01}
+[es] hold_long: trades=17 win=0.35294117647058826 net=$3396.0 held={'mean': 9.58, 'median': 4.81, 'max': 30.95}
+[rty] swing_long: trades=9 win=0.5555555555555556 net=$1808.0 held={'mean': 8.15, 'median': 7.91, 'max': 18.95}
+[rty] swing_short: trades=2 win=0.0 net=$-685.0 held={'mean': 7.76, 'median': 7.76, 'max': 14.99}
+[rty] hold_long: trades=14 win=0.5 net=$2597.5 held={'mean': 11.68, 'median': 9.46, 'max': 28.61}
+wrote /home/user/swarm-shot/mes_one/reports/cycle_006/results_run3_exam.json; verdict=CONSISTENT (too small to prove); pooled={'swing_long': {'net_usd': 8270.0, 'days': 133, 'trades': 33, 'wins': 13, 'daily_net_usd': {'estimate': 62.18, 'lo': -54.95, 'hi': 199.11}}, 'swing_short': {'net_usd': -4493.75, 'days': 133, 'trades': 16, 'wins': 3, 'daily_net_usd': {'estimate': -33.79, 'lo': -88.72, 'hi': 0.79}}, 'hold_long': {'net_usd': 11743.5, 'days': 133, 'trades': 53, 'wins': 21, 'daily_net_usd': {'estimate': 88.3, 'lo': -79.63, 'hi': 268.96}}, 'just_holding': 14870.13}

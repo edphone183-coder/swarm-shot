@@ -20,11 +20,36 @@
       "seq": 3,
       "ts": 1797622122.5523968,
       "version_id": "a34a77ec5e469d29e1c48814f109f1a614ed442fead95de5b45d24af007fde62"
+    },
+    {
+      "event": "register",
+      "seq": 4,
+      "ts": 1797630588.8395507,
+      "version_id": "16f0b094ed4c5da828d68c733b749e98f287c3e7502fc711e8fda363f8e3bcc8"
     }
   ],
   "pareto_frontier": [],
   "schema": 1,
   "versions": {
+    "16f0b094ed4c5da828d68c733b749e98f287c3e7502fc711e8fda363f8e3bcc8": {
+      "code_version": "cycle-006",
+      "config": {
+        "flat_in_roll_weeks": true,
+        "gate": false,
+        "min_rr": 3.0,
+        "profile": "c700_d1",
+        "stop_daily_ranges": 1.0,
+        "strategy": "swing_long",
+        "trend_lookback_days": 200
+      },
+      "dataset_hash": "7700698ff1518d9d7f5e3b811c8cbd37b12504970ea942adee623e2d303e92ff",
+      "notes": "cycle 006: passed on seen NQ 2015-2025; consistent on 33 unseen 2026 trades; not eligible for promotion",
+      "promotion": null,
+      "provisional": false,
+      "rejections": [],
+      "status": "challenger",
+      "version_id": "16f0b094ed4c5da828d68c733b749e98f287c3e7502fc711e8fda363f8e3bcc8"
+    },
     "968ded4fb6b728e9b4f0faaae2cf5102b4d95587f523ac5df5fff34051ffd2bf": {
       "code_version": "cycle-001",
       "config": {

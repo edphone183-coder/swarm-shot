@@ -8,3 +8,4 @@ __pycache__/
 checkpoints/*.pkl
 data/raw/**/*.parquet
 data/raw/hf_econ_calendar/*.csv
+data/raw/hf_lynx_sample/README.md
