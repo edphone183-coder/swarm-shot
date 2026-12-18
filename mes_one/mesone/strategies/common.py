@@ -40,13 +40,26 @@ class CommonParams:
 
 COMMON = CommonParams()
 
+# Stop-size limits are in ticks, and a tick is a different fraction of price on each market. The
+# Nasdaq-100 contracts move roughly four times as many 0.25 ticks as the S&P 500 contracts, so
+# their limits are four times wider. Fixed a priori (cycle 003 pre-registration), not fitted.
+COMMON_BY_SYMBOL: dict[str, CommonParams] = {
+    "MNQ": CommonParams(min_risk_ticks=24, max_risk_ticks=320),
+    "NQ": CommonParams(min_risk_ticks=24, max_risk_ticks=320),
+}
+
+
+def common_for(symbol: str) -> CommonParams:
+    return COMMON_BY_SYMBOL.get(symbol, COMMON)
+
 REQUIRED_COLUMNS = ("atr14", "et_minute", "is_rth", "mins_remaining_expected_range")
 
 
 class Context:
     """Arrays shared by the strategies for one (bars, feats) pair. Built once per call."""
 
-    def __init__(self, bars: Bars, feats: pd.DataFrame, common: CommonParams = COMMON) -> None:
+    def __init__(self, bars: Bars, feats: pd.DataFrame, common: CommonParams | None = None) -> None:
+        common = common if common is not None else common_for(bars.symbol)
         if len(feats) != len(bars):
             raise ValueError(f"feats has {len(feats)} rows but bars has {len(bars)}")
         missing = [k for k in REQUIRED_COLUMNS if k not in feats.columns]
