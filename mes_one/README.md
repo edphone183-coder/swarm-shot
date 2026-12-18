@@ -3,8 +3,9 @@
 A simulation-only research system for Micro E-mini S&P 500 (MES) futures, written from scratch in Python.
 It never connects to a broker, never places orders and has no code path that could.
 
-**Current result (cycles 001 to 003): no trading edge has been found. The protected champion is NO-TRADE.**
-Cycle 003's learner reached a 73% win rate and still lost money (small wins, large losses).
+**Current result (cycles 001 to 004): no trading edge has been established. The protected champion is NO-TRADE.**
+The owner's rule is 3:1 reward-to-risk. At 3:1 the best run so far wins 35.5% and is slightly below break-even;
+one lead (noise-band momentum in New York hours) awaits a one-time test on sealed data.
 Six rule-based strategies lost money after costs on 58 days of 2026 data and again, unchanged, on 318 days of
 2020–2024 data. All figures are preliminary against the 120,000-trade standard the project sets itself.
 
@@ -13,7 +14,7 @@ Six rule-based strategies lost money after costs on 58 days of 2026 data and aga
 | To do this | Read or run |
 |---|---|
 | Understand where the project stands | `PROJECT_STATE.md` |
-| Read the latest report | `reports/cycle_003/REPORT.md` (earlier: `cycle_002`, `cycle_001`) |
+| Read the latest report | `reports/cycle_004/REPORT.md` (earlier: `cycle_003`, `cycle_002`, `cycle_001`) |
 | See the dashboard | open `reports/dashboard.html` in a browser |
 | See what is weak or missing | `KNOWN_WEAKNESSES.md` |
 | See what was learned | `DISCOVERIES.md`, `RESEARCH_HISTORY.md` |
@@ -46,6 +47,7 @@ mesone/risk         independent risk engine (integer contracts, daily/weekly lim
 mesone/memory       SQLite store: decisions frozen before outcomes, hash-chained audit log
 mesone/models       trade-quality models, walk-forward validation, drift monitoring
 mesone/learning     research only: bracket shapes and the praised-and-scolded adaptive learner
+mesone/sessions     research only: Asia/London/New York sessions, session features and entry rules
 mesone/evaluation   metrics, statistics, champion registry and the 15 promotion rules
 mesone/research     Monte Carlo account simulation, $10k-to-$500k challenge
 mesone/audit        independent replay auditor (shares no code with the simulator)

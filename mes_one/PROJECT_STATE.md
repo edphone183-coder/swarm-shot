@@ -1,10 +1,10 @@
 # PROJECT STATE — MES One
 
-Last updated: 2026-12-18, end of cycle 003.
+Last updated: 2026-12-18, end of cycle 004.
 
 ## Current project status
 
-The research platform is built, tested and independently audited. Three research cycles have been run.
+The research platform is built, tested and independently audited. Four research cycles have been run.
 **No trading edge has been found.** Cycle 003 added a learner that is praised for gains and scolded for losses.
 It reached a 73% win rate on two datasets and lost money on both, because its wins averaged $24 and its losses $87.
 In cycles 001 and 002, six rule-based intraday strategies lost money after costs on 58 days of 2026
@@ -75,6 +75,12 @@ All five NQ runs lost more than the $10,000 starting balance (bankruptcies of th
 Locked to 3:1 (addendum 003b) the learner won 22.5% of 448 NQ trades (−$5,038.00) and 21.0% of 391 ES trades
 (−$4,132.00). Break-even is 25% planned and about 31% realised. Do not present sub-3:1 results as the bot's.
 
+**Cycle 004 (3:1 only; sessions, news, two new entry rules; `reports/cycle_004/REPORT.md`):** the learner won
+35.5% of 701 NQ trades (−$3,259.50; daily result −$1.89, interval −4.34 to +0.63) and 28.8% of 236 ES trades
+(−$3,110.75). Not profitable; pre-registered test failed. **Lead:** the noise-band rule in New York hours made
++$3,446.50 after costs on NQ (775 trades, 38.8% wins) and −$521.00 on ES (153 trades). It is one arm of six,
+picked afterwards, and needs a one-time test on sealed data before anything is claimed.
+
 Official 120,000-trade win rate: **PRELIMINARY RESULTS — INSUFFICIENT SAMPLE SIZE.** The largest single run has
 4,813 trades across both streams.
 
@@ -106,6 +112,7 @@ Not verified:
 | `data/raw/topstepx_github/` | MES and ES CSVs, 2026-01-20 to 2026-04-15 | No. See `PROVENANCE.md` there |
 | `data/raw/hf_es_continuous_1m/` | ES one-minute parquet, 2020-11-17 to 2024-07-19 | No. See `PROVENANCE.md` there |
 | `data/raw/hf_nq_1min/` | NQ one-minute parquet by year, 2015-01-01 to 2025-07-25 (MIT licence) | No. `PROVENANCE.md` and `SHA256SUMS` are |
+| `data/raw/hf_econ_calendar/` | economic-calendar snapshot 2007 to 2025-04 (MIT licence, poor timestamps) | No. `PROVENANCE.md` is |
 | `data/manifests/topstepx_github.json` | file hashes and row counts | Yes |
 | `data/economic/fomc_meetings.csv` | 63 FOMC meetings 2019–2026 | Yes |
 | `data/processed/memory.sqlite` | trades, decisions, experiments, audit chain (latest cycle) | No |
@@ -134,12 +141,15 @@ in the pipeline passes it. Opening the vault is a one-time, pre-registered event
 6. Research only (`mesone/learning/`): an adaptive learner chooses among six bracket shapes per signal, learns
    after each day, is praised for gains and scolded for losses, and benches losing combinations. It is not part
    of the protected model.
+7. Research only (`mesone/sessions/`): round-the-clock trading in three sessions with two session-generic entry
+   rules, session and multi-timeframe inputs and scheduled-news inputs, at 3:1. Not part of the protected model.
 
 ## Completed research
 
 - Cycle 001: `reports/cycle_001/REPORT.md`.
 - Cycle 002: `reports/cycle_002/REPORT.md`.
 - Cycle 003: `reports/cycle_003/REPORT.md`.
+- Cycle 004: `reports/cycle_004/REPORT.md`.
 - Full log: `RESEARCH_HISTORY.md`.
 
 ## Rejected hypotheses
@@ -193,6 +203,8 @@ See `KNOWN_WEAKNESSES.md` (ranked, with a cycle 002 update).
 
 ## Next research objectives
 
+0. **Next:** freeze the noise rule in New York hours exactly as coded and test it once on sealed NQ 2022–2025,
+   pre-registered. Ask the owner before opening the vault: it can be used only once.
 1. Do not tune the six baselines, their brackets or the learner's settings further. Three datasets agree the
    entries have no edge before costs, and no bracket or learning rule changes that.
 2. Test the owner's own bot inside this harness once its rules and data are supplied.
@@ -212,6 +224,7 @@ python -m mesone.pipeline.replication_verdicts reports/cycle_002/results_full.js
 python -m research.exploratory.cycle_002_gate_attribution
 python -m mesone.pipeline.run_adaptive                                  # cycle 003 learner, NQ 2015–2021 and ES (about 4 minutes)
 python -m mesone.pipeline.run_adaptive_3to1                             # the same learner locked to 3:1
+python -m mesone.pipeline.run_sessions                                  # cycle 004: sessions and news at 3:1 (about 1 minute)
 python -m mesone.dashboard.build reports/dashboard_data.json reports/dashboard.html
 ```
 

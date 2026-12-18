@@ -122,3 +122,21 @@ With only the 3:1-after-costs bracket the primary learner won 22.5% of 448 NQ tr
 Picking the highest of many noisy estimates overstates every estimate. Scolding cut losses to a tenth of the
 take-everything book by refusing 93% of trades; it did not raise the win rate above break-even.
 
+## D20 — Sessions differ sharply, and the quiet ones are the expensive ones (measured, two datasets)
+NQ one-minute bars average 7.3 ticks in Asia hours, 9.8 in London hours and 19.5 in New York hours, with volume
+53, 121 and 760 contracts per minute. ES shows the same order. A fixed $7 cost is a larger share of every move
+at night. Both entry rules lost in Asia hours on both datasets.
+
+## D21 — Session-aware entries at 3:1 reach 35.5% wins on NQ and are close to break-even (measured, one dataset)
+The cycle 004 learner won 35.5% of 701 NQ trades (22.5% in cycle 003b) for −$3,259.50; daily result −$1.89
+(−4.34 to +0.63). On ES it won 28.8% of 236 and lost $3,110.75. Realised payoff was 1.55, so break-even was 39%.
+**A planned 3:1 is not a realised 3:1.**
+
+## D22 — Lead: noise-band momentum in New York hours (exploratory, best of six arms)
+Taking every signal: NQ 775 trades, 38.8% wins, +$3,446.50 after costs (+$8,871.50 before). ES 153 trades, 32.7%
+wins, −$521.00 after costs (+$550.00 before). Not tested with its own interval, chosen after seeing six arms, and
+reported by secondary sources to have weakened after publication. To be tested once on sealed data.
+
+## D23 — News inputs and extra inputs did not help (measured)
+Eleven scheduled-news inputs changed the learner's net result by −$1.10 per day (−3.01 to +0.80) on NQ and −$2.82
+(−8.73 to +2.92) on ES. With hundreds of trades, more inputs are more ways to fit noise.

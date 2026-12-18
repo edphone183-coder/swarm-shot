@@ -1,0 +1,1700 @@
+{
+ "generated_at": "2026-12-18T20:56:09Z",
+ "cycle": "004",
+ "banner": "PRELIMINARY RESULTS \u2014 INSUFFICIENT SAMPLE SIZE",
+ "category": "historical walk-forward simulation (test-then-train); not live, not paper",
+ "streams": {
+  "nq": {
+   "stream": "nq",
+   "label": "NQ one-minute 2015\u20132021 with MNQ economics (third-party, unverified). NQ 2022\u20132025 sealed, not loaded.",
+   "symbol": "MNQ",
+   "tick_usd": 0.5,
+   "bars": 2408512,
+   "first_day": 20150102,
+   "last_day": 20211231,
+   "evaluated_days": 1729,
+   "signals": 9456,
+   "candidates": 9456,
+   "news_features": true,
+   "planned_net_rr": 3.0,
+   "no_skill_win_chance": 0.2022,
+   "session_character": {
+    "ASIA": {
+     "mean_one_minute_range_ticks": 7.27,
+     "mean_volume_per_minute": 53.1,
+     "median_session_range_ticks": 136.0
+    },
+    "LONDON": {
+     "mean_one_minute_range_ticks": 9.77,
+     "mean_volume_per_minute": 121.1,
+     "median_session_range_ticks": 151.0
+    },
+    "NY": {
+     "mean_one_minute_range_ticks": 19.52,
+     "mean_volume_per_minute": 760.1,
+     "median_session_range_ticks": 286.0
+    }
+   },
+   "every_candidate_by_arm": {
+    "noise@ASIA": {
+     "candidates": 1246,
+     "win_rate": 0.3098,
+     "pre_cost_ticks_per_trade": -4.524,
+     "net_usd_per_trade": -9.26
+    },
+    "noise@LONDON": {
+     "candidates": 1231,
+     "win_rate": 0.3225,
+     "pre_cost_ticks_per_trade": 0.795,
+     "net_usd_per_trade": -6.6
+    },
+    "noise@NY": {
+     "candidates": 1406,
+     "win_rate": 0.3862,
+     "pre_cost_ticks_per_trade": 14.979,
+     "net_usd_per_trade": 0.49
+    },
+    "sorb@ASIA": {
+     "candidates": 1138,
+     "win_rate": 0.3207,
+     "pre_cost_ticks_per_trade": 1.999,
+     "net_usd_per_trade": -6.0
+    },
+    "sorb@LONDON": {
+     "candidates": 1407,
+     "win_rate": 0.2935,
+     "pre_cost_ticks_per_trade": -1.564,
+     "net_usd_per_trade": -7.78
+    },
+    "sorb@NY": {
+     "candidates": 2026,
+     "win_rate": 0.3421,
+     "pre_cost_ticks_per_trade": 4.412,
+     "net_usd_per_trade": -4.79
+    }
+   },
+   "benchmark_take_everything": {
+    "trades": 6064,
+    "evaluated_days": 1729,
+    "wins": 1931,
+    "win_rate": 0.3184366754617414,
+    "win_rate_wilson95": [
+     0.3068292213130726,
+     0.3302740196097768
+    ],
+    "net_usd": -33594.0,
+    "expectancy_usd": -5.5399,
+    "mean_r": -0.1843,
+    "profit_before_costs_usd": 8854.0,
+    "pre_cost_ticks_per_trade": 2.9202,
+    "avg_win_usd": 63.33,
+    "avg_loss_usd": -37.72,
+    "payoff": 1.6791,
+    "profit_factor": 0.7845,
+    "max_drawdown_usd": 34504.0,
+    "trades_per_day": 3.507,
+    "days_with_trades": 1649,
+    "daily_net_usd": {
+     "mean": -19.42972816657027,
+     "lo": -24.713591671486405,
+     "hi": -14.053882301908617
+    },
+    "daily_pre_cost_ticks": {
+     "mean": 10.241758241758241,
+     "lo": -0.2881000578368975,
+     "hi": 20.875795257374207
+    },
+    "selection_effect_pre_cost_ticks_per_day": {
+     "mean": -0.30233305598438875,
+     "lo": -10.875714351391382,
+     "hi": 10.118002833146093
+    },
+    "shape_mix": {
+     "net3.0": 6064
+    },
+    "strategy_mix": {
+     "noise@ASIA": 757,
+     "noise@LONDON": 741,
+     "noise@NY": 775,
+     "sorb@ASIA": 997,
+     "sorb@LONDON": 1177,
+     "sorb@NY": 1617
+    },
+    "by_year": {
+     "2015": {
+      "trades": 534,
+      "win_rate": 0.3109,
+      "net_usd": -3368.5
+     },
+     "2016": {
+      "trades": 672,
+      "win_rate": 0.2946,
+      "net_usd": -5193.5
+     },
+     "2017": {
+      "trades": 487,
+      "win_rate": 0.3142,
+      "net_usd": -3283.0
+     },
+     "2018": {
+      "trades": 1001,
+      "win_rate": 0.3047,
+      "net_usd": -7114.5
+     },
+     "2019": {
+      "trades": 950,
+      "win_rate": 0.3242,
+      "net_usd": -5985.0
+     },
+     "2020": {
+      "trades": 1179,
+      "win_rate": 0.3282,
+      "net_usd": -4497.5
+     },
+     "2021": {
+      "trades": 1241,
+      "win_rate": 0.3336,
+      "net_usd": -4152.0
+     }
+    },
+    "by_arm": {
+     "noise@ASIA": {
+      "trades": 757,
+      "win_rate": 0.3052,
+      "win_rate_wilson95": [
+       0.2734,
+       0.3389
+      ],
+      "net_usd": -7460.0,
+      "net_usd_per_trade": -9.85,
+      "profit_before_costs_usd": -2161.0,
+      "pre_cost_ticks_per_trade": -5.709
+     },
+     "noise@LONDON": {
+      "trades": 741,
+      "win_rate": 0.3158,
+      "win_rate_wilson95": [
+       0.2833,
+       0.3501
+      ],
+      "net_usd": -3811.0,
+      "net_usd_per_trade": -5.14,
+      "profit_before_costs_usd": 1376.0,
+      "pre_cost_ticks_per_trade": 3.714
+     },
+     "noise@NY": {
+      "trades": 775,
+      "win_rate": 0.3884,
+      "win_rate_wilson95": [
+       0.3547,
+       0.4232
+      ],
+      "net_usd": 3446.5,
+      "net_usd_per_trade": 4.45,
+      "profit_before_costs_usd": 8871.5,
+      "pre_cost_ticks_per_trade": 22.894
+     },
+     "sorb@ASIA": {
+      "trades": 997,
+      "win_rate": 0.3119,
+      "win_rate_wilson95": [
+       0.2839,
+       0.3414
+      ],
+      "net_usd": -5616.5,
+      "net_usd_per_trade": -5.63,
+      "profit_before_costs_usd": 1362.5,
+      "pre_cost_ticks_per_trade": 2.733
+     },
+     "sorb@LONDON": {
+      "trades": 1177,
+      "win_rate": 0.2846,
+      "win_rate_wilson95": [
+       0.2596,
+       0.3111
+      ],
+      "net_usd": -8824.0,
+      "net_usd_per_trade": -7.5,
+      "profit_before_costs_usd": -585.0,
+      "pre_cost_ticks_per_trade": -0.994
+     },
+     "sorb@NY": {
+      "trades": 1617,
+      "win_rate": 0.321,
+      "win_rate_wilson95": [
+       0.2987,
+       0.3441
+      ],
+      "net_usd": -11329.0,
+      "net_usd_per_trade": -7.01,
+      "profit_before_costs_usd": -10.0,
+      "pre_cost_ticks_per_trade": -0.012
+     }
+    }
+   },
+   "runs": {
+    "S1_learner": {
+     "trades": 701,
+     "evaluated_days": 1729,
+     "wins": 249,
+     "win_rate": 0.35520684736091296,
+     "win_rate_wilson95": [
+      0.3206563916910258,
+      0.3913355783334821
+     ],
+     "net_usd": -3259.5,
+     "expectancy_usd": -4.6498,
+     "mean_r": -0.1354,
+     "profit_before_costs_usd": 1647.5,
+     "pre_cost_ticks_per_trade": 4.7004,
+     "avg_win_usd": 76.91,
+     "avg_loss_usd": -49.58,
+     "payoff": 1.5512,
+     "profit_factor": 0.8546,
+     "max_drawdown_usd": 3838.0,
+     "trades_per_day": 0.405,
+     "days_with_trades": 512,
+     "daily_net_usd": {
+      "mean": -1.8851937536148062,
+      "lo": -4.337348178137652,
+      "hi": 0.6343406593406599
+     },
+     "daily_pre_cost_ticks": {
+      "mean": 1.9057258530942742,
+      "lo": -2.8514748409485247,
+      "hi": 7.048207056101794
+     },
+     "selection_effect_pre_cost_ticks_per_day": {
+      "mean": 0.6868261169930899,
+      "lo": -4.237432244831106,
+      "hi": 5.499645087085789
+     },
+     "shape_mix": {
+      "net3.0": 701
+     },
+     "strategy_mix": {
+      "noise@ASIA": 30,
+      "noise@LONDON": 121,
+      "noise@NY": 193,
+      "sorb@ASIA": 84,
+      "sorb@LONDON": 74,
+      "sorb@NY": 199
+     },
+     "by_year": {
+      "2015": {
+       "trades": 147,
+       "win_rate": 0.2925,
+       "net_usd": -1610.5
+      },
+      "2016": {
+       "trades": 96,
+       "win_rate": 0.2812,
+       "net_usd": -1370.5
+      },
+      "2017": {
+       "trades": 12,
+       "win_rate": 0.5833,
+       "net_usd": 29.5
+      },
+      "2018": {
+       "trades": 79,
+       "win_rate": 0.2785,
+       "net_usd": -640.5
+      },
+      "2019": {
+       "trades": 46,
+       "win_rate": 0.4348,
+       "net_usd": 90.0
+      },
+      "2020": {
+       "trades": 171,
+       "win_rate": 0.4094,
+       "net_usd": 1176.0
+      },
+      "2021": {
+       "trades": 150,
+       "win_rate": 0.4,
+       "net_usd": -933.5
+      }
+     },
+     "by_arm": {
+      "noise@ASIA": {
+       "trades": 30,
+       "win_rate": 0.4,
+       "win_rate_wilson95": [
+        0.2459,
+        0.5768
+       ],
+       "net_usd": -269.5,
+       "net_usd_per_trade": -8.98,
+       "profit_before_costs_usd": -59.5,
+       "pre_cost_ticks_per_trade": -3.967
+      },
+      "noise@LONDON": {
+       "trades": 121,
+       "win_rate": 0.3884,
+       "win_rate_wilson95": [
+        0.3063,
+        0.4774
+       ],
+       "net_usd": 264.0,
+       "net_usd_per_trade": 2.18,
+       "profit_before_costs_usd": 1111.0,
+       "pre_cost_ticks_per_trade": 18.364
+      },
+      "noise@NY": {
+       "trades": 193,
+       "win_rate": 0.4197,
+       "win_rate_wilson95": [
+        0.3523,
+        0.4902
+       ],
+       "net_usd": 1985.5,
+       "net_usd_per_trade": 10.29,
+       "profit_before_costs_usd": 3336.5,
+       "pre_cost_ticks_per_trade": 34.575
+      },
+      "sorb@ASIA": {
+       "trades": 84,
+       "win_rate": 0.3929,
+       "win_rate_wilson95": [
+        0.2953,
+        0.4998
+       ],
+       "net_usd": -265.5,
+       "net_usd_per_trade": -3.16,
+       "profit_before_costs_usd": 322.5,
+       "pre_cost_ticks_per_trade": 7.679
+      },
+      "sorb@LONDON": {
+       "trades": 74,
+       "win_rate": 0.3649,
+       "win_rate_wilson95": [
+        0.2644,
+        0.4787
+       ],
+       "net_usd": -210.5,
+       "net_usd_per_trade": -2.84,
+       "profit_before_costs_usd": 307.5,
+       "pre_cost_ticks_per_trade": 8.311
+      },
+      "sorb@NY": {
+       "trades": 199,
+       "win_rate": 0.2462,
+       "win_rate_wilson95": [
+        0.1916,
+        0.3105
+       ],
+       "net_usd": -4763.5,
+       "net_usd_per_trade": -23.94,
+       "profit_before_costs_usd": -3370.5,
+       "pre_cost_ticks_per_trade": -33.874
+      }
+     },
+     "mean_predicted_win_chance": 0.4372,
+     "praise": {
+      "count": 249,
+      "total_r": 302.91
+     },
+     "scolding": {
+      "count": 452,
+      "total_r": -795.65
+     },
+     "bench_events": {
+      "benched": 13,
+      "reinstated": 11
+     },
+     "arms_benched_at_end": [
+      "noise@ASIA|net3.0",
+      "noise@LONDON|net3.0"
+     ],
+     "top_weights": {
+      "net3.0": [
+       [
+        "ev_cpi_surprise_z",
+        -0.6698
+       ],
+       [
+        "mom240",
+        0.3644
+       ],
+       [
+        "is_london",
+        0.2959
+       ],
+       [
+        "is_asia",
+        -0.2874
+       ],
+       [
+        "rel_volume",
+        -0.2858
+       ]
+      ]
+     }
+    },
+    "S2_no_extra_scolding": {
+     "trades": 974,
+     "evaluated_days": 1729,
+     "wins": 321,
+     "win_rate": 0.3295687885010267,
+     "win_rate_wilson95": [
+      0.3007686005947118,
+      0.35970805745126444
+     ],
+     "net_usd": -6804.5,
+     "expectancy_usd": -6.9861,
+     "mean_r": -0.189,
+     "profit_before_costs_usd": 13.5,
+     "pre_cost_ticks_per_trade": 0.0277,
+     "avg_win_usd": 76.19,
+     "avg_loss_usd": -47.87,
+     "payoff": 1.5915,
+     "profit_factor": 0.7823,
+     "max_drawdown_usd": 7206.5,
+     "trades_per_day": 0.563,
+     "days_with_trades": 679,
+     "daily_net_usd": {
+      "mean": -3.935511856564488,
+      "lo": -6.95670908039329,
+      "hi": -0.7857648930017342
+     },
+     "daily_pre_cost_ticks": {
+      "mean": 0.015615962984384037,
+      "lo": -5.637651821862348,
+      "hi": 6.339517061885482
+     },
+     "selection_effect_pre_cost_ticks_per_day": {
+      "mean": -1.6779765376754634,
+      "lo": -7.651258465676116,
+      "hi": 4.025647617296233
+     },
+     "shape_mix": {
+      "net3.0": 974
+     },
+     "strategy_mix": {
+      "noise@ASIA": 30,
+      "noise@LONDON": 150,
+      "noise@NY": 231,
+      "sorb@ASIA": 90,
+      "sorb@LONDON": 95,
+      "sorb@NY": 378
+     },
+     "by_year": {
+      "2015": {
+       "trades": 194,
+       "win_rate": 0.3196,
+       "net_usd": -2010.0
+      },
+      "2016": {
+       "trades": 148,
+       "win_rate": 0.2162,
+       "net_usd": -1945.0
+      },
+      "2017": {
+       "trades": 34,
+       "win_rate": 0.3235,
+       "net_usd": -269.5
+      },
+      "2018": {
+       "trades": 85,
+       "win_rate": 0.3294,
+       "net_usd": -499.0
+      },
+      "2019": {
+       "trades": 76,
+       "win_rate": 0.3553,
+       "net_usd": -267.0
+      },
+      "2020": {
+       "trades": 200,
+       "win_rate": 0.39,
+       "net_usd": 881.5
+      },
+      "2021": {
+       "trades": 237,
+       "win_rate": 0.3502,
+       "net_usd": -2695.5
+      }
+     },
+     "by_arm": {
+      "noise@ASIA": {
+       "trades": 30,
+       "win_rate": 0.2667,
+       "win_rate_wilson95": [
+        0.1418,
+        0.4445
+       ],
+       "net_usd": -346.5,
+       "net_usd_per_trade": -11.55,
+       "profit_before_costs_usd": -136.5,
+       "pre_cost_ticks_per_trade": -9.1
+      },
+      "noise@LONDON": {
+       "trades": 150,
+       "win_rate": 0.3533,
+       "win_rate_wilson95": [
+        0.2814,
+        0.4326
+       ],
+       "net_usd": -777.5,
+       "net_usd_per_trade": -5.18,
+       "profit_before_costs_usd": 272.5,
+       "pre_cost_ticks_per_trade": 3.633
+      },
+      "noise@NY": {
+       "trades": 231,
+       "win_rate": 0.381,
+       "win_rate_wilson95": [
+        0.3208,
+        0.445
+       ],
+       "net_usd": 561.5,
+       "net_usd_per_trade": 2.43,
+       "profit_before_costs_usd": 2178.5,
+       "pre_cost_ticks_per_trade": 18.861
+      },
+      "sorb@ASIA": {
+       "trades": 90,
+       "win_rate": 0.3444,
+       "win_rate_wilson95": [
+        0.2545,
+        0.4472
+       ],
+       "net_usd": -843.0,
+       "net_usd_per_trade": -9.37,
+       "profit_before_costs_usd": -213.0,
+       "pre_cost_ticks_per_trade": -4.733
+      },
+      "sorb@LONDON": {
+       "trades": 95,
+       "win_rate": 0.3368,
+       "win_rate_wilson95": [
+        0.2498,
+        0.4366
+       ],
+       "net_usd": -538.0,
+       "net_usd_per_trade": -5.66,
+       "profit_before_costs_usd": 127.0,
+       "pre_cost_ticks_per_trade": 2.674
+      },
+      "sorb@NY": {
+       "trades": 378,
+       "win_rate": 0.2884,
+       "win_rate_wilson95": [
+        0.245,
+        0.336
+       ],
+       "net_usd": -4861.0,
+       "net_usd_per_trade": -12.86,
+       "profit_before_costs_usd": -2215.0,
+       "pre_cost_ticks_per_trade": -11.72
+      }
+     },
+     "mean_predicted_win_chance": 0.4251,
+     "praise": {
+      "count": 321,
+      "total_r": 381.02
+     },
+     "scolding": {
+      "count": 653,
+      "total_r": -565.11
+     },
+     "bench_events": {
+      "benched": 12,
+      "reinstated": 10
+     },
+     "arms_benched_at_end": [
+      "noise@ASIA|net3.0",
+      "sorb@ASIA|net3.0"
+     ],
+     "top_weights": {
+      "net3.0": [
+       [
+        "ev_cpi_surprise_z",
+        -0.5588
+       ],
+       [
+        "_nan_count",
+        -0.4038
+       ],
+       [
+        "mom240",
+        0.4021
+       ],
+       [
+        "mom5",
+        0.2991
+       ],
+       [
+        "is_asia",
+        -0.2722
+       ]
+      ]
+     }
+    },
+    "S3_no_news": {
+     "trades": 699,
+     "evaluated_days": 1729,
+     "wins": 256,
+     "win_rate": 0.36623748211731044,
+     "win_rate_wilson95": [
+      0.3313435209712242,
+      0.40259363135076687
+     ],
+     "net_usd": -1362.0,
+     "expectancy_usd": -1.9485,
+     "mean_r": -0.1273,
+     "profit_before_costs_usd": 3531.0,
+     "pre_cost_ticks_per_trade": 10.103,
+     "avg_win_usd": 72.52,
+     "avg_loss_usd": -44.98,
+     "payoff": 1.6122,
+     "profit_factor": 0.9317,
+     "max_drawdown_usd": 3305.0,
+     "trades_per_day": 0.404,
+     "days_with_trades": 541,
+     "daily_net_usd": {
+      "mean": -0.7877385772122614,
+      "lo": -2.9144086176980912,
+      "hi": 1.452371312897629
+     },
+     "daily_pre_cost_ticks": {
+      "mean": 4.084441873915558,
+      "lo": -0.11162521688837479,
+      "hi": 8.853267784846734
+     },
+     "selection_effect_pre_cost_ticks_per_day": {
+      "mean": 2.869019740485133,
+      "lo": -1.501377823551066,
+      "hi": 7.3825501578097725
+     },
+     "shape_mix": {
+      "net3.0": 699
+     },
+     "strategy_mix": {
+      "noise@ASIA": 66,
+      "noise@LONDON": 106,
+      "noise@NY": 175,
+      "sorb@ASIA": 83,
+      "sorb@LONDON": 68,
+      "sorb@NY": 201
+     },
+     "by_year": {
+      "2015": {
+       "trades": 133,
+       "win_rate": 0.3233,
+       "net_usd": -1290.5
+      },
+      "2016": {
+       "trades": 134,
+       "win_rate": 0.2836,
+       "net_usd": -1244.0
+      },
+      "2017": {
+       "trades": 21,
+       "win_rate": 0.4286,
+       "net_usd": -38.0
+      },
+      "2018": {
+       "trades": 85,
+       "win_rate": 0.2824,
+       "net_usd": -732.5
+      },
+      "2019": {
+       "trades": 57,
+       "win_rate": 0.4211,
+       "net_usd": 276.0
+      },
+      "2020": {
+       "trades": 118,
+       "win_rate": 0.4492,
+       "net_usd": 1187.0
+      },
+      "2021": {
+       "trades": 151,
+       "win_rate": 0.4305,
+       "net_usd": 480.0
+      }
+     },
+     "by_arm": {
+      "noise@ASIA": {
+       "trades": 66,
+       "win_rate": 0.3182,
+       "win_rate_wilson95": [
+        0.2185,
+        0.4379
+       ],
+       "net_usd": -302.5,
+       "net_usd_per_trade": -4.58,
+       "profit_before_costs_usd": 159.5,
+       "pre_cost_ticks_per_trade": 4.833
+      },
+      "noise@LONDON": {
+       "trades": 106,
+       "win_rate": 0.4434,
+       "win_rate_wilson95": [
+        0.3525,
+        0.5383
+       ],
+       "net_usd": 142.5,
+       "net_usd_per_trade": 1.34,
+       "profit_before_costs_usd": 884.5,
+       "pre_cost_ticks_per_trade": 16.689
+      },
+      "noise@NY": {
+       "trades": 175,
+       "win_rate": 0.44,
+       "win_rate_wilson95": [
+        0.3685,
+        0.5141
+       ],
+       "net_usd": 2171.5,
+       "net_usd_per_trade": 12.41,
+       "profit_before_costs_usd": 3396.5,
+       "pre_cost_ticks_per_trade": 38.817
+      },
+      "sorb@ASIA": {
+       "trades": 83,
+       "win_rate": 0.3373,
+       "win_rate_wilson95": [
+        0.2448,
+        0.4442
+       ],
+       "net_usd": -870.0,
+       "net_usd_per_trade": -10.48,
+       "profit_before_costs_usd": -289.0,
+       "pre_cost_ticks_per_trade": -6.964
+      },
+      "sorb@LONDON": {
+       "trades": 68,
+       "win_rate": 0.2941,
+       "win_rate_wilson95": [
+        0.1992,
+        0.4111
+       ],
+       "net_usd": -461.0,
+       "net_usd_per_trade": -6.78,
+       "profit_before_costs_usd": 15.0,
+       "pre_cost_ticks_per_trade": 0.441
+      },
+      "sorb@NY": {
+       "trades": 201,
+       "win_rate": 0.3134,
+       "win_rate_wilson95": [
+        0.2533,
+        0.3806
+       ],
+       "net_usd": -2042.5,
+       "net_usd_per_trade": -10.16,
+       "profit_before_costs_usd": -635.5,
+       "pre_cost_ticks_per_trade": -6.323
+      }
+     },
+     "mean_predicted_win_chance": 0.4437,
+     "praise": {
+      "count": 256,
+      "total_r": 291.45
+     },
+     "scolding": {
+      "count": 443,
+      "total_r": -760.87
+     },
+     "bench_events": {
+      "benched": 10,
+      "reinstated": 8
+     },
+     "arms_benched_at_end": [
+      "noise@ASIA|net3.0",
+      "noise@LONDON|net3.0"
+     ],
+     "top_weights": {
+      "net3.0": [
+       [
+        "_nan_count",
+        -0.3624
+       ],
+       [
+        "mom240",
+        0.2958
+       ],
+       [
+        "vol_vs_usual",
+        0.2625
+       ],
+       [
+        "rel_volume",
+        -0.2153
+       ],
+       [
+        "mom5",
+        0.1835
+       ]
+      ]
+     }
+    }
+   },
+   "audit": {
+    "S1_learner": {
+     "checked": 701,
+     "failed": 0,
+     "warnings": 0,
+     "mismatch_with_table": 0
+    },
+    "benchmark": {
+     "checked": 6064,
+     "failed": 0,
+     "warnings": 0,
+     "mismatch_with_table": 0
+    }
+   },
+   "verdicts": {
+    "N1_S1_daily_net_interval_above_zero": false,
+    "N2_new_entries_pre_cost_interval_above_zero": false,
+    "N3_S1_selection_interval_above_zero": false,
+    "N4_news_S1_minus_S3": {
+     "pre_cost_ticks_per_trade_difference": {
+      "estimate": -5.402576331788432,
+      "lo": -14.736004283304267,
+      "hi": 4.014223595211755
+     },
+     "net_usd_per_day_difference": {
+      "estimate": -1.0974551764025449,
+      "lo": -3.0090587044534414,
+      "hi": 0.8028484673221518
+     },
+     "method": "day-block stationary bootstrap, 4000 resamples, mean block 3.0 days, same days for both runs"
+    },
+    "N5_scolding_S1_minus_S2": {
+     "pre_cost_ticks_per_trade_difference": {
+      "estimate": 4.672707220837349,
+      "lo": -3.1641539738717332,
+      "hi": 12.318978047109853
+     },
+     "net_usd_per_day_difference": {
+      "estimate": 2.050318102949682,
+      "lo": 0.12547715442452284,
+      "hi": 3.9529858299595144
+     },
+     "method": "day-block stationary bootstrap, 4000 resamples, mean block 3.0 days, same days for both runs"
+    }
+   },
+   "runtime_s": 33.3
+  },
+  "es": {
+   "stream": "es",
+   "label": "ES one-minute 2020-11 to 2024-02 with MES economics as a PROXY (third-party, unverified). 106 later days sealed, not loaded.",
+   "symbol": "MES",
+   "tick_usd": 1.25,
+   "bars": 492529,
+   "first_day": 20201117,
+   "last_day": 20240212,
+   "evaluated_days": 321,
+   "signals": 2363,
+   "candidates": 2363,
+   "news_features": true,
+   "planned_net_rr": 3.0239,
+   "no_skill_win_chance": 0.1932,
+   "session_character": {
+    "ASIA": {
+     "mean_one_minute_range_ticks": 2.98,
+     "mean_volume_per_minute": 138.6,
+     "median_session_range_ticks": 61.0
+    },
+    "LONDON": {
+     "mean_one_minute_range_ticks": 5.0,
+     "mean_volume_per_minute": 467.9,
+     "median_session_range_ticks": 96.0
+    },
+    "NY": {
+     "mean_one_minute_range_ticks": 9.61,
+     "mean_volume_per_minute": 3222.2,
+     "median_session_range_ticks": 182.0
+    }
+   },
+   "every_candidate_by_arm": {
+    "noise@ASIA": {
+     "candidates": 148,
+     "win_rate": 0.3108,
+     "pre_cost_ticks_per_trade": -1.595,
+     "net_usd_per_trade": -8.99
+    },
+    "noise@LONDON": {
+     "candidates": 321,
+     "win_rate": 0.2555,
+     "pre_cost_ticks_per_trade": -6.234,
+     "net_usd_per_trade": -14.79
+    },
+    "noise@NY": {
+     "candidates": 254,
+     "win_rate": 0.374,
+     "pre_cost_ticks_per_trade": 8.035,
+     "net_usd_per_trade": 3.04
+    },
+    "sorb@ASIA": {
+     "candidates": 335,
+     "win_rate": 0.209,
+     "pre_cost_ticks_per_trade": -2.701,
+     "net_usd_per_trade": -10.38
+    },
+    "sorb@LONDON": {
+     "candidates": 384,
+     "win_rate": 0.2682,
+     "pre_cost_ticks_per_trade": -2.367,
+     "net_usd_per_trade": -9.96
+    },
+    "sorb@NY": {
+     "candidates": 332,
+     "win_rate": 0.3283,
+     "pre_cost_ticks_per_trade": 3.102,
+     "net_usd_per_trade": -3.12
+    }
+   },
+   "benchmark_take_everything": {
+    "trades": 1329,
+    "evaluated_days": 321,
+    "wins": 359,
+    "win_rate": 0.27012791572610984,
+    "win_rate_wilson95": [
+     0.24694339519000955,
+     0.2946374913014593
+    ],
+    "net_usd": -11918.0,
+    "expectancy_usd": -8.9676,
+    "mean_r": -0.3041,
+    "profit_before_costs_usd": -2615.0,
+    "pre_cost_ticks_per_trade": -1.5741,
+    "avg_win_usd": 59.4,
+    "avg_loss_usd": -34.27,
+    "payoff": 1.7333,
+    "profit_factor": 0.6415,
+    "max_drawdown_usd": 12113.0,
+    "trades_per_day": 4.14,
+    "days_with_trades": 272,
+    "daily_net_usd": {
+     "mean": -37.12772585669782,
+     "lo": -48.66614096573208,
+     "hi": -26.20708722741433
+    },
+    "daily_pre_cost_ticks": {
+     "mean": -6.517133956386293,
+     "lo": -15.520327102803737,
+     "hi": 2.0910436137071677
+    },
+    "selection_effect_pre_cost_ticks_per_day": {
+     "mean": -4.229995750315214,
+     "lo": -13.150135831867013,
+     "hi": 4.059029438725518
+    },
+    "shape_mix": {
+     "net3.0": 1329
+    },
+    "strategy_mix": {
+     "noise@ASIA": 77,
+     "noise@LONDON": 168,
+     "noise@NY": 153,
+     "sorb@ASIA": 328,
+     "sorb@LONDON": 325,
+     "sorb@NY": 278
+    },
+    "by_year": {
+     "2021": {
+      "trades": 187,
+      "win_rate": 0.2888,
+      "net_usd": -1602.75
+     },
+     "2022": {
+      "trades": 332,
+      "win_rate": 0.2711,
+      "net_usd": -3259.0
+     },
+     "2023": {
+      "trades": 665,
+      "win_rate": 0.2647,
+      "net_usd": -5852.5
+     },
+     "2024": {
+      "trades": 145,
+      "win_rate": 0.269,
+      "net_usd": -1203.75
+     }
+    },
+    "by_arm": {
+     "noise@ASIA": {
+      "trades": 77,
+      "win_rate": 0.3117,
+      "win_rate_wilson95": [
+       0.2193,
+       0.422
+      ],
+      "net_usd": -732.75,
+      "net_usd_per_trade": -9.52,
+      "profit_before_costs_usd": -193.75,
+      "pre_cost_ticks_per_trade": -2.013
+     },
+     "noise@LONDON": {
+      "trades": 168,
+      "win_rate": 0.25,
+      "win_rate_wilson95": [
+       0.1906,
+       0.3206
+      ],
+      "net_usd": -2509.75,
+      "net_usd_per_trade": -14.94,
+      "profit_before_costs_usd": -1333.75,
+      "pre_cost_ticks_per_trade": -6.351
+     },
+     "noise@NY": {
+      "trades": 153,
+      "win_rate": 0.3268,
+      "win_rate_wilson95": [
+       0.2575,
+       0.4046
+      ],
+      "net_usd": -521.0,
+      "net_usd_per_trade": -3.41,
+      "profit_before_costs_usd": 550.0,
+      "pre_cost_ticks_per_trade": 2.876
+     },
+     "sorb@ASIA": {
+      "trades": 328,
+      "win_rate": 0.2043,
+      "win_rate_wilson95": [
+       0.1642,
+       0.2512
+      ],
+      "net_usd": -3418.5,
+      "net_usd_per_trade": -10.42,
+      "profit_before_costs_usd": -1122.5,
+      "pre_cost_ticks_per_trade": -2.738
+     },
+     "sorb@LONDON": {
+      "trades": 325,
+      "win_rate": 0.2831,
+      "win_rate_wilson95": [
+       0.2369,
+       0.3344
+      ],
+      "net_usd": -2862.5,
+      "net_usd_per_trade": -8.81,
+      "profit_before_costs_usd": -587.5,
+      "pre_cost_ticks_per_trade": -1.446
+     },
+     "sorb@NY": {
+      "trades": 278,
+      "win_rate": 0.3022,
+      "win_rate_wilson95": [
+       0.2512,
+       0.3585
+      ],
+      "net_usd": -1873.5,
+      "net_usd_per_trade": -6.74,
+      "profit_before_costs_usd": 72.5,
+      "pre_cost_ticks_per_trade": 0.209
+     }
+    }
+   },
+   "runs": {
+    "S1_learner": {
+     "trades": 236,
+     "evaluated_days": 321,
+     "wins": 68,
+     "win_rate": 0.288135593220339,
+     "win_rate_wilson95": [
+      0.23411164378845073,
+      0.34894626249805094
+     ],
+     "net_usd": -3110.75,
+     "expectancy_usd": -13.1811,
+     "mean_r": -0.3153,
+     "profit_before_costs_usd": -1458.75,
+     "pre_cost_ticks_per_trade": -4.9449,
+     "avg_win_usd": 60.87,
+     "avg_loss_usd": -43.15,
+     "payoff": 1.4105,
+     "profit_factor": 0.5709,
+     "max_drawdown_usd": 3172.75,
+     "trades_per_day": 0.735,
+     "days_with_trades": 143,
+     "daily_net_usd": {
+      "mean": -9.690809968847352,
+      "lo": -16.950954049844235,
+      "hi": -3.0528816199376942
+     },
+     "daily_pre_cost_ticks": {
+      "mean": -3.635514018691589,
+      "lo": -9.427102803738318,
+      "hi": 1.6884735202492211
+     },
+     "selection_effect_pre_cost_ticks_per_day": {
+      "mean": -3.229370590074,
+      "lo": -8.850322940922355,
+      "hi": 1.9895995111106477
+     },
+     "shape_mix": {
+      "net3.0": 236
+     },
+     "strategy_mix": {
+      "noise@ASIA": 14,
+      "noise@LONDON": 30,
+      "noise@NY": 52,
+      "sorb@ASIA": 30,
+      "sorb@LONDON": 46,
+      "sorb@NY": 64
+     },
+     "by_year": {
+      "2021": {
+       "trades": 48,
+       "win_rate": 0.375,
+       "net_usd": -223.5
+      },
+      "2022": {
+       "trades": 59,
+       "win_rate": 0.1864,
+       "net_usd": -1746.75
+      },
+      "2023": {
+       "trades": 108,
+       "win_rate": 0.3148,
+       "net_usd": -714.75
+      },
+      "2024": {
+       "trades": 21,
+       "win_rate": 0.2381,
+       "net_usd": -425.75
+      }
+     },
+     "by_arm": {
+      "noise@ASIA": {
+       "trades": 14,
+       "win_rate": 0.5,
+       "win_rate_wilson95": [
+        0.268,
+        0.732
+       ],
+       "net_usd": -34.25,
+       "net_usd_per_trade": -2.45,
+       "profit_before_costs_usd": 63.75,
+       "pre_cost_ticks_per_trade": 3.643
+      },
+      "noise@LONDON": {
+       "trades": 30,
+       "win_rate": 0.3,
+       "win_rate_wilson95": [
+        0.1666,
+        0.4788
+       ],
+       "net_usd": -780.0,
+       "net_usd_per_trade": -26.0,
+       "profit_before_costs_usd": -570.0,
+       "pre_cost_ticks_per_trade": -15.2
+      },
+      "noise@NY": {
+       "trades": 52,
+       "win_rate": 0.25,
+       "win_rate_wilson95": [
+        0.1523,
+        0.3821
+       ],
+       "net_usd": -564.0,
+       "net_usd_per_trade": -10.85,
+       "profit_before_costs_usd": -200.0,
+       "pre_cost_ticks_per_trade": -3.077
+      },
+      "sorb@ASIA": {
+       "trades": 30,
+       "win_rate": 0.1667,
+       "win_rate_wilson95": [
+        0.0734,
+        0.3356
+       ],
+       "net_usd": -245.0,
+       "net_usd_per_trade": -8.17,
+       "profit_before_costs_usd": -35.0,
+       "pre_cost_ticks_per_trade": -0.933
+      },
+      "sorb@LONDON": {
+       "trades": 46,
+       "win_rate": 0.3261,
+       "win_rate_wilson95": [
+        0.2087,
+        0.4703
+       ],
+       "net_usd": -440.75,
+       "net_usd_per_trade": -9.58,
+       "profit_before_costs_usd": -118.75,
+       "pre_cost_ticks_per_trade": -2.065
+      },
+      "sorb@NY": {
+       "trades": 64,
+       "win_rate": 0.2969,
+       "win_rate_wilson95": [
+        0.1991,
+        0.4177
+       ],
+       "net_usd": -1046.75,
+       "net_usd_per_trade": -16.36,
+       "profit_before_costs_usd": -598.75,
+       "pre_cost_ticks_per_trade": -7.484
+      }
+     },
+     "mean_predicted_win_chance": 0.4499,
+     "praise": {
+      "count": 68,
+      "total_r": 79.67
+     },
+     "scolding": {
+      "count": 168,
+      "total_r": -308.16
+     },
+     "bench_events": {
+      "benched": 4,
+      "reinstated": 2
+     },
+     "arms_benched_at_end": [
+      "noise@LONDON|net3.0",
+      "sorb@ASIA|net3.0"
+     ],
+     "top_weights": {
+      "net3.0": [
+       [
+        "_nan_count",
+        -0.7644
+       ],
+       [
+        "ev_n_high_today",
+        -0.5032
+       ],
+       [
+        "pos_in_sess_range",
+        0.3933
+       ],
+       [
+        "side",
+        0.3166
+       ],
+       [
+        "close_loc",
+        0.3026
+       ]
+      ]
+     }
+    },
+    "S2_no_extra_scolding": {
+     "trades": 302,
+     "evaluated_days": 321,
+     "wins": 89,
+     "win_rate": 0.2947019867549669,
+     "win_rate_wilson95": [
+      0.24612063853034646,
+      0.34844054202988106
+     ],
+     "net_usd": -2459.0,
+     "expectancy_usd": -8.1424,
+     "mean_r": -0.2226,
+     "profit_before_costs_usd": -345.0,
+     "pre_cost_ticks_per_trade": -0.9139,
+     "avg_win_usd": 72.45,
+     "avg_loss_usd": -41.82,
+     "payoff": 1.7326,
+     "profit_factor": 0.7239,
+     "max_drawdown_usd": 2593.75,
+     "trades_per_day": 0.941,
+     "days_with_trades": 161,
+     "daily_net_usd": {
+      "mean": -7.660436137071651,
+      "lo": -14.75418613707165,
+      "hi": -0.5240848909657319
+     },
+     "daily_pre_cost_ticks": {
+      "mean": -0.8598130841121495,
+      "lo": -6.380140186915887,
+      "hi": 4.829361370716513
+     },
+     "selection_effect_pre_cost_ticks_per_day": {
+      "mean": -0.34008717122015086,
+      "lo": -5.89745782802474,
+      "hi": 5.076433390581154
+     },
+     "shape_mix": {
+      "net3.0": 302
+     },
+     "strategy_mix": {
+      "noise@ASIA": 24,
+      "noise@LONDON": 30,
+      "noise@NY": 68,
+      "sorb@ASIA": 30,
+      "sorb@LONDON": 74,
+      "sorb@NY": 76
+     },
+     "by_year": {
+      "2021": {
+       "trades": 67,
+       "win_rate": 0.3433,
+       "net_usd": -320.25
+      },
+      "2022": {
+       "trades": 81,
+       "win_rate": 0.2716,
+       "net_usd": -1139.5
+      },
+      "2023": {
+       "trades": 136,
+       "win_rate": 0.2941,
+       "net_usd": -575.75
+      },
+      "2024": {
+       "trades": 18,
+       "win_rate": 0.2222,
+       "net_usd": -423.5
+      }
+     },
+     "by_arm": {
+      "noise@ASIA": {
+       "trades": 24,
+       "win_rate": 0.3333,
+       "win_rate_wilson95": [
+        0.1797,
+        0.5329
+       ],
+       "net_usd": -259.25,
+       "net_usd_per_trade": -10.8,
+       "profit_before_costs_usd": -91.25,
+       "pre_cost_ticks_per_trade": -3.042
+      },
+      "noise@LONDON": {
+       "trades": 30,
+       "win_rate": 0.2667,
+       "win_rate_wilson95": [
+        0.1418,
+        0.4445
+       ],
+       "net_usd": -567.5,
+       "net_usd_per_trade": -18.92,
+       "profit_before_costs_usd": -357.5,
+       "pre_cost_ticks_per_trade": -9.533
+      },
+      "noise@NY": {
+       "trades": 68,
+       "win_rate": 0.2794,
+       "win_rate_wilson95": [
+        0.1868,
+        0.3956
+       ],
+       "net_usd": -762.25,
+       "net_usd_per_trade": -11.21,
+       "profit_before_costs_usd": -286.25,
+       "pre_cost_ticks_per_trade": -3.368
+      },
+      "sorb@ASIA": {
+       "trades": 30,
+       "win_rate": 0.2333,
+       "win_rate_wilson95": [
+        0.1179,
+        0.4093
+       ],
+       "net_usd": 31.25,
+       "net_usd_per_trade": 1.04,
+       "profit_before_costs_usd": 241.25,
+       "pre_cost_ticks_per_trade": 6.433
+      },
+      "sorb@LONDON": {
+       "trades": 74,
+       "win_rate": 0.2973,
+       "win_rate_wilson95": [
+        0.2053,
+        0.4093
+       ],
+       "net_usd": -739.25,
+       "net_usd_per_trade": -9.99,
+       "profit_before_costs_usd": -221.25,
+       "pre_cost_ticks_per_trade": -2.392
+      },
+      "sorb@NY": {
+       "trades": 76,
+       "win_rate": 0.3289,
+       "win_rate_wilson95": [
+        0.2338,
+        0.4406
+       ],
+       "net_usd": -162.0,
+       "net_usd_per_trade": -2.13,
+       "profit_before_costs_usd": 370.0,
+       "pre_cost_ticks_per_trade": 3.895
+      }
+     },
+     "mean_predicted_win_chance": 0.443,
+     "praise": {
+      "count": 89,
+      "total_r": 123.25
+     },
+     "scolding": {
+      "count": 213,
+      "total_r": -190.49
+     },
+     "bench_events": {
+      "benched": 4,
+      "reinstated": 2
+     },
+     "arms_benched_at_end": [
+      "noise@LONDON|net3.0",
+      "sorb@ASIA|net3.0"
+     ],
+     "top_weights": {
+      "net3.0": [
+       [
+        "_nan_count",
+        -0.8237
+       ],
+       [
+        "ev_n_high_today",
+        -0.4562
+       ],
+       [
+        "pos_in_sess_range",
+        0.3975
+       ],
+       [
+        "is_london",
+        -0.3734
+       ],
+       [
+        "ev_nfp_surprise_z",
+        0.3559
+       ]
+      ]
+     }
+    },
+    "S3_no_news": {
+     "trades": 170,
+     "evaluated_days": 321,
+     "wins": 46,
+     "win_rate": 0.27058823529411763,
+     "win_rate_wilson95": [
+      0.2094225859367279,
+      0.34189273016141974
+     ],
+     "net_usd": -2206.25,
+     "expectancy_usd": -12.9779,
+     "mean_r": -0.3129,
+     "profit_before_costs_usd": -1016.25,
+     "pre_cost_ticks_per_trade": -4.7824,
+     "avg_win_usd": 72.4,
+     "avg_loss_usd": -44.65,
+     "payoff": 1.6215,
+     "profit_factor": 0.6015,
+     "max_drawdown_usd": 2399.5,
+     "trades_per_day": 0.53,
+     "days_with_trades": 119,
+     "daily_net_usd": {
+      "mean": -6.873052959501558,
+      "lo": -13.233255451713395,
+      "hi": -0.6763045171339547
+     },
+     "daily_pre_cost_ticks": {
+      "mean": -2.532710280373832,
+      "lo": -7.25264797507788,
+      "hi": 2.177570093457944
+     },
+     "selection_effect_pre_cost_ticks_per_day": {
+      "mean": -2.240149336030654,
+      "lo": -6.905693523972083,
+      "hi": 2.3190039932988453
+     },
+     "shape_mix": {
+      "net3.0": 170
+     },
+     "strategy_mix": {
+      "noise@ASIA": 11,
+      "noise@LONDON": 18,
+      "noise@NY": 41,
+      "sorb@ASIA": 17,
+      "sorb@LONDON": 32,
+      "sorb@NY": 51
+     },
+     "by_year": {
+      "2021": {
+       "trades": 49,
+       "win_rate": 0.3061,
+       "net_usd": -481.75
+      },
+      "2022": {
+       "trades": 49,
+       "win_rate": 0.2449,
+       "net_usd": -1301.75
+      },
+      "2023": {
+       "trades": 60,
+       "win_rate": 0.2833,
+       "net_usd": -42.5
+      },
+      "2024": {
+       "trades": 12,
+       "win_rate": 0.1667,
+       "net_usd": -380.25
+      }
+     },
+     "by_arm": {
+      "noise@ASIA": {
+       "trades": 11,
+       "win_rate": 0.4545,
+       "win_rate_wilson95": [
+        0.2127,
+        0.7199
+       ],
+       "net_usd": 4.25,
+       "net_usd_per_trade": 0.39,
+       "profit_before_costs_usd": 81.25,
+       "pre_cost_ticks_per_trade": 5.909
+      },
+      "noise@LONDON": {
+       "trades": 18,
+       "win_rate": 0.1111,
+       "win_rate_wilson95": [
+        0.031,
+        0.328
+       ],
+       "net_usd": -661.0,
+       "net_usd_per_trade": -36.72,
+       "profit_before_costs_usd": -535.0,
+       "pre_cost_ticks_per_trade": -23.778
+      },
+      "noise@NY": {
+       "trades": 41,
+       "win_rate": 0.3171,
+       "win_rate_wilson95": [
+        0.1956,
+        0.4698
+       ],
+       "net_usd": -148.25,
+       "net_usd_per_trade": -3.62,
+       "profit_before_costs_usd": 138.75,
+       "pre_cost_ticks_per_trade": 2.707
+      },
+      "sorb@ASIA": {
+       "trades": 17,
+       "win_rate": 0.1176,
+       "win_rate_wilson95": [
+        0.0329,
+        0.3434
+       ],
+       "net_usd": -257.75,
+       "net_usd_per_trade": -15.16,
+       "profit_before_costs_usd": -138.75,
+       "pre_cost_ticks_per_trade": -6.529
+      },
+      "sorb@LONDON": {
+       "trades": 32,
+       "win_rate": 0.2812,
+       "win_rate_wilson95": [
+        0.1556,
+        0.4537
+       ],
+       "net_usd": -406.5,
+       "net_usd_per_trade": -12.7,
+       "profit_before_costs_usd": -182.5,
+       "pre_cost_ticks_per_trade": -4.562
+      },
+      "sorb@NY": {
+       "trades": 51,
+       "win_rate": 0.2941,
+       "win_rate_wilson95": [
+        0.1871,
+        0.43
+       ],
+       "net_usd": -737.0,
+       "net_usd_per_trade": -14.45,
+       "profit_before_costs_usd": -380.0,
+       "pre_cost_ticks_per_trade": -5.961
+      }
+     },
+     "mean_predicted_win_chance": 0.4537,
+     "praise": {
+      "count": 46,
+      "total_r": 57.96
+     },
+     "scolding": {
+      "count": 124,
+      "total_r": -222.3
+     },
+     "bench_events": {
+      "benched": 0,
+      "reinstated": 0
+     },
+     "arms_benched_at_end": [],
+     "top_weights": {
+      "net3.0": [
+       [
+        "_nan_count",
+        -0.6354
+       ],
+       [
+        "pos_in_sess_range",
+        0.4334
+       ],
+       [
+        "side",
+        0.3322
+       ],
+       [
+        "is_london",
+        -0.318
+       ],
+       [
+        "close_loc",
+        0.2991
+       ]
+      ]
+     }
+    }
+   },
+   "audit": {
+    "S1_learner": {
+     "checked": 236,
+     "failed": 0,
+     "warnings": 0,
+     "mismatch_with_table": 0
+    },
+    "benchmark": {
+     "checked": 1329,
+     "failed": 0,
+     "warnings": 0,
+     "mismatch_with_table": 0
+    }
+   },
+   "verdicts": {
+    "N1_S1_daily_net_interval_above_zero": false,
+    "N2_new_entries_pre_cost_interval_above_zero": false,
+    "N3_S1_selection_interval_above_zero": false,
+    "N4_news_S1_minus_S3": {
+     "pre_cost_ticks_per_trade_difference": {
+      "estimate": -0.1625623130608176,
+      "lo": -7.219882600010413,
+      "hi": 6.993695009852276
+     },
+     "net_usd_per_day_difference": {
+      "estimate": -2.8177570093457946,
+      "lo": -8.732768691588785,
+      "hi": 2.915323208722742
+     },
+     "method": "day-block stationary bootstrap, 4000 resamples, mean block 3.0 days, same days for both runs"
+    },
+    "N5_scolding_S1_minus_S2": {
+     "pre_cost_ticks_per_trade_difference": {
+      "estimate": -4.031007969469076,
+      "lo": -9.224307999765257,
+      "hi": 1.180257823446412
+     },
+     "net_usd_per_day_difference": {
+      "estimate": -2.0303738317757007,
+      "lo": -7.444042056074767,
+      "hi": 3.135747663551403
+     },
+     "method": "day-block stationary bootstrap, 4000 resamples, mean block 3.0 days, same days for both runs"
+    }
+   },
+   "runtime_s": 5.4
+  }
+ },
+ "success": false
+}

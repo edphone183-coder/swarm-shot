@@ -1,0 +1,9 @@
+[nq] bars=2408512 signals=9456 candidates=9456 valid=8611 days=1789 (6s)
+[nq] S1_learner: trades=701 win_rate=0.35520684736091296 net=$-3259.5
+[nq] S2_no_extra_scolding: trades=974 win_rate=0.3295687885010267 net=$-6804.5
+[nq] S3_no_news: trades=699 win_rate=0.36623748211731044 net=$-1362.0
+[es] bars=492529 signals=2363 candidates=2363 valid=2048 days=381 (1s)
+[es] S1_learner: trades=236 win_rate=0.288135593220339 net=$-3110.75
+[es] S2_no_extra_scolding: trades=302 win_rate=0.2947019867549669 net=$-2459.0
+[es] S3_no_news: trades=170 win_rate=0.27058823529411763 net=$-2206.25
+wrote /home/user/swarm-shot/mes_one/reports/cycle_004/results.json

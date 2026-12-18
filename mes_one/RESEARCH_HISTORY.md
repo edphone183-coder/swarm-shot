@@ -280,3 +280,37 @@ settings; only the `net3.0` bracket. Figures: `reports/cycle_003/results_3to1.js
 - M1 (profit) not supported; M2 (win rate reliably above 25%) not supported; M3 weak on NQ, absent on ES.
 - The owner's correction is recorded: results presented as the bot's must use 3:1. The 73% runs are comparisons.
 
+## Cycle 004 — 2026-12-18 — "Do sessions, news and published entry ideas help at 3:1?"
+
+Pre-registration: `research/PREREGISTRATION_cycle_004.md` (commit `7c27512`, before the run).
+Report: `reports/cycle_004/REPORT.md`. Raw figures: `reports/cycle_004/results.json`.
+
+Owner's requests: keep 3:1; praise and scold; give it news; teach it sessions and timeframes; look at other bots.
+
+### Experiment 22 — web research (third-party, unverified)
+`knowledge/research_notes/2026-12-18_published_strategies_and_bot_failures.md`: eleven published intraday effects
+and fifteen reasons bots fail. Papers could not be opened; rules come from abstracts and secondary summaries.
+
+### Experiment 23 — two entry rules in three sessions, take everything, 3:1
+NQ: 6,064 trades, 31.8% wins, −$33,594.00 (before costs +$8,854.00). ES: 1,329 trades, 27.0%, −$11,918.00
+(before costs −$2,615.00). Best arm: noise in New York hours, NQ +$3,446.50 on 775 trades; ES −$521.00 on 153.
+
+### Experiment 24 — the learner
+- S1 (primary): NQ 701 trades, 35.5% wins, −$3,259.50; ES 236 trades, 28.8%, −$3,110.75.
+- S2 (no extra scolding): NQ 974, 33.0%, −$6,804.50; ES 302, 29.5%, −$2,459.00.
+- S3 (no news inputs): NQ 699, 36.6%, −$1,362.00; ES 170, 27.1%, −$2,206.25.
+
+### Experiment 25 — the registered tests
+N1 (profit) not supported: NQ −$1.89/day (−4.34 to +0.63), ES −$9.69 (−16.95 to −3.05). N2 (entries earn before
+costs) not supported: NQ +10.2 ticks/day (−0.3 to +20.9), ES −6.5 (−15.5 to +2.1). N3 (learner picks well) not
+supported. N4 news: no benefit. N5 scolding: +$2.05/day (+0.13 to +3.95) on NQ, −$2.03 (−7.44 to +3.14) on ES.
+
+### Champion decision
+
+NO-TRADE retained. Lead for the next cycle: noise rule, New York hours (D22).
+
+### Deviations and disclosures
+
+- The feature code was run once on NQ 2019 for a prices-only session table before registration.
+- The best arm was identified after seeing six. It has no interval of its own.
+- Independent audit of all 8,330 learner and benchmark trades: 0 failures, 0 warnings, 0 mismatches.

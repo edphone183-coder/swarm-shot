@@ -69,3 +69,17 @@ Changes to the ranking above:
 - **New: no delay or cost re-simulation in cycle 003.** Cost figures in the report are arithmetic on fixed trades.
 - **New: 100,000 one-at-a-time trades cannot be produced from the data held.** The best run has 4,813.
 - The dashboard does not yet show cycle 003.
+
+## Cycle 004 update
+
+- **New: overnight costs are assumed equal to daytime costs ($7).** Night-time spreads are usually wider; real
+  results in Asia hours would be worse than shown.
+- **New: session boundaries are fixed in New York time.** London and Tokyo clock changes are ignored.
+- **New: the economic-calendar file has poor timestamps.** Most rows carry a placeholder time; standard release
+  times are substituted for listed releases. It ends 2025-04-07 and is not a live feed. No headline news is used.
+- **New: published rules came from secondary sources.** The papers could not be opened from this environment.
+- **New: the noise rule is an adaptation** (fixed 3:1 bracket, wider stop), not a replication of the paper.
+- **New: the ES file has few overnight bars,** so its Asia and London results rest on small counts.
+- **New: realised payoff at 3:1 is about 1.5,** because of session-end and four-hour exits. A trailing exit, as in
+  the published method, has not been built.
+- The lead in D22 is one arm of six, picked after the fact.

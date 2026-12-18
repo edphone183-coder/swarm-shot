@@ -1,5 +1,17 @@
 # Changelog
 
+## cycle-004 — 2026-12-18
+
+Round-the-clock sessions, scheduled-news inputs and two session-generic entry rules, at 3:1 only.
+
+### Added
+- `mesone/sessions/`: session clock and entry/flat masks (Asia, London, New York), 18 session and
+  multi-timeframe features, and the `sorb` and `noise` entry rules named per session.
+- `mesone/ingestion/econ_news.py`: economic-calendar reader with release-time-safe features.
+- `mesone/pipeline/run_sessions.py` and `mesone/pipeline/run_adaptive_3to1.py` (cycle 003b).
+- `knowledge/research_notes/`: third-party research note on published strategies and bot failures.
+- Tests: `tests/test_sessions.py`, `tests/test_econ_news.py`.
+
 ## cycle-003 — 2026-12-18
 
 A learner that is praised for gains and scolded for losses, six bracket shapes, and seven years of Nasdaq data.
