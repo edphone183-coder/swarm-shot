@@ -1,0 +1,8 @@
+data/raw/**/*.csv
+data/processed/
+__pycache__/
+*.pyc
+.pytest_cache/
+.hypothesis/
+*.sqlite-journal
+checkpoints/*.pkl
