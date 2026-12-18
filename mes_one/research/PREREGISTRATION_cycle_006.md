@@ -68,7 +68,66 @@ Also reported: win rate, average win and loss, realised payoff, share of trades 
 average dollar risk per trade, drawdown, result by year, cost sensitivity, and an independent re-derivation of
 every trade.
 
-## Runs 2 and 3
+## Run 1 — result (recorded before run 2 was designed)
 
-To be registered below before each is executed. Intended: run 2 examines the frozen rule on 2026 futures data
-never loaded by this project; run 3 is decided after run 2.
+**FAILED.** NQ, 2,534 days: night_long 2,411 trades, 44.7% wins, **+$11,834 before costs, −$5,043 after** the $7
+fee; daily interval −$6.97 to +$2.96. night_short −$28,653. day_long +$9,705 before costs, −$8,033 after. ES:
+night_long −$1,488. The learner did worse than always-long (−$10,187). O1 no, O2 yes, O3 yes, O4 yes.
+Only 2% of trades reached the 3:1 target; most ended at the morning time exit, so the realised win/loss ratio was
+1.19, not 3.
+
+What it shows: the long side earns money before costs in both halves of the day and the short side loses. The
+rule failed because it paid $7 on 2,411 separate trades ($16,877) to collect $11,834.
+
+## Run 2 — registered before execution: hold for days, pay the fee less often
+
+**Idea.** Keep the long side, but hold a position across days until the stop, the 3:1 target or a trend change
+ends it. Expected about 30 trades a year instead of 250, and trades that actually run to the stop or the target.
+
+**What this is.** Still a long-only risk premium with a published trend filter (price above its 200-day average).
+It makes money when the index rises and is expected to make less than simply holding the index in a strong bull
+market. It is not a prediction engine. The report must compare it with just holding one contract.
+
+**Disclosure.** Designed after seeing run 1 on the same NQ data, and motivated by it; the long-side drift is
+therefore known to be positive in this data. No multi-day holding result and no trend-filter result has been
+computed on any market data. One prices-only check was run before this registration: the 77 session-break jumps
+of 0.5% or more in the NQ file. 18 fall inside the roll weeks the rule stays out of; the other 59 are weekend or
+evening news gaps (for example March 2020, February 2022, April 2025) and are real risk the rule must bear.
+
+**The rule (`mesone/sessions/swing.py`), no tuned settings:**
+
+- Trend is up when yesterday's close is above the average of the last 200 daily closes (at least 100). *The
+  standard published filter.*
+- `swing_long`: when trend is up and no position is open, buy at the evening decision bar (first bar opening
+  18:14–18:23 New York time, the same bar as run 1). Stop one usual daily range below the entry (median range of
+  the previous 20 days). *One normal day against the position.* Target 3:1 after costs. Closed when the trend
+  turns down. A gap through the stop is filled at the worse opening price.
+- Nothing is held through a contract-roll week (from the afternoon before the ninth calendar day ahead of each
+  quarterly expiry until the expiry session ends), so no contract-switch jump is ever counted as profit.
+- One contract, $7 round trip, conservative fills.
+
+| Arm | What it is |
+|---|---|
+| **swing_long (primary)** | the rule above |
+| swing_short (placebo) | mirror image while trend is down; expected to lose |
+| hold_long (comparison) | the long rule with no trend filter |
+| swing_long + learner | the praise-and-scold learner choosing which swing_long entries to take (descriptive) |
+| just holding one contract | price change outside roll weeks, with four round-trip fees a year |
+
+Data: as run 1. First 120 trading days skipped. ES vault stays sealed.
+
+**Hypotheses.** Q1 swing_long's daily net profit on NQ has a 95% day-block interval above zero (*predicted: yes,
+65%*). Q2 swing_short loses (*yes*). Q3 the filter beats no filter (*unsure*). Q4 swing_long beats just holding
+(*predicted: no on profit; yes on drawdown*).
+
+**Verdict for run 2:** PASSED ON SEEN DATA if Q1 and Q2 hold; ENCOURAGING, NOT PROVEN if net profit is above zero
+but the interval includes zero; FAILED otherwise. A pass here is not proof: the data has been seen and the market
+rose fivefold. Proof needs run 3.
+
+**Also reported:** win rate, realised payoff, share ending at stop/target/forced exit, days held, dollar risk per
+trade and as a share of $10,000, drawdown, by year, cost sensitivity, largest days, and the independent audit.
+
+## Run 3
+
+To be registered below before it is executed. Intended: the frozen run-2 rule on 2026 futures contracts (NQ, ES,
+RTY, December 2025 to July 2026) that this project has never simulated on.

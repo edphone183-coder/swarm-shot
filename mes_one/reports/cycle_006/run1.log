@@ -1,0 +1,11 @@
+[nq] night_long: trades=2411 win=0.4467026130236416 net=$-5043.0
+[nq] night_short: trades=2411 win=0.35006221484861055 net=$-28653.0
+[nq] night_learner: trades=763 win=0.4036697247706422 net=$-10187.5
+[nq] day_long: trades=2534 win=0.4435674822415154 net=$-8033.0
+[nq] day_short: trades=2534 win=0.3784530386740331 net=$-21915.0
+[es] night_long: trades=229 win=0.4017467248908297 net=$-1488.0
+[es] night_short: trades=229 win=0.4192139737991266 net=$-403.0
+[es] night_learner: trades=37 win=0.5135135135135135 net=$311.0
+[es] day_long: trades=259 win=0.47104247104247104 net=$1002.0
+[es] day_short: trades=259 win=0.3938223938223938 net=$-2706.75
+wrote /home/user/swarm-shot/mes_one/reports/cycle_006/results_run1.json; verdict=FAILED

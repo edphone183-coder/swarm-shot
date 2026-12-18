@@ -1,0 +1,1018 @@
+{
+ "generated_at": "2026-12-18T21:23:05Z",
+ "cycle": "006",
+ "run": 1,
+ "banner": "PRELIMINARY RESULTS \u2014 INSUFFICIENT SAMPLE SIZE",
+ "category": "historical simulation of a pre-registered rule; not live, not paper",
+ "streams": {
+  "nq": {
+   "stream": "nq",
+   "label": "NQ one-minute 2015-2025 with MNQ economics (third-party, unverified)",
+   "symbol": "MNQ",
+   "tick_usd": 0.5,
+   "first_day": 20150331,
+   "last_day": 20250724,
+   "evaluated_days": 2534,
+   "books": {
+    "night_long": {
+     "trades": 2411,
+     "wins": 1077,
+     "win_rate": 0.4467026130236416,
+     "win_rate_wilson95": [
+      0.42695860273580577,
+      0.46661619114506947
+     ],
+     "net_usd": -5043.0,
+     "expectancy_usd": -2.0917,
+     "profit_before_costs_usd": 11834.0,
+     "avg_win_usd": 108.41,
+     "avg_loss_usd": -91.3,
+     "payoff": 1.1873,
+     "profit_factor": 0.9586,
+     "max_drawdown_usd": 11284.0,
+     "trades_per_day": 0.951,
+     "daily_net_usd": {
+      "mean": -1.990134175217048,
+      "lo": -6.971477900552485,
+      "hi": 2.960329518547751
+     },
+     "by_year": {
+      "2015": {
+       "trades": 148,
+       "win_rate": 0.5,
+       "net_usd": 20.5
+      },
+      "2016": {
+       "trades": 194,
+       "win_rate": 0.4278,
+       "net_usd": -574.0
+      },
+      "2017": {
+       "trades": 226,
+       "win_rate": 0.4292,
+       "net_usd": -813.0
+      },
+      "2018": {
+       "trades": 240,
+       "win_rate": 0.4167,
+       "net_usd": -1486.0
+      },
+      "2019": {
+       "trades": 245,
+       "win_rate": 0.4857,
+       "net_usd": -302.0
+      },
+      "2020": {
+       "trades": 242,
+       "win_rate": 0.4628,
+       "net_usd": 2755.0
+      },
+      "2021": {
+       "trades": 251,
+       "win_rate": 0.4502,
+       "net_usd": -760.5
+      },
+      "2022": {
+       "trades": 246,
+       "win_rate": 0.3699,
+       "net_usd": -5713.5
+      },
+      "2023": {
+       "trades": 244,
+       "win_rate": 0.4385,
+       "net_usd": -1717.0
+      },
+      "2024": {
+       "trades": 245,
+       "win_rate": 0.4776,
+       "net_usd": 2638.0
+      },
+      "2025": {
+       "trades": 130,
+       "win_rate": 0.4923,
+       "net_usd": 909.5
+      }
+     },
+     "ended_at": {
+      "target_share": 0.0207,
+      "stop_share": 0.4123,
+      "time_exit_share": 0.567
+     },
+     "mean_planned_risk_usd": 105.18,
+     "median_planned_risk_usd": 97.5,
+     "mean_r": -0.0498,
+     "cost_sensitivity_same_trades_usd": {
+      "$2.50": 5806.5,
+      "$4.50": 984.5,
+      "$7.00": -5043.0,
+      "$9.50": -11070.5,
+      "$12.00": -17098.0
+     },
+     "concentration": {
+      "best_day_usd": 910.5,
+      "worst_day_usd": -403.5,
+      "net_without_best_5_days_usd": -8979.0
+     }
+    },
+    "night_short": {
+     "trades": 2411,
+     "wins": 844,
+     "win_rate": 0.35006221484861055,
+     "win_rate_wilson95": [
+      0.3312747784410754,
+      0.3693266845000642
+     ],
+     "net_usd": -28653.0,
+     "expectancy_usd": -11.8843,
+     "profit_before_costs_usd": -11776.0,
+     "avg_win_usd": 126.27,
+     "avg_loss_usd": -86.3,
+     "payoff": 1.4632,
+     "profit_factor": 0.7881,
+     "max_drawdown_usd": 30321.5,
+     "trades_per_day": 0.951,
+     "daily_net_usd": {
+      "mean": -11.30741910023678,
+      "lo": -16.170797158642458,
+      "hi": -6.251815311760063
+     },
+     "by_year": {
+      "2015": {
+       "trades": 148,
+       "win_rate": 0.2905,
+       "net_usd": -1484.0
+      },
+      "2016": {
+       "trades": 194,
+       "win_rate": 0.3351,
+       "net_usd": -1746.0
+      },
+      "2017": {
+       "trades": 226,
+       "win_rate": 0.2743,
+       "net_usd": -2653.5
+      },
+      "2018": {
+       "trades": 240,
+       "win_rate": 0.3625,
+       "net_usd": -2065.5
+      },
+      "2019": {
+       "trades": 245,
+       "win_rate": 0.3061,
+       "net_usd": -4079.5
+      },
+      "2020": {
+       "trades": 242,
+       "win_rate": 0.3347,
+       "net_usd": -7369.5
+      },
+      "2021": {
+       "trades": 251,
+       "win_rate": 0.3426,
+       "net_usd": -3033.5
+      },
+      "2022": {
+       "trades": 246,
+       "win_rate": 0.4146,
+       "net_usd": -1618.5
+      },
+      "2023": {
+       "trades": 244,
+       "win_rate": 0.4221,
+       "net_usd": -1253.0
+      },
+      "2024": {
+       "trades": 245,
+       "win_rate": 0.3633,
+       "net_usd": -3726.0
+      },
+      "2025": {
+       "trades": 130,
+       "win_rate": 0.3923,
+       "net_usd": 376.0
+      }
+     },
+     "ended_at": {
+      "target_share": 0.0436,
+      "stop_share": 0.4521,
+      "time_exit_share": 0.5044
+     },
+     "mean_planned_risk_usd": 105.18,
+     "median_planned_risk_usd": 97.5,
+     "mean_r": -0.1499,
+     "cost_sensitivity_same_trades_usd": {
+      "$2.50": -17803.5,
+      "$4.50": -22625.5,
+      "$7.00": -28653.0,
+      "$9.50": -34680.5,
+      "$12.00": -40708.0
+     },
+     "concentration": {
+      "best_day_usd": 748.5,
+      "worst_day_usd": -355.0,
+      "net_without_best_5_days_usd": -32203.5
+     }
+    },
+    "night_learner": {
+     "trades": 763,
+     "wins": 308,
+     "win_rate": 0.4036697247706422,
+     "win_rate_wilson95": [
+      0.36942316967814787,
+      0.4388814044823734
+     ],
+     "net_usd": -10187.5,
+     "expectancy_usd": -13.3519,
+     "profit_before_costs_usd": -4846.5,
+     "avg_win_usd": 109.8,
+     "avg_loss_usd": -96.71,
+     "payoff": 1.1353,
+     "profit_factor": 0.7685,
+     "max_drawdown_usd": 11126.0,
+     "trades_per_day": 0.301,
+     "daily_net_usd": {
+      "mean": -4.0203235990528805,
+      "lo": -6.871043804262036,
+      "hi": -1.0521803472770312
+     },
+     "by_year": {
+      "2015": {
+       "trades": 65,
+       "win_rate": 0.5385,
+       "net_usd": 380.0
+      },
+      "2016": {
+       "trades": 46,
+       "win_rate": 0.3696,
+       "net_usd": -462.5
+      },
+      "2017": {
+       "trades": 27,
+       "win_rate": 0.3333,
+       "net_usd": -222.0
+      },
+      "2018": {
+       "trades": 43,
+       "win_rate": 0.3953,
+       "net_usd": -714.5
+      },
+      "2019": {
+       "trades": 76,
+       "win_rate": 0.3684,
+       "net_usd": -1056.5
+      },
+      "2020": {
+       "trades": 105,
+       "win_rate": 0.4,
+       "net_usd": -1817.0
+      },
+      "2021": {
+       "trades": 108,
+       "win_rate": 0.4352,
+       "net_usd": -157.5
+      },
+      "2022": {
+       "trades": 98,
+       "win_rate": 0.4184,
+       "net_usd": -2594.5
+      },
+      "2023": {
+       "trades": 108,
+       "win_rate": 0.3333,
+       "net_usd": -2621.5
+      },
+      "2024": {
+       "trades": 77,
+       "win_rate": 0.4545,
+       "net_usd": -97.5
+      },
+      "2025": {
+       "trades": 10,
+       "win_rate": 0.1,
+       "net_usd": -824.0
+      }
+     },
+     "ended_at": {
+      "target_share": 0.021,
+      "stop_share": 0.4207,
+      "time_exit_share": 0.5583
+     },
+     "mean_planned_risk_usd": 113.28,
+     "median_planned_risk_usd": 112.5,
+     "mean_r": -0.1126,
+     "cost_sensitivity_same_trades_usd": {
+      "$2.50": -6754.0,
+      "$4.50": -8280.0,
+      "$7.00": -10187.5,
+      "$9.50": -12095.0,
+      "$12.00": -14002.5
+     },
+     "concentration": {
+      "best_day_usd": 688.5,
+      "worst_day_usd": -403.5,
+      "net_without_best_5_days_usd": -13123.0
+     },
+     "by_arm": {
+      "night_long": {
+       "trades": 512,
+       "win_rate": 0.4258,
+       "win_rate_wilson95": [
+        0.3837,
+        0.469
+       ],
+       "net_usd": -6085.5,
+       "net_usd_per_trade": -11.89,
+       "profit_before_costs_usd": -2501.5,
+       "pre_cost_ticks_per_trade": -9.771
+      },
+      "night_short": {
+       "trades": 251,
+       "win_rate": 0.3586,
+       "win_rate_wilson95": [
+        0.3018,
+        0.4196
+       ],
+       "net_usd": -4102.0,
+       "net_usd_per_trade": -16.34,
+       "profit_before_costs_usd": -2345.0,
+       "pre_cost_ticks_per_trade": -18.685
+      }
+     },
+     "praise": {
+      "count": 308,
+      "total_r": 279.62
+     },
+     "scolding": {
+      "count": 455,
+      "total_r": -731.14
+     },
+     "arms_benched_at_end": [],
+     "top_weights": {
+      "net3.0": [
+       [
+        "side",
+        0.369
+       ],
+       [
+        "last_same_ret_r",
+        -0.1854
+       ],
+       [
+        "ev_n_high_today",
+        -0.146
+       ],
+       [
+        "ev_nfp_day",
+        0.1424
+       ],
+       [
+        "mom5",
+        0.1415
+       ]
+      ]
+     }
+    },
+    "day_long": {
+     "trades": 2534,
+     "wins": 1124,
+     "win_rate": 0.4435674822415154,
+     "win_rate_wilson95": [
+      0.42432404481542724,
+      0.4629817602789142
+     ],
+     "net_usd": -8033.0,
+     "expectancy_usd": -3.1701,
+     "profit_before_costs_usd": 9705.0,
+     "avg_win_usd": 152.08,
+     "avg_loss_usd": -126.93,
+     "payoff": 1.1981,
+     "profit_factor": 0.9551,
+     "max_drawdown_usd": 11811.5,
+     "trades_per_day": 1.0,
+     "daily_net_usd": {
+      "mean": -3.1700868192580898,
+      "lo": -10.238826953433303,
+      "hi": 4.130756708760856
+     },
+     "by_year": {
+      "2015": {
+       "trades": 187,
+       "win_rate": 0.3797,
+       "net_usd": -1975.0
+      },
+      "2016": {
+       "trades": 249,
+       "win_rate": 0.4016,
+       "net_usd": -1972.0
+      },
+      "2017": {
+       "trades": 246,
+       "win_rate": 0.4553,
+       "net_usd": -535.0
+      },
+      "2018": {
+       "trades": 244,
+       "win_rate": 0.3934,
+       "net_usd": -3841.0
+      },
+      "2019": {
+       "trades": 246,
+       "win_rate": 0.4309,
+       "net_usd": -2126.0
+      },
+      "2020": {
+       "trades": 243,
+       "win_rate": 0.4979,
+       "net_usd": 1916.5
+      },
+      "2021": {
+       "trades": 251,
+       "win_rate": 0.4701,
+       "net_usd": 1430.5
+      },
+      "2022": {
+       "trades": 246,
+       "win_rate": 0.4634,
+       "net_usd": 227.5
+      },
+      "2023": {
+       "trades": 244,
+       "win_rate": 0.4918,
+       "net_usd": 4889.5
+      },
+      "2024": {
+       "trades": 245,
+       "win_rate": 0.4449,
+       "net_usd": -1965.5
+      },
+      "2025": {
+       "trades": 133,
+       "win_rate": 0.4286,
+       "net_usd": -4082.5
+      }
+     },
+     "ended_at": {
+      "target_share": 0.0142,
+      "stop_share": 0.4084,
+      "time_exit_share": 0.5773
+     },
+     "mean_planned_risk_usd": 151.2,
+     "median_planned_risk_usd": 148.0,
+     "mean_r": -0.0501,
+     "cost_sensitivity_same_trades_usd": {
+      "$2.50": 3370.0,
+      "$4.50": -1698.0,
+      "$7.00": -8033.0,
+      "$9.50": -14368.0,
+      "$12.00": -20703.0
+     },
+     "concentration": {
+      "best_day_usd": 1104.0,
+      "worst_day_usd": -576.5,
+      "net_without_best_5_days_usd": -13220.0
+     }
+    },
+    "day_short": {
+     "trades": 2534,
+     "wins": 959,
+     "win_rate": 0.3784530386740331,
+     "win_rate_wilson95": [
+      0.3597666923100627,
+      0.39750734943159577
+     ],
+     "net_usd": -21915.0,
+     "expectancy_usd": -8.6484,
+     "profit_before_costs_usd": -4177.0,
+     "avg_win_usd": 174.26,
+     "avg_loss_usd": -120.02,
+     "payoff": 1.4519,
+     "profit_factor": 0.8841,
+     "max_drawdown_usd": 22000.5,
+     "trades_per_day": 1.0,
+     "daily_net_usd": {
+      "mean": -8.648382004735597,
+      "lo": -16.1544544198895,
+      "hi": -1.3776045777426982
+     },
+     "by_year": {
+      "2015": {
+       "trades": 187,
+       "win_rate": 0.4064,
+       "net_usd": -1420.0
+      },
+      "2016": {
+       "trades": 249,
+       "win_rate": 0.3574,
+       "net_usd": -1998.5
+      },
+      "2017": {
+       "trades": 246,
+       "win_rate": 0.2805,
+       "net_usd": -2658.5
+      },
+      "2018": {
+       "trades": 244,
+       "win_rate": 0.3811,
+       "net_usd": 136.5
+      },
+      "2019": {
+       "trades": 246,
+       "win_rate": 0.3537,
+       "net_usd": -2618.5
+      },
+      "2020": {
+       "trades": 243,
+       "win_rate": 0.3745,
+       "net_usd": -2232.5
+      },
+      "2021": {
+       "trades": 251,
+       "win_rate": 0.4064,
+       "net_usd": -342.5
+      },
+      "2022": {
+       "trades": 246,
+       "win_rate": 0.439,
+       "net_usd": 1903.5
+      },
+      "2023": {
+       "trades": 244,
+       "win_rate": 0.3852,
+       "net_usd": -4999.0
+      },
+      "2024": {
+       "trades": 245,
+       "win_rate": 0.3959,
+       "net_usd": -1763.0
+      },
+      "2025": {
+       "trades": 133,
+       "win_rate": 0.3985,
+       "net_usd": -5922.5
+      }
+     },
+     "ended_at": {
+      "target_share": 0.0422,
+      "stop_share": 0.4009,
+      "time_exit_share": 0.5568
+     },
+     "mean_planned_risk_usd": 151.2,
+     "median_planned_risk_usd": 148.0,
+     "mean_r": -0.0795,
+     "cost_sensitivity_same_trades_usd": {
+      "$2.50": -10512.0,
+      "$4.50": -15580.0,
+      "$7.00": -21915.0,
+      "$9.50": -28250.0,
+      "$12.00": -34585.0
+     },
+     "concentration": {
+      "best_day_usd": 1039.5,
+      "worst_day_usd": -503.0,
+      "net_without_best_5_days_usd": -26700.5
+     }
+    }
+   },
+   "audit": {
+    "night_long": {
+     "checked": 2411,
+     "failed": 0,
+     "warnings": 42,
+     "mismatch_with_table": 0
+    },
+    "night_learner": {
+     "checked": 763,
+     "failed": 0,
+     "warnings": 17,
+     "mismatch_with_table": 0
+    }
+   },
+   "hypotheses": {
+    "O1_night_long_interval_above_zero": false,
+    "O2_night_short_loses": true,
+    "O3_night_long_beats_day_long": true
+   },
+   "verdict": "FAILED",
+   "runtime_s": 56.5
+  },
+  "es": {
+   "stream": "es",
+   "label": "ES one-minute 2020-11 to 2024-02 with MES economics as a PROXY (third-party, unverified). 106 later days sealed, not loaded.",
+   "symbol": "MES",
+   "tick_usd": 1.25,
+   "first_day": 20210716,
+   "last_day": 20240212,
+   "evaluated_days": 259,
+   "books": {
+    "night_long": {
+     "trades": 229,
+     "wins": 92,
+     "win_rate": 0.4017467248908297,
+     "win_rate_wilson95": [
+      0.34037643514118227,
+      0.46635901382946915
+     ],
+     "net_usd": -1488.0,
+     "expectancy_usd": -6.4978,
+     "profit_before_costs_usd": 115.0,
+     "avg_win_usd": 91.72,
+     "avg_loss_usd": -72.46,
+     "payoff": 1.2659,
+     "profit_factor": 0.8501,
+     "max_drawdown_usd": 2641.75,
+     "trades_per_day": 0.884,
+     "daily_net_usd": {
+      "mean": -5.745173745173745,
+      "lo": -16.274324324324322,
+      "hi": 5.064888996138997
+     },
+     "by_year": {
+      "2021": {
+       "trades": 27,
+       "win_rate": 0.3333,
+       "net_usd": -209.0
+      },
+      "2022": {
+       "trades": 64,
+       "win_rate": 0.3594,
+       "net_usd": -888.0
+      },
+      "2023": {
+       "trades": 115,
+       "win_rate": 0.4348,
+       "net_usd": -228.75
+      },
+      "2024": {
+       "trades": 23,
+       "win_rate": 0.4348,
+       "net_usd": -162.25
+      }
+     },
+     "ended_at": {
+      "target_share": 0.0218,
+      "stop_share": 0.4061,
+      "time_exit_share": 0.5721
+     },
+     "mean_planned_risk_usd": 82.78,
+     "median_planned_risk_usd": 78.75,
+     "mean_r": -0.0599,
+     "cost_sensitivity_same_trades_usd": {
+      "$2.50": -457.5,
+      "$4.50": -915.5,
+      "$7.00": -1488.0,
+      "$9.50": -2060.5,
+      "$12.00": -2633.0
+     },
+     "concentration": {
+      "best_day_usd": 340.5,
+      "worst_day_usd": -150.75,
+      "net_without_best_5_days_usd": -2931.75
+     }
+    },
+    "night_short": {
+     "trades": 229,
+     "wins": 96,
+     "win_rate": 0.4192139737991266,
+     "win_rate_wilson95": [
+      0.35715400080697757,
+      0.48393959056889135
+     ],
+     "net_usd": -403.0,
+     "expectancy_usd": -1.7598,
+     "profit_before_costs_usd": 1200.0,
+     "avg_win_usd": 97.84,
+     "avg_loss_usd": -73.65,
+     "payoff": 1.3284,
+     "profit_factor": 0.9589,
+     "max_drawdown_usd": 1600.5,
+     "trades_per_day": 0.884,
+     "daily_net_usd": {
+      "mean": -1.555984555984556,
+      "lo": -11.7385859073359,
+      "hi": 9.146500965250972
+     },
+     "by_year": {
+      "2021": {
+       "trades": 27,
+       "win_rate": 0.3704,
+       "net_usd": 114.75
+      },
+      "2022": {
+       "trades": 64,
+       "win_rate": 0.4688,
+       "net_usd": 63.25
+      },
+      "2023": {
+       "trades": 115,
+       "win_rate": 0.4,
+       "net_usd": -538.75
+      },
+      "2024": {
+       "trades": 23,
+       "win_rate": 0.4348,
+       "net_usd": -42.25
+      }
+     },
+     "ended_at": {
+      "target_share": 0.0306,
+      "stop_share": 0.4367,
+      "time_exit_share": 0.5328
+     },
+     "mean_planned_risk_usd": 82.78,
+     "median_planned_risk_usd": 78.75,
+     "mean_r": -0.036,
+     "cost_sensitivity_same_trades_usd": {
+      "$2.50": 627.5,
+      "$4.50": 169.5,
+      "$7.00": -403.0,
+      "$9.50": -975.5,
+      "$12.00": -1548.0
+     },
+     "concentration": {
+      "best_day_usd": 385.5,
+      "worst_day_usd": -149.5,
+      "net_without_best_5_days_usd": -2053.0
+     }
+    },
+    "night_learner": {
+     "trades": 37,
+     "wins": 19,
+     "win_rate": 0.5135135135135135,
+     "win_rate_wilson95": [
+      0.358948966656188,
+      0.6655359569698336
+     ],
+     "net_usd": 311.0,
+     "expectancy_usd": 8.4054,
+     "profit_before_costs_usd": 570.0,
+     "avg_win_usd": 86.22,
+     "avg_loss_usd": -73.74,
+     "payoff": 1.1694,
+     "profit_factor": 1.2343,
+     "max_drawdown_usd": 652.25,
+     "trades_per_day": 0.143,
+     "daily_net_usd": {
+      "mean": 1.2007722007722008,
+      "lo": -3.4971525096525093,
+      "hi": 5.895197876447877
+     },
+     "by_year": {
+      "2021": {
+       "trades": 4,
+       "win_rate": 0.25,
+       "net_usd": 17.0
+      },
+      "2022": {
+       "trades": 6,
+       "win_rate": 0.1667,
+       "net_usd": -502.0
+      },
+      "2023": {
+       "trades": 24,
+       "win_rate": 0.7083,
+       "net_usd": 985.75
+      },
+      "2024": {
+       "trades": 3,
+       "win_rate": 0.0,
+       "net_usd": -189.75
+      }
+     },
+     "ended_at": {
+      "target_share": 0.0541,
+      "stop_share": 0.3243,
+      "time_exit_share": 0.6216
+     },
+     "mean_planned_risk_usd": 80.57,
+     "median_planned_risk_usd": 82.5,
+     "mean_r": 0.151,
+     "cost_sensitivity_same_trades_usd": {
+      "$2.50": 477.5,
+      "$4.50": 403.5,
+      "$7.00": 311.0,
+      "$9.50": 218.5,
+      "$12.00": 126.0
+     },
+     "concentration": {
+      "best_day_usd": 276.75,
+      "worst_day_usd": -149.5,
+      "net_without_best_5_days_usd": -585.25
+     },
+     "by_arm": {
+      "night_long": {
+       "trades": 16,
+       "win_rate": 0.5625,
+       "win_rate_wilson95": [
+        0.3318,
+        0.769
+       ],
+       "net_usd": 120.5,
+       "net_usd_per_trade": 7.53,
+       "profit_before_costs_usd": 232.5,
+       "pre_cost_ticks_per_trade": 11.625
+      },
+      "night_short": {
+       "trades": 21,
+       "win_rate": 0.4762,
+       "win_rate_wilson95": [
+        0.2834,
+        0.6763
+       ],
+       "net_usd": 190.5,
+       "net_usd_per_trade": 9.07,
+       "profit_before_costs_usd": 337.5,
+       "pre_cost_ticks_per_trade": 12.857
+      }
+     },
+     "praise": {
+      "count": 19,
+      "total_r": 19.9
+     },
+     "scolding": {
+      "count": 18,
+      "total_r": -28.64
+     },
+     "arms_benched_at_end": [],
+     "top_weights": {
+      "net3.0": [
+       [
+        "ev_day_before_fomc",
+        -0.3303
+       ],
+       [
+        "bar_range_atr",
+        0.2688
+       ],
+       [
+        "ev_n_high_today",
+        0.2074
+       ],
+       [
+        "mom60",
+        0.1997
+       ],
+       [
+        "rel_volume",
+        -0.1882
+       ]
+      ]
+     }
+    },
+    "day_long": {
+     "trades": 259,
+     "wins": 122,
+     "win_rate": 0.47104247104247104,
+     "win_rate_wilson95": [
+      0.4111191630241269,
+      0.5318122144408234
+     ],
+     "net_usd": 1002.0,
+     "expectancy_usd": 3.8687,
+     "profit_before_costs_usd": 2815.0,
+     "avg_win_usd": 135.8,
+     "avg_loss_usd": -113.61,
+     "payoff": 1.1952,
+     "profit_factor": 1.0644,
+     "max_drawdown_usd": 2367.25,
+     "trades_per_day": 1.0,
+     "daily_net_usd": {
+      "mean": 3.8687258687258685,
+      "lo": -14.385859073359066,
+      "hi": 21.48238416988418
+     },
+     "by_year": {
+      "2021": {
+       "trades": 30,
+       "win_rate": 0.5333,
+       "net_usd": 508.75
+      },
+      "2022": {
+       "trades": 70,
+       "win_rate": 0.4,
+       "net_usd": -1843.75
+      },
+      "2023": {
+       "trades": 130,
+       "win_rate": 0.4769,
+       "net_usd": 1548.75
+      },
+      "2024": {
+       "trades": 29,
+       "win_rate": 0.5517,
+       "net_usd": 788.25
+      }
+     },
+     "ended_at": {
+      "target_share": 0.0232,
+      "stop_share": 0.39,
+      "time_exit_share": 0.5869
+     },
+     "mean_planned_risk_usd": 130.23,
+     "median_planned_risk_usd": 121.25,
+     "mean_r": 0.0562,
+     "cost_sensitivity_same_trades_usd": {
+      "$2.50": 2167.5,
+      "$4.50": 1649.5,
+      "$7.00": 1002.0,
+      "$9.50": 354.5,
+      "$12.00": -293.0
+     },
+     "concentration": {
+      "best_day_usd": 576.75,
+      "worst_day_usd": -257.0,
+      "net_without_best_5_days_usd": -1125.5
+     }
+    },
+    "day_short": {
+     "trades": 259,
+     "wins": 102,
+     "win_rate": 0.3938223938223938,
+     "win_rate_wilson95": [
+      0.33628594233931547,
+      0.4544624416988356
+     ],
+     "net_usd": -2706.75,
+     "expectancy_usd": -10.4508,
+     "profit_before_costs_usd": -893.75,
+     "avg_win_usd": 144.51,
+     "avg_loss_usd": -111.12,
+     "payoff": 1.3004,
+     "profit_factor": 0.8449,
+     "max_drawdown_usd": 4707.0,
+     "trades_per_day": 1.0,
+     "daily_net_usd": {
+      "mean": -10.450772200772201,
+      "lo": -27.49734555984556,
+      "hi": 7.31020752895753
+     },
+     "by_year": {
+      "2021": {
+       "trades": 30,
+       "win_rate": 0.3333,
+       "net_usd": -161.25
+      },
+      "2022": {
+       "trades": 70,
+       "win_rate": 0.5143,
+       "net_usd": 1547.5
+      },
+      "2023": {
+       "trades": 130,
+       "win_rate": 0.3615,
+       "net_usd": -3102.5
+      },
+      "2024": {
+       "trades": 29,
+       "win_rate": 0.3103,
+       "net_usd": -990.5
+      }
+     },
+     "ended_at": {
+      "target_share": 0.0309,
+      "stop_share": 0.417,
+      "time_exit_share": 0.5521
+     },
+     "mean_planned_risk_usd": 130.23,
+     "median_planned_risk_usd": 121.25,
+     "mean_r": -0.0748,
+     "cost_sensitivity_same_trades_usd": {
+      "$2.50": -1541.25,
+      "$4.50": -2059.25,
+      "$7.00": -2706.75,
+      "$9.50": -3354.25,
+      "$12.00": -4001.75
+     },
+     "concentration": {
+      "best_day_usd": 554.25,
+      "worst_day_usd": -283.25,
+      "net_without_best_5_days_usd": -4860.5
+     }
+    }
+   },
+   "audit": {
+    "night_long": {
+     "checked": 229,
+     "failed": 0,
+     "warnings": 3,
+     "mismatch_with_table": 0
+    },
+    "night_learner": {
+     "checked": 37,
+     "failed": 0,
+     "warnings": 2,
+     "mismatch_with_table": 0
+    }
+   },
+   "hypotheses": {
+    "O1_night_long_interval_above_zero": false,
+    "O2_night_short_loses": true,
+    "O3_night_long_beats_day_long": false
+   },
+   "verdict": "FAILED",
+   "runtime_s": 5.3
+  }
+ },
+ "verdict": "FAILED",
+ "O4_es_same_sign": true
+}
