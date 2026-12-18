@@ -7,3 +7,4 @@ __pycache__/
 *.sqlite-journal
 checkpoints/*.pkl
 data/raw/**/*.parquet
+data/raw/hf_econ_calendar/*.csv
