@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" width="520" height="300" role="img" aria-label="Breakout and retest: price closes above a level, returns to touch it from above, holds, and entry follows">
+  <title>Breakout and retest</title>
+  <rect width="520" height="300" fill="#ffffff"/>
+  <text x="16" y="24" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#191919">Breakout and retest (long)</text>
+  <line x1="30" y1="150" x2="500" y2="150" stroke="#666666" stroke-width="1" stroke-dasharray="6 4"/>
+  <text x="34" y="143" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#666666">level Lv (former resistance)</text>
+  <polyline fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" points="30,230 70,170 100,215 140,160 175,200 215,155 250,185 290,110 330,95 370,148 400,120 440,75 490,55"/>
+  <circle cx="290" cy="110" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="370" cy="148" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="400" cy="120" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+  <text x="250" y="98" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#191919" text-anchor="end">1. close above Lv</text>
+  <text x="366" y="172" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#191919" text-anchor="middle">2. retest touches Lv</text>
+  <text x="412" y="128" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#191919">3. hold: entry</text>
+  <line x1="340" y1="190" x2="500" y2="190" stroke="#f47230" stroke-width="2"/>
+  <text x="496" y="206" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#191919" text-anchor="end">stop below retest low</text>
+  <text x="16" y="286" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#666666">Many breakouts never retest; a close back below Lv before entry is a failed breakout.</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" width="520" height="300" role="img" aria-label="A five-bar swing high at bar i is only confirmed at the close of bar i plus 2">
+  <title>Swing pivot confirmation lag</title>
+  <rect width="520" height="300" fill="#ffffff"/>
+  <text x="16" y="24" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#191919">Swing high with two bars each side: known two bars late</text>
+  <!-- bars: x = 90,170,250,330,410 ; highs 150,115,70,105,140 ; lows 215,185,140,175,210 -->
+  <g stroke="#191919" stroke-width="6" stroke-linecap="butt">
+    <line x1="90" y1="150" x2="90" y2="215"/>
+    <line x1="170" y1="115" x2="170" y2="185"/>
+    <line x1="330" y1="105" x2="330" y2="175"/>
+    <line x1="410" y1="140" x2="410" y2="210"/>
+  </g>
+  <line x1="250" y1="70" x2="250" y2="140" stroke="#257de0" stroke-width="6"/>
+  <text x="90" y="238" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#666666" text-anchor="middle">i-2</text>
+  <text x="170" y="238" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#666666" text-anchor="middle">i-1</text>
+  <text x="250" y="238" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#191919" text-anchor="middle" font-weight="bold">i</text>
+  <text x="330" y="238" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#666666" text-anchor="middle">i+1</text>
+  <text x="410" y="238" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#666666" text-anchor="middle">i+2</text>
+  <text x="250" y="60" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#191919" text-anchor="middle">swing high forms here</text>
+  <line x1="424" y1="52" x2="424" y2="222" stroke="#f47230" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="432" y="66" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#191919">confirmed</text>
+  <text x="432" y="82" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#191919">at close</text>
+  <text x="432" y="98" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#191919">of i+2</text>
+  <line x1="256" y1="258" x2="420" y2="258" stroke="#f47230" stroke-width="2"/>
+  <text x="338" y="252" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#191919" text-anchor="middle">confirmation lag = 2 bars</text>
+  <text x="16" y="288" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#666666">A backtest that uses the swing at bar i before bar i+2 closes has seen the future.</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" role="img" aria-label="Bullish fair value gap: the low of candle 3 is above the high of candle 1, leaving a zone traded only by candle 2">
+  <title>Bullish fair value gap (three-candle definition)</title>
+  <rect width="480" height="300" fill="#ffffff"/>
+  <text x="16" y="24" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#191919">Bullish fair value gap: low[3] &gt; high[1]</text>
+  <!-- gap zone between high of candle 1 (y=190) and low of candle 3 (y=130) -->
+  <rect x="60" y="130" width="400" height="60" fill="#257de0" fill-opacity="0.15"/>
+  <line x1="60" y1="130" x2="460" y2="130" stroke="#257de0" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="60" y1="190" x2="460" y2="190" stroke="#257de0" stroke-width="1" stroke-dasharray="4 3"/>
+  <!-- candle 1: low 250 high 190, body 240..205 (up) -->
+  <line x1="110" y1="190" x2="110" y2="250" stroke="#191919" stroke-width="2"/>
+  <rect x="96" y="205" width="28" height="35" fill="#ffffff" stroke="#191919" stroke-width="2"/>
+  <!-- candle 2: wide range up bar, low 215 high 95, body 210..105 -->
+  <line x1="190" y1="95" x2="190" y2="215" stroke="#191919" stroke-width="2"/>
+  <rect x="176" y="105" width="28" height="105" fill="#ffffff" stroke="#191919" stroke-width="2"/>
+  <!-- candle 3: low 130 high 70, body 120..85 -->
+  <line x1="270" y1="70" x2="270" y2="130" stroke="#191919" stroke-width="2"/>
+  <rect x="256" y="85" width="28" height="35" fill="#ffffff" stroke="#191919" stroke-width="2"/>
+  <text x="110" y="272" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#191919" text-anchor="middle">1</text>
+  <text x="190" y="272" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#191919" text-anchor="middle">2</text>
+  <text x="270" y="272" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#191919" text-anchor="middle">3</text>
+  <text x="310" y="126" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#666666">low of candle 3</text>
+  <text x="310" y="204" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#666666">high of candle 1</text>
+  <text x="310" y="165" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#191919">gap zone</text>
+  <text x="16" y="292" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#666666">The gap is known only when candle 3 has closed. Hollow candles close higher than they open.</text>
+</svg>

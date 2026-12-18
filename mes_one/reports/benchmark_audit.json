@@ -1,0 +1,1790 @@
+{
+  "title": "Audit of user-supplied benchmark numbers (V128 / V131 / V132)",
+  "status": "supplied, not reproduced",
+  "category": "supplied_unverified",
+  "banner": "PRELIMINARY RESULTS \u2014 INSUFFICIENT SAMPLE SIZE",
+  "as_of": "2026-12-18",
+  "disclaimer": "Every benchmark figure was supplied by the user from a previous system that cannot be accessed or re-run. Nothing below is a result produced or verified by MES One.",
+  "supplied": {
+    "rows": [
+      {
+        "version": "V128",
+        "delay": 0,
+        "trades": 236,
+        "wins": 127,
+        "net_usd": 4231.75,
+        "marked_dd_usd": 352.75
+      },
+      {
+        "version": "V128",
+        "delay": 1,
+        "trades": 231,
+        "wins": 133,
+        "net_usd": 3984.25,
+        "marked_dd_usd": 301.75
+      },
+      {
+        "version": "V128",
+        "delay": 2,
+        "trades": 224,
+        "wins": 127,
+        "net_usd": 3194.5,
+        "marked_dd_usd": 340.25
+      },
+      {
+        "version": "V131",
+        "delay": 0,
+        "trades": 329,
+        "wins": 171,
+        "net_usd": 4530.75,
+        "marked_dd_usd": 452.75
+      },
+      {
+        "version": "V131",
+        "delay": 1,
+        "trades": 322,
+        "wins": 177,
+        "net_usd": 4158.5,
+        "marked_dd_usd": 389.0
+      },
+      {
+        "version": "V131",
+        "delay": 2,
+        "trades": 313,
+        "wins": 171,
+        "net_usd": 3612.75,
+        "marked_dd_usd": 407.0
+      },
+      {
+        "version": "V132",
+        "delay": 0,
+        "trades": 313,
+        "wins": 169,
+        "net_usd": 5067.75,
+        "marked_dd_usd": 452.75
+      },
+      {
+        "version": "V132",
+        "delay": 1,
+        "trades": 307,
+        "wins": 178,
+        "net_usd": 4767.25,
+        "marked_dd_usd": 358.75
+      },
+      {
+        "version": "V132",
+        "delay": 2,
+        "trades": 296,
+        "wins": 166,
+        "net_usd": 3995.5,
+        "marked_dd_usd": 407.0
+      }
+    ],
+    "round_trip_cost_usd": 7.0,
+    "sessions": 800,
+    "model_versions": 132,
+    "payoff_ratio_sometimes": 1.41,
+    "target": {
+      "win_rate": 0.75,
+      "reward_to_risk": 3.0,
+      "start_usd": 10000.0,
+      "end_usd": 500000.0,
+      "trades": 120000
+    },
+    "other_bot": {
+      "win_rate": 0.58,
+      "trades": 100000
+    }
+  },
+  "a_arithmetic": {
+    "rows": [
+      {
+        "key": "V128 delay0",
+        "version": "V128",
+        "delay": 0,
+        "trades": 236,
+        "wins": 127,
+        "net_usd": 4231.75,
+        "marked_dd_usd": 352.75,
+        "win_rate": 0.538135593220339,
+        "net_per_trade_usd": 17.93114406779661,
+        "trades_per_session": 0.295,
+        "total_cost_usd": 1652.0,
+        "implied_gross_usd": 5883.75,
+        "implied_gross_ticks_one_contract": 4707.0,
+        "gross_is_whole_ticks": true,
+        "cost_share_of_gross": 0.28077331633736985,
+        "net_over_marked_dd": 11.996456413890858,
+        "wins_not_above_trades": true,
+        "official_120k": {
+          "official_winrate": 0.0010583333333333334,
+          "denominator": 120000,
+          "wins": 127,
+          "completed": 236,
+          "remaining_trades": 119764,
+          "observed_winrate": 0.538135593220339,
+          "observed_wilson95": [
+            0.47442768557947135,
+            0.6006218912889583
+          ],
+          "preliminary": true,
+          "banner": "PRELIMINARY RESULTS \u2014 INSUFFICIENT SAMPLE SIZE",
+          "note": null
+        }
+      },
+      {
+        "key": "V128 delay1",
+        "version": "V128",
+        "delay": 1,
+        "trades": 231,
+        "wins": 133,
+        "net_usd": 3984.25,
+        "marked_dd_usd": 301.75,
+        "win_rate": 0.5757575757575758,
+        "net_per_trade_usd": 17.2478354978355,
+        "trades_per_session": 0.28875,
+        "total_cost_usd": 1617.0,
+        "implied_gross_usd": 5601.25,
+        "implied_gross_ticks_one_contract": 4481.0,
+        "gross_is_whole_ticks": true,
+        "cost_share_of_gross": 0.28868556125864764,
+        "net_over_marked_dd": 13.20381110190555,
+        "wins_not_above_trades": true,
+        "official_120k": {
+          "official_winrate": 0.0011083333333333333,
+          "denominator": 120000,
+          "wins": 133,
+          "completed": 231,
+          "remaining_trades": 119769,
+          "observed_winrate": 0.5757575757575758,
+          "observed_wilson95": [
+            0.5112959511879015,
+            0.6377407656497468
+          ],
+          "preliminary": true,
+          "banner": "PRELIMINARY RESULTS \u2014 INSUFFICIENT SAMPLE SIZE",
+          "note": null
+        }
+      },
+      {
+        "key": "V128 delay2",
+        "version": "V128",
+        "delay": 2,
+        "trades": 224,
+        "wins": 127,
+        "net_usd": 3194.5,
+        "marked_dd_usd": 340.25,
+        "win_rate": 0.5669642857142857,
+        "net_per_trade_usd": 14.261160714285714,
+        "trades_per_session": 0.28,
+        "total_cost_usd": 1568.0,
+        "implied_gross_usd": 4762.5,
+        "implied_gross_ticks_one_contract": 3810.0,
+        "gross_is_whole_ticks": true,
+        "cost_share_of_gross": 0.329238845144357,
+        "net_over_marked_dd": 9.38868479059515,
+        "wins_not_above_trades": true,
+        "official_120k": {
+          "official_winrate": 0.0010583333333333334,
+          "denominator": 120000,
+          "wins": 127,
+          "completed": 224,
+          "remaining_trades": 119776,
+          "observed_winrate": 0.5669642857142857,
+          "observed_wilson95": [
+            0.5014867741154518,
+            0.6301837311353475
+          ],
+          "preliminary": true,
+          "banner": "PRELIMINARY RESULTS \u2014 INSUFFICIENT SAMPLE SIZE",
+          "note": null
+        }
+      },
+      {
+        "key": "V131 delay0",
+        "version": "V131",
+        "delay": 0,
+        "trades": 329,
+        "wins": 171,
+        "net_usd": 4530.75,
+        "marked_dd_usd": 452.75,
+        "win_rate": 0.5197568389057751,
+        "net_per_trade_usd": 13.77127659574468,
+        "trades_per_session": 0.41125,
+        "total_cost_usd": 2303.0,
+        "implied_gross_usd": 6833.75,
+        "implied_gross_ticks_one_contract": 5467.0,
+        "gross_is_whole_ticks": true,
+        "cost_share_of_gross": 0.33700384122919336,
+        "net_over_marked_dd": 10.007178354500276,
+        "wins_not_above_trades": true,
+        "official_120k": {
+          "official_winrate": 0.001425,
+          "denominator": 120000,
+          "wins": 171,
+          "completed": 329,
+          "remaining_trades": 119671,
+          "observed_winrate": 0.5197568389057751,
+          "observed_wilson95": [
+            0.46585481217044183,
+            0.5732028221941621
+          ],
+          "preliminary": true,
+          "banner": "PRELIMINARY RESULTS \u2014 INSUFFICIENT SAMPLE SIZE",
+          "note": null
+        }
+      },
+      {
+        "key": "V131 delay1",
+        "version": "V131",
+        "delay": 1,
+        "trades": 322,
+        "wins": 177,
+        "net_usd": 4158.5,
+        "marked_dd_usd": 389.0,
+        "win_rate": 0.5496894409937888,
+        "net_per_trade_usd": 12.914596273291925,
+        "trades_per_session": 0.4025,
+        "total_cost_usd": 2254.0,
+        "implied_gross_usd": 6412.5,
+        "implied_gross_ticks_one_contract": 5130.0,
+        "gross_is_whole_ticks": true,
+        "cost_share_of_gross": 0.35150097465886937,
+        "net_over_marked_dd": 10.690231362467866,
+        "wins_not_above_trades": true,
+        "official_120k": {
+          "official_winrate": 0.001475,
+          "denominator": 120000,
+          "wins": 177,
+          "completed": 322,
+          "remaining_trades": 119678,
+          "observed_winrate": 0.5496894409937888,
+          "observed_wilson95": [
+            0.4950798238787508,
+            0.6031274457419304
+          ],
+          "preliminary": true,
+          "banner": "PRELIMINARY RESULTS \u2014 INSUFFICIENT SAMPLE SIZE",
+          "note": null
+        }
+      },
+      {
+        "key": "V131 delay2",
+        "version": "V131",
+        "delay": 2,
+        "trades": 313,
+        "wins": 171,
+        "net_usd": 3612.75,
+        "marked_dd_usd": 407.0,
+        "win_rate": 0.5463258785942492,
+        "net_per_trade_usd": 11.542332268370608,
+        "trades_per_session": 0.39125,
+        "total_cost_usd": 2191.0,
+        "implied_gross_usd": 5803.75,
+        "implied_gross_ticks_one_contract": 4643.0,
+        "gross_is_whole_ticks": true,
+        "cost_share_of_gross": 0.377514538014215,
+        "net_over_marked_dd": 8.876535626535626,
+        "wins_not_above_trades": true,
+        "official_120k": {
+          "official_winrate": 0.001425,
+          "denominator": 120000,
+          "wins": 171,
+          "completed": 313,
+          "remaining_trades": 119687,
+          "observed_winrate": 0.5463258785942492,
+          "observed_wilson95": [
+            0.4909431094256275,
+            0.6005853165194492
+          ],
+          "preliminary": true,
+          "banner": "PRELIMINARY RESULTS \u2014 INSUFFICIENT SAMPLE SIZE",
+          "note": null
+        }
+      },
+      {
+        "key": "V132 delay0",
+        "version": "V132",
+        "delay": 0,
+        "trades": 313,
+        "wins": 169,
+        "net_usd": 5067.75,
+        "marked_dd_usd": 452.75,
+        "win_rate": 0.5399361022364217,
+        "net_per_trade_usd": 16.190894568690094,
+        "trades_per_session": 0.39125,
+        "total_cost_usd": 2191.0,
+        "implied_gross_usd": 7258.75,
+        "implied_gross_ticks_one_contract": 5807.0,
+        "gross_is_whole_ticks": true,
+        "cost_share_of_gross": 0.3018426037540899,
+        "net_over_marked_dd": 11.19326339039205,
+        "wins_not_above_trades": true,
+        "official_120k": {
+          "official_winrate": 0.0014083333333333333,
+          "denominator": 120000,
+          "wins": 169,
+          "completed": 313,
+          "remaining_trades": 119687,
+          "observed_winrate": 0.5399361022364217,
+          "observed_wilson95": [
+            0.484570625111137,
+            0.5943331903587568
+          ],
+          "preliminary": true,
+          "banner": "PRELIMINARY RESULTS \u2014 INSUFFICIENT SAMPLE SIZE",
+          "note": null
+        }
+      },
+      {
+        "key": "V132 delay1",
+        "version": "V132",
+        "delay": 1,
+        "trades": 307,
+        "wins": 178,
+        "net_usd": 4767.25,
+        "marked_dd_usd": 358.75,
+        "win_rate": 0.5798045602605864,
+        "net_per_trade_usd": 15.528501628664495,
+        "trades_per_session": 0.38375,
+        "total_cost_usd": 2149.0,
+        "implied_gross_usd": 6916.25,
+        "implied_gross_ticks_one_contract": 5533.0,
+        "gross_is_whole_ticks": true,
+        "cost_share_of_gross": 0.310717513103199,
+        "net_over_marked_dd": 13.288501742160278,
+        "wins_not_above_trades": true,
+        "official_120k": {
+          "official_winrate": 0.0014833333333333332,
+          "denominator": 120000,
+          "wins": 178,
+          "completed": 307,
+          "remaining_trades": 119693,
+          "observed_winrate": 0.5798045602605864,
+          "observed_wilson95": [
+            0.5239381709410685,
+            0.6336984589534823
+          ],
+          "preliminary": true,
+          "banner": "PRELIMINARY RESULTS \u2014 INSUFFICIENT SAMPLE SIZE",
+          "note": null
+        }
+      },
+      {
+        "key": "V132 delay2",
+        "version": "V132",
+        "delay": 2,
+        "trades": 296,
+        "wins": 166,
+        "net_usd": 3995.5,
+        "marked_dd_usd": 407.0,
+        "win_rate": 0.5608108108108109,
+        "net_per_trade_usd": 13.49831081081081,
+        "trades_per_session": 0.37,
+        "total_cost_usd": 2072.0,
+        "implied_gross_usd": 6067.5,
+        "implied_gross_ticks_one_contract": 4854.0,
+        "gross_is_whole_ticks": true,
+        "cost_share_of_gross": 0.3414915533580552,
+        "net_over_marked_dd": 9.816953316953317,
+        "wins_not_above_trades": true,
+        "official_120k": {
+          "official_winrate": 0.0013833333333333334,
+          "denominator": 120000,
+          "wins": 166,
+          "completed": 296,
+          "remaining_trades": 119704,
+          "observed_winrate": 0.5608108108108109,
+          "observed_wilson95": [
+            0.5038522050522555,
+            0.6162112449509282
+          ],
+          "preliminary": true,
+          "banner": "PRELIMINARY RESULTS \u2014 INSUFFICIENT SAMPLE SIZE",
+          "note": null
+        }
+      }
+    ],
+    "all_wins_not_above_trades": true,
+    "all_gross_whole_ticks_at_one_contract": true,
+    "quoted_win_rates_match": {
+      "V128 delay1": true,
+      "V132 delay1": true
+    },
+    "trades_per_session_range": [
+      0.28,
+      0.41125
+    ],
+    "observations": {
+      "delay1_has_more_wins_than_delay0_in_every_version": true,
+      "delay1_has_less_net_than_delay0_in_every_version": true,
+      "identical_marked_drawdowns": [
+        [
+          "V131 delay0",
+          "V132 delay0"
+        ],
+        [
+          "V131 delay2",
+          "V132 delay2"
+        ]
+      ]
+    },
+    "assumptions": [
+      "win = the supplied 'wins' count; trades = supplied completed trades",
+      "sessions = 800 exactly (the user said 'about 800')",
+      "the whole-tick check assumes ONE MES contract per trade, $7.00 round trip and $1.25 per tick"
+    ]
+  },
+  "b_implied_trade_sizes": {
+    "payoff_assumed": 1.41,
+    "rows": [
+      {
+        "key": "V128 delay0",
+        "n": 236,
+        "feasible": true,
+        "win_rate": 0.538135593220339,
+        "wilson95_lo": 0.47442768557947135,
+        "wilson95_hi": 0.6006218912889583,
+        "net_per_trade_usd": 17.93114406779661,
+        "implied_avg_win_usd": 85.15438133295275,
+        "implied_avg_loss_usd": 60.3931782503211,
+        "implied_sd_per_trade_usd": 72.561797819675,
+        "naive_t_stat": 3.796260157529604,
+        "sharpe_per_trade": 0.24711548785433501,
+        "skew": -0.15298801003455195,
+        "kurtosis": 1.0234053312143327,
+        "expectancy_in_avg_losses": 0.296906779661017,
+        "breakeven_win_rate_at_payoff": 0.41493775933609955,
+        "marked_dd_in_avg_losses": 5.840891475158032,
+        "if_payoff_were_3": {
+          "implied_avg_win_usd": 46.673713235294116,
+          "implied_avg_loss_usd": 15.557904411764705,
+          "implied_sd_per_trade_usd": 31.025171913745588,
+          "naive_t_stat": 8.878708643013438
+        }
+      },
+      {
+        "key": "V128 delay1",
+        "n": 231,
+        "feasible": true,
+        "win_rate": 0.5757575757575758,
+        "wilson95_lo": 0.5112959511879015,
+        "wilson95_hi": 0.6377407656497468,
+        "net_per_trade_usd": 17.2478354978355,
+        "implied_avg_win_usd": 62.74759857031161,
+        "implied_avg_loss_usd": 44.50184295766781,
+        "implied_sd_per_trade_usd": 53.00561988626285,
+        "naive_t_stat": 4.945596422168895,
+        "sharpe_per_trade": 0.3253963548552994,
+        "skew": -0.3065696697424831,
+        "kurtosis": 1.0939849624060143,
+        "expectancy_in_avg_losses": 0.3875757575757577,
+        "breakeven_win_rate_at_payoff": 0.41493775933609955,
+        "marked_dd_in_avg_losses": 6.780618058605762,
+        "if_payoff_were_3": {
+          "implied_avg_win_usd": 39.71013289036544,
+          "implied_avg_loss_usd": 13.236710963455149,
+          "implied_sd_per_trade_usd": 26.167784554484296,
+          "naive_t_stat": 10.017829500183005
+        }
+      },
+      {
+        "key": "V128 delay2",
+        "n": 224,
+        "feasible": true,
+        "win_rate": 0.5669642857142857,
+        "wilson95_lo": 0.5014867741154518,
+        "wilson95_hi": 0.6301837311353475,
+        "net_per_trade_usd": 14.261160714285714,
+        "implied_avg_win_usd": 54.88296576093578,
+        "implied_avg_loss_usd": 38.92408919215304,
+        "implied_sd_per_trade_usd": 46.48097302183678,
+        "naive_t_stat": 4.59201895842488,
+        "sharpe_per_trade": 0.30681717242850776,
+        "skew": -0.2702922086826015,
+        "kurtosis": 1.0730578780745186,
+        "expectancy_in_avg_losses": 0.36638392857142854,
+        "breakeven_win_rate_at_payoff": 0.41493775933609955,
+        "marked_dd_in_avg_losses": 8.741373454374706,
+        "if_payoff_were_3": {
+          "implied_avg_win_usd": 33.74471830985915,
+          "implied_avg_loss_usd": 11.248239436619718,
+          "implied_sd_per_trade_usd": 22.29380781895941,
+          "naive_t_stat": 9.574026611137825
+        }
+      },
+      {
+        "key": "V131 delay0",
+        "n": 329,
+        "feasible": true,
+        "win_rate": 0.5197568389057751,
+        "wilson95_lo": 0.46585481217044183,
+        "wilson95_hi": 0.5732028221941621,
+        "net_per_trade_usd": 13.77127659574468,
+        "implied_avg_win_usd": 76.86629166165326,
+        "implied_avg_loss_usd": 54.51510046925763,
+        "implied_sd_per_trade_usd": 65.63939358123775,
+        "naive_t_stat": 3.8054637564190954,
+        "sharpe_per_trade": 0.20980200828182297,
+        "skew": -0.07908912188027328,
+        "kurtosis": 1.0062550891997928,
+        "expectancy_in_avg_losses": 0.2526139817629178,
+        "breakeven_win_rate_at_payoff": 0.41493775933609955,
+        "marked_dd_in_avg_losses": 8.305038349059203,
+        "if_payoff_were_3": {
+          "implied_avg_win_usd": 38.28802816901408,
+          "implied_avg_loss_usd": 12.762676056338028,
+          "implied_sd_per_trade_usd": 25.505417570155654,
+          "naive_t_stat": 9.79354023825159
+        }
+      },
+      {
+        "key": "V131 delay1",
+        "n": 322,
+        "feasible": true,
+        "win_rate": 0.5496894409937888,
+        "wilson95_lo": 0.4950798238787508,
+        "wilson95_hi": 0.6031274457419304,
+        "net_per_trade_usd": 12.914596273291925,
+        "implied_avg_win_usd": 56.07234388447931,
+        "implied_avg_loss_usd": 39.76761977622646,
+        "implied_sd_per_trade_usd": 47.682761915215856,
+        "naive_t_stat": 4.860124191453548,
+        "sharpe_per_trade": 0.2708441322307465,
+        "skew": -0.19974657624208822,
+        "kurtosis": 1.039898694720437,
+        "expectancy_in_avg_losses": 0.324751552795031,
+        "breakeven_win_rate_at_payoff": 0.41493775933609955,
+        "marked_dd_in_avg_losses": 9.781827582060837,
+        "if_payoff_were_3": {
+          "implied_avg_win_usd": 32.3199481865285,
+          "implied_avg_loss_usd": 10.773316062176166,
+          "implied_sd_per_trade_usd": 21.439969098850305,
+          "naive_t_stat": 10.808977551739453
+        }
+      },
+      {
+        "key": "V131 delay2",
+        "n": 313,
+        "feasible": true,
+        "win_rate": 0.5463258785942492,
+        "wilson95_lo": 0.4909431094256275,
+        "wilson95_hi": 0.6005853165194492,
+        "net_per_trade_usd": 11.542332268370608,
+        "implied_avg_win_usd": 51.39721017051761,
+        "implied_avg_loss_usd": 36.45192210675008,
+        "implied_sd_per_trade_usd": 43.73562790363275,
+        "naive_t_stat": 4.669069891462837,
+        "sharpe_per_trade": 0.2639114338041065,
+        "skew": -0.1861040269253254,
+        "kurtosis": 1.0346347088378225,
+        "expectancy_in_avg_losses": 0.31664536741214055,
+        "breakeven_win_rate_at_payoff": 0.41493775933609955,
+        "marked_dd_in_avg_losses": 11.165392014393465,
+        "if_payoff_were_3": {
+          "implied_avg_win_usd": 29.213611859838274,
+          "implied_avg_loss_usd": 9.737870619946092,
+          "implied_sd_per_trade_usd": 19.391967796038703,
+          "naive_t_stat": 10.530375543981027
+        }
+      },
+      {
+        "key": "V132 delay0",
+        "n": 313,
+        "feasible": true,
+        "win_rate": 0.5399361022364217,
+        "wilson95_lo": 0.484570625111137,
+        "wilson95_hi": 0.5943331903587568,
+        "net_per_trade_usd": 16.190894568690094,
+        "implied_avg_win_usd": 75.78245307031497,
+        "implied_avg_loss_usd": 53.74642061724466,
+        "implied_sd_per_trade_usd": 64.55752171009362,
+        "naive_t_stat": 4.437068807749348,
+        "sharpe_per_trade": 0.2507979572294925,
+        "skew": -0.16025641025641035,
+        "kurtosis": 1.0256821170282706,
+        "expectancy_in_avg_losses": 0.3012460063897764,
+        "breakeven_win_rate_at_payoff": 0.41493775933609955,
+        "marked_dd_in_avg_losses": 8.423816782595829,
+        "if_payoff_were_3": {
+          "implied_avg_win_usd": 41.882231404958674,
+          "implied_avg_loss_usd": 13.96074380165289,
+          "implied_sd_per_trade_usd": 27.832281572624293,
+          "naive_t_stat": 10.291867920997355
+        }
+      },
+      {
+        "key": "V132 delay1",
+        "n": 307,
+        "feasible": true,
+        "win_rate": 0.5798045602605864,
+        "wilson95_lo": 0.5239381709410685,
+        "wilson95_hi": 0.6336984589534823,
+        "net_per_trade_usd": 15.528501628664495,
+        "implied_avg_win_usd": 55.105939498278396,
+        "implied_avg_loss_usd": 39.08222659452369,
+        "implied_sd_per_trade_usd": 46.490350646855745,
+        "naive_t_stat": 5.852425822663504,
+        "sharpe_per_trade": 0.334015584150358,
+        "skew": -0.32336366889912926,
+        "kurtosis": 1.1045640623639053,
+        "expectancy_in_avg_losses": 0.39732899022801305,
+        "breakeven_win_rate_at_payoff": 0.41493775933609955,
+        "marked_dd_in_avg_losses": 9.179364413445908,
+        "if_payoff_were_3": {
+          "implied_avg_win_usd": 35.312962962962956,
+          "implied_avg_loss_usd": 11.770987654320987,
+          "implied_sd_per_trade_usd": 23.240174056261317,
+          "naive_t_stat": 11.707370520189196
+        }
+      },
+      {
+        "key": "V132 delay2",
+        "n": 296,
+        "feasible": true,
+        "win_rate": 0.5608108108108109,
+        "wilson95_lo": 0.5038522050522555,
+        "wilson95_hi": 0.6162112449509282,
+        "net_per_trade_usd": 13.49831081081081,
+        "implied_avg_win_usd": 54.138525850470856,
+        "implied_avg_loss_usd": 38.39611762444742,
+        "implied_sd_per_trade_usd": 45.92385797131099,
+        "naive_t_stat": 5.056929677936537,
+        "sharpe_per_trade": 0.2939280671768325,
+        "skew": -0.24506245539363825,
+        "kurtosis": 1.0600556070435592,
+        "expectancy_in_avg_losses": 0.35155405405405415,
+        "breakeven_win_rate_at_payoff": 0.41493775933609955,
+        "marked_dd_in_avg_losses": 10.600030033788016,
+        "if_payoff_were_3": {
+          "implied_avg_win_usd": 32.57201086956521,
+          "implied_avg_loss_usd": 10.857336956521737,
+          "implied_sd_per_trade_usd": 21.553475827596166,
+          "naive_t_stat": 10.7747688659628
+        }
+      }
+    ],
+    "assumptions": [
+      "payoff ratio 1.41 applies to every row (the user said it was 'sometimes' about 1.41; the payoff of these specific runs was not supplied)",
+      "two-point approximation: all wins equal, all losses equal, no breakevens",
+      "trades are independent (they are not: same sessions, sequential positions)",
+      "the two-point distribution has the SMALLEST variance compatible with the win rate and the average win and loss, so the naive t-statistic is an upper bound under these assumptions"
+    ]
+  },
+  "c_winrate_comparison": {
+    "headline": {
+      "a": "V128 delay1",
+      "b": "V132 delay1",
+      "p1": 0.5757575757575758,
+      "p2": 0.5798045602605864,
+      "difference": 0.004046984503010553,
+      "se": 0.04301568147499874,
+      "z": 0.09408160847951955,
+      "p_value": 0.9250443298800339,
+      "n1": 231,
+      "n2": 307
+    },
+    "trades_per_system_needed_to_detect_this_gap": 233816,
+    "all_pairs": [
+      {
+        "a": "V128 delay0",
+        "b": "V132 delay0",
+        "p1": 0.538135593220339,
+        "p2": 0.5399361022364217,
+        "difference": 0.001800509016082752,
+        "se": 0.04297261412437295,
+        "z": 0.04189898736138442,
+        "p_value": 0.9665792236592403,
+        "n1": 236,
+        "n2": 313
+      },
+      {
+        "a": "V128 delay0",
+        "b": "V131 delay0",
+        "p1": 0.538135593220339,
+        "p2": 0.5197568389057751,
+        "difference": -0.018378754314563928,
+        "se": 0.042587837506387664,
+        "z": -0.4315493669244731,
+        "p_value": 0.6660689653500063,
+        "n1": 236,
+        "n2": 329
+      },
+      {
+        "a": "V131 delay0",
+        "b": "V132 delay0",
+        "p1": 0.5197568389057751,
+        "p2": 0.5399361022364217,
+        "difference": 0.02017926333064668,
+        "se": 0.03940989685510146,
+        "z": 0.5120354261479004,
+        "p_value": 0.608626216159714,
+        "n1": 329,
+        "n2": 313
+      },
+      {
+        "a": "V128 delay1",
+        "b": "V132 delay1",
+        "p1": 0.5757575757575758,
+        "p2": 0.5798045602605864,
+        "difference": 0.004046984503010553,
+        "se": 0.04301568147499874,
+        "z": 0.09408160847951955,
+        "p_value": 0.9250443298800339,
+        "n1": 231,
+        "n2": 307
+      },
+      {
+        "a": "V128 delay1",
+        "b": "V131 delay1",
+        "p1": 0.5757575757575758,
+        "p2": 0.5496894409937888,
+        "difference": -0.026068134763787,
+        "se": 0.04279445425014989,
+        "z": -0.6091474986784227,
+        "p_value": 0.5424266762631975,
+        "n1": 231,
+        "n2": 322
+      },
+      {
+        "a": "V131 delay1",
+        "b": "V132 delay1",
+        "p1": 0.5496894409937888,
+        "p2": 0.5798045602605864,
+        "difference": 0.030115119266797552,
+        "se": 0.03955186908952905,
+        "z": 0.7614082459321808,
+        "p_value": 0.44641326375338886,
+        "n1": 322,
+        "n2": 307
+      },
+      {
+        "a": "V128 delay2",
+        "b": "V132 delay2",
+        "p1": 0.5669642857142857,
+        "p2": 0.5608108108108109,
+        "difference": -0.006153474903474843,
+        "se": 0.04392130163911912,
+        "z": -0.14010228918157025,
+        "p_value": 0.8885791719285135,
+        "n1": 224,
+        "n2": 296
+      },
+      {
+        "a": "V128 delay2",
+        "b": "V131 delay2",
+        "p1": 0.5669642857142857,
+        "p2": 0.5463258785942492,
+        "difference": -0.020638407120036506,
+        "se": 0.04349344033158464,
+        "z": -0.4745176965237453,
+        "p_value": 0.6351307815680627,
+        "n1": 224,
+        "n2": 313
+      },
+      {
+        "a": "V131 delay2",
+        "b": "V132 delay2",
+        "p1": 0.5463258785942492,
+        "p2": 0.5608108108108109,
+        "difference": 0.014484932216561663,
+        "se": 0.04030628132775119,
+        "z": 0.35937158525682883,
+        "p_value": 0.7193171285684921,
+        "n1": 313,
+        "n2": 296
+      }
+    ],
+    "smallest_p_value": 0.44641326375338886,
+    "assumptions": [
+      "pooled two-proportion z-test, two-sided, treating the two versions' trades as INDEPENDENT samples",
+      "the versions were run on the same ~800 sessions and almost certainly share most trades; independence is therefore overstated and the comparison is even less informative than the p-value suggests (a paired analysis of the trades that differ would be required)"
+    ]
+  },
+  "d_multiple_testing": {
+    "trial_counts": [
+      132,
+      1000,
+      10000
+    ],
+    "expected_max_t_under_null": {
+      "132": 2.6267852311463398,
+      "1000": 3.255121513652723,
+      "10000": 3.86066485551044
+    },
+    "sd_inflations": [
+      1.0,
+      1.25,
+      1.5
+    ],
+    "rows": [
+      {
+        "key": "V128 delay0",
+        "n": 236,
+        "naive_t_stat": 3.796260157529604,
+        "naive_one_sided_p": 7.344767200407469e-05,
+        "min_track_record_trades_95": 46.99600786404231,
+        "by_trials": {
+          "132": {
+            "expected_max_t_under_null": 2.6267852311463398,
+            "t_minus_expected_max": 1.1694749263832644,
+            "sidak_adjusted_p": 0.009648599430296011,
+            "deflated_sharpe_by_sd_inflation": {
+              "1": 0.8728311309867695,
+              "1.25": 0.6553824984975868,
+              "1.5": 0.45992119082471006
+            }
+          },
+          "1000": {
+            "expected_max_t_under_null": 3.255121513652723,
+            "t_minus_expected_max": 0.5411386438768813,
+            "sidak_adjusted_p": 0.07081773949499548,
+            "deflated_sharpe_by_sd_inflation": {
+              "1": 0.6995815062014857,
+              "1.25": 0.41200430262205,
+              "1.5": 0.234303284511177
+            }
+          },
+          "10000": {
+            "expected_max_t_under_null": 3.86066485551044,
+            "t_minus_expected_max": -0.06440469798083592,
+            "sidak_adjusted_p": 0.5202565006019602,
+            "deflated_sharpe_by_sd_inflation": {
+              "1": 0.4716543321115856,
+              "1.25": 0.20550875981931377,
+              "1.5": 0.09238273488955318
+            }
+          }
+        }
+      },
+      {
+        "key": "V128 delay1",
+        "n": 231,
+        "naive_t_stat": 4.945596422168895,
+        "naive_one_sided_p": 3.7955541968023606e-07,
+        "min_track_record_trades_95": 29.164826941408986,
+        "by_trials": {
+          "132": {
+            "expected_max_t_under_null": 2.6267852311463398,
+            "t_minus_expected_max": 2.318811191022555,
+            "sidak_adjusted_p": 5.010006985548778e-05,
+            "deflated_sharpe_by_sd_inflation": {
+              "1": 0.9860411278643756,
+              "1.25": 0.903077885718115,
+              "1.5": 0.7439168295201999
+            }
+          },
+          "1000": {
+            "expected_max_t_under_null": 3.255121513652723,
+            "t_minus_expected_max": 1.6904749085161717,
+            "sidak_adjusted_p": 0.0003794834696381811,
+            "deflated_sharpe_by_sd_inflation": {
+              "1": 0.945195765927488,
+              "1.25": 0.7521705464687418,
+              "1.5": 0.5137193989767829
+            }
+          },
+          "10000": {
+            "expected_max_t_under_null": 3.86066485551044,
+            "t_minus_expected_max": 1.0849315666584545,
+            "sidak_adjusted_p": 0.0037883609031861476,
+            "deflated_sharpe_by_sd_inflation": {
+              "1": 0.8468887830126994,
+              "1.25": 0.5341864132893362,
+              "1.5": 0.28632726382242907
+            }
+          }
+        }
+      },
+      {
+        "key": "V128 delay2",
+        "n": 224,
+        "naive_t_stat": 4.59201895842488,
+        "naive_one_sided_p": 2.1948923971610906e-06,
+        "min_track_record_trades_95": 32.173435541819615,
+        "by_trials": {
+          "132": {
+            "expected_max_t_under_null": 2.6267852311463398,
+            "t_minus_expected_max": 1.9652337272785405,
+            "sidak_adjusted_p": 0.0002896841478265588,
+            "deflated_sharpe_by_sd_inflation": {
+              "1": 0.9697503048036078,
+              "1.25": 0.8469221714138695,
+              "1.5": 0.6639672488137032
+            }
+          },
+          "1000": {
+            "expected_max_t_under_null": 3.255121513652723,
+            "t_minus_expected_max": 1.3368974447721573,
+            "sidak_adjusted_p": 0.00219248778571049,
+            "deflated_sharpe_by_sd_inflation": {
+              "1": 0.8986358485789551,
+              "1.25": 0.6569822433245875,
+              "1.5": 0.42130717793911626
+            }
+          },
+          "10000": {
+            "expected_max_t_under_null": 3.86066485551044,
+            "t_minus_expected_max": 0.7313541029144401,
+            "sidak_adjusted_p": 0.02170982261161095,
+            "deflated_sharpe_by_sd_inflation": {
+              "1": 0.7556515303311166,
+              "1.25": 0.4237212026942696,
+              "1.5": 0.21247651450795008
+            }
+          }
+        }
+      },
+      {
+        "key": "V131 delay0",
+        "n": 329,
+        "naive_t_stat": 3.8054637564190954,
+        "naive_one_sided_p": 7.076937007019531e-05,
+        "min_track_record_trades_95": 63.49017993453122,
+        "by_trials": {
+          "132": {
+            "expected_max_t_under_null": 2.6267852311463398,
+            "t_minus_expected_max": 1.1786785252727556,
+            "sidak_adjusted_p": 0.009298387545033145,
+            "deflated_sharpe_by_sd_inflation": {
+              "1": 0.8776339072096451,
+              "1.25": 0.6591254858767559,
+              "1.5": 0.4628671178135544
+            }
+          },
+          "1000": {
+            "expected_max_t_under_null": 3.255121513652723,
+            "t_minus_expected_max": 0.5503422427663724,
+            "sidak_adjusted_p": 0.06832559327460828,
+            "deflated_sharpe_by_sd_inflation": {
+              "1": 0.7054269049498143,
+              "1.25": 0.4153204317886841,
+              "1.5": 0.23622491235719317
+            }
+          },
+          "10000": {
+            "expected_max_t_under_null": 3.86066485551044,
+            "t_minus_expected_max": -0.05520109909134474,
+            "sidak_adjusted_p": 0.5072329557058699,
+            "deflated_sharpe_by_sd_inflation": {
+              "1": 0.47588386577327707,
+              "1.25": 0.20747808329035244,
+              "1.5": 0.0932336677410674
+            }
+          }
+        }
+      },
+      {
+        "key": "V131 delay1",
+        "n": 322,
+        "naive_t_stat": 4.860124191453548,
+        "naive_one_sided_p": 5.865606865641681e-07,
+        "min_track_record_trades_95": 39.904416380092286,
+        "by_trials": {
+          "132": {
+            "expected_max_t_under_null": 2.6267852311463398,
+            "t_minus_expected_max": 2.2333389603072082,
+            "sidak_adjusted_p": 7.742303601604444e-05,
+            "deflated_sharpe_by_sd_inflation": {
+              "1": 0.9848888364072121,
+              "1.25": 0.8926589292387164,
+              "1.5": 0.7268668792969573
+            }
+          },
+          "1000": {
+            "expected_max_t_under_null": 3.255121513652723,
+            "t_minus_expected_max": 1.605002677800825,
+            "sidak_adjusted_p": 0.000586388865400341,
+            "deflated_sharpe_by_sd_inflation": {
+              "1": 0.9400718386094188,
+              "1.25": 0.7322737956123941,
+              "1.5": 0.49205671701628295
+            }
+          },
+          "10000": {
+            "expected_max_t_under_null": 3.86066485551044,
+            "t_minus_expected_max": 0.9994593359431079,
+            "sidak_adjusted_p": 0.005848439489336921,
+            "deflated_sharpe_by_sd_inflation": {
+              "1": 0.8329234093066962,
+              "1.25": 0.5084352587873043,
+              "1.5": 0.26743818804237485
+            }
+          }
+        }
+      },
+      {
+        "key": "V131 delay2",
+        "n": 313,
+        "naive_t_stat": 4.669069891462837,
+        "naive_one_sided_p": 1.5128322014419295e-06,
+        "min_track_record_trades_95": 41.776577056543886,
+        "by_trials": {
+          "132": {
+            "expected_max_t_under_null": 2.6267852311463398,
+            "t_minus_expected_max": 2.0422846603164975,
+            "sidak_adjusted_p": 0.00019967406412214138,
+            "deflated_sharpe_by_sd_inflation": {
+              "1": 0.9764859898547937,
+              "1.25": 0.8622347146922693,
+              "1.5": 0.6834158945650569
+            }
+          },
+          "1000": {
+            "expected_max_t_under_null": 3.255121513652723,
+            "t_minus_expected_max": 1.4139483778101143,
+            "sidak_adjusted_p": 0.00151168959025088,
+            "deflated_sharpe_by_sd_inflation": {
+              "1": 0.9150883807137156,
+              "1.25": 0.680452840554364,
+              "1.5": 0.4418592127419672
+            }
+          },
+          "10000": {
+            "expected_max_t_under_null": 3.86066485551044,
+            "t_minus_expected_max": 0.8084050359523971,
+            "sidak_adjusted_p": 0.015014475106612886,
+            "deflated_sharpe_by_sd_inflation": {
+              "1": 0.7828171427697723,
+              "1.25": 0.4483067441960961,
+              "1.5": 0.2274810870087683
+            }
+          }
+        }
+      },
+      {
+        "key": "V132 delay0",
+        "n": 313,
+        "naive_t_stat": 4.437068807749348,
+        "naive_one_sided_p": 4.5596075094463164e-06,
+        "min_track_record_trades_95": 45.75984818375824,
+        "by_trials": {
+          "132": {
+            "expected_max_t_under_null": 2.6267852311463398,
+            "t_minus_expected_max": 1.8102835766030085,
+            "sidak_adjusted_p": 0.0006016884762388821,
+            "deflated_sharpe_by_sd_inflation": {
+              "1": 0.961441698334847,
+              "1.25": 0.8180876633551182,
+              "1.5": 0.6271343647939795
+            }
+          },
+          "1000": {
+            "expected_max_t_under_null": 3.255121513652723,
+            "t_minus_expected_max": 1.1819472940966254,
+            "sidak_adjusted_p": 0.004549238627941406,
+            "deflated_sharpe_by_sd_inflation": {
+              "1": 0.8752796478660461,
+              "1.25": 0.6125589197723207,
+              "1.5": 0.3821963909270124
+            }
+          },
+          "10000": {
+            "expected_max_t_under_null": 3.86066485551044,
+            "t_minus_expected_max": 0.5764039522389082,
+            "sidak_adjusted_p": 0.04457229397145555,
+            "deflated_sharpe_by_sd_inflation": {
+              "1": 0.711610189395842,
+              "1.25": 0.37693333997652845,
+              "1.5": 0.18377489371404354
+            }
+          }
+        }
+      },
+      {
+        "key": "V132 delay1",
+        "n": 307,
+        "naive_t_stat": 5.852425822663504,
+        "naive_one_sided_p": 2.422271673611889e-09,
+        "min_track_record_trades_95": 27.940507919644,
+        "by_trials": {
+          "132": {
+            "expected_max_t_under_null": 2.6267852311463398,
+            "t_minus_expected_max": 3.225640591517164,
+            "sidak_adjusted_p": 3.1973981018723375e-07,
+            "deflated_sharpe_by_sd_inflation": {
+              "1": 0.9988608008680331,
+              "1.25": 0.9778860639067031,
+              "1.5": 0.894903428653492
+            }
+          },
+          "1000": {
+            "expected_max_t_under_null": 3.255121513652723,
+            "t_minus_expected_max": 2.597304309010781,
+            "sidak_adjusted_p": 2.42226874284792e-06,
+            "deflated_sharpe_by_sd_inflation": {
+              "1": 0.9929591991823684,
+              "1.25": 0.9184186240728789,
+              "1.5": 0.7364193861544546
+            }
+          },
+          "10000": {
+            "expected_max_t_under_null": 3.86066485551044,
+            "t_minus_expected_max": 1.9917609671530636,
+            "sidak_adjusted_p": 2.4222423397820865e-05,
+            "deflated_sharpe_by_sd_inflation": {
+              "1": 0.9699907734036685,
+              "1.25": 0.7879991147614582,
+              "1.5": 0.5136299002135083
+            }
+          }
+        }
+      },
+      {
+        "key": "V132 delay2",
+        "n": 296,
+        "naive_t_stat": 5.056929677936537,
+        "naive_one_sided_p": 2.1303012807363727e-07,
+        "min_track_record_trades_95": 34.61280766319999,
+        "by_trials": {
+          "132": {
+            "expected_max_t_under_null": 2.6267852311463398,
+            "t_minus_expected_max": 2.4301444467901976,
+            "sidak_adjusted_p": 2.8119584537992747e-05,
+            "deflated_sharpe_by_sd_inflation": {
+              "1": 0.9902911230948971,
+              "1.25": 0.9181595075506694,
+              "1.5": 0.7678577866404748
+            }
+          },
+          "1000": {
+            "expected_max_t_under_null": 3.255121513652723,
+            "t_minus_expected_max": 1.8018081642838144,
+            "sidak_adjusted_p": 0.0002130074614531886,
+            "deflated_sharpe_by_sd_inflation": {
+              "1": 0.9582669061917988,
+              "1.25": 0.7802301785183521,
+              "1.5": 0.5435653213481729
+            }
+          },
+          "10000": {
+            "expected_max_t_under_null": 3.86066485551044,
+            "t_minus_expected_max": 1.1962648224260972,
+            "sidak_adjusted_p": 0.0021280340258146313,
+            "deflated_sharpe_by_sd_inflation": {
+              "1": 0.8741906411915621,
+              "1.25": 0.5697070001981298,
+              "1.5": 0.31192794546146585
+            }
+          }
+        }
+      }
+    ],
+    "summary": {
+      "132": {
+        "1": {
+          "rows_with_dsr_at_least_0.95": 7,
+          "rows_with_dsr_at_least_0.50": 9,
+          "rows": 9
+        },
+        "1.25": {
+          "rows_with_dsr_at_least_0.95": 1,
+          "rows_with_dsr_at_least_0.50": 9,
+          "rows": 9
+        },
+        "1.5": {
+          "rows_with_dsr_at_least_0.95": 0,
+          "rows_with_dsr_at_least_0.50": 7,
+          "rows": 9
+        }
+      },
+      "1000": {
+        "1": {
+          "rows_with_dsr_at_least_0.95": 2,
+          "rows_with_dsr_at_least_0.50": 9,
+          "rows": 9
+        },
+        "1.25": {
+          "rows_with_dsr_at_least_0.95": 0,
+          "rows_with_dsr_at_least_0.50": 7,
+          "rows": 9
+        },
+        "1.5": {
+          "rows_with_dsr_at_least_0.95": 0,
+          "rows_with_dsr_at_least_0.50": 3,
+          "rows": 9
+        }
+      },
+      "10000": {
+        "1": {
+          "rows_with_dsr_at_least_0.95": 1,
+          "rows_with_dsr_at_least_0.50": 7,
+          "rows": 9
+        },
+        "1.25": {
+          "rows_with_dsr_at_least_0.95": 0,
+          "rows_with_dsr_at_least_0.50": 4,
+          "rows": 9
+        },
+        "1.5": {
+          "rows_with_dsr_at_least_0.95": 0,
+          "rows_with_dsr_at_least_0.50": 1,
+          "rows": 9
+        }
+      }
+    },
+    "assumptions": [
+      "the t-statistics come from the two-point approximation at payoff 1.41 (an upper bound, see section b)",
+      "expected maximum of N INDEPENDENT standard-normal t-statistics, Bailey & Lopez de Prado approximation (1-g) Phi^-1(1-1/N) + g Phi^-1(1-1/(N e)), g = Euler-Mascheroni constant",
+      "deflated Sharpe uses the per-trade Sharpe, n = trades, and a cross-trial Sharpe variance of 1/(n-1) (the value expected if every version had zero true edge); the real dispersion across the ~132 versions was not supplied",
+      "the true number of configurations ever tried is unknown: 132 named versions is a floor for the number of attempts but the versions are correlated (fewer effective trials) while unrecorded parameter choices add trials -- hence a range of 132 / 1,000 / 10,000",
+      "sd inflation 1.25 / 1.5 = per-trade standard deviation that much larger than the two-point minimum (wins and losses of varying size); skew 0, kurtosis 3 assumed for those cases",
+      "none of this can detect look-ahead, unrealistic fills or accounting errors in the inaccessible system"
+    ]
+  },
+  "e_delay_sensitivity": {
+    "rows": [
+      {
+        "version": "V128",
+        "net_usd_by_delay": [
+          4231.75,
+          3984.25,
+          3194.5
+        ],
+        "trades_by_delay": [
+          236,
+          231,
+          224
+        ],
+        "net_per_trade_usd_by_delay": [
+          17.93114406779661,
+          17.2478354978355,
+          14.261160714285714
+        ],
+        "loss_first_minute_fraction": 0.058486441779405686,
+        "loss_second_minute_fraction": 0.18662491876883086,
+        "loss_two_minutes_fraction": 0.24511136054823654,
+        "average_loss_per_minute_fraction": 0.12255568027411827,
+        "exponential_half_life_minutes": 4.930185371341554,
+        "linear_zero_profit_delay_minutes": 8.159556519643287,
+        "second_minute_costs_more_than_first": true,
+        "one_tick_extra_slippage_share_of_net_per_trade": 0.0697111124239381,
+        "net_per_trade_in_ticks": 14.344915254237288
+      },
+      {
+        "version": "V131",
+        "net_usd_by_delay": [
+          4530.75,
+          4158.5,
+          3612.75
+        ],
+        "trades_by_delay": [
+          329,
+          322,
+          313
+        ],
+        "net_per_trade_usd_by_delay": [
+          13.77127659574468,
+          12.914596273291925,
+          11.542332268370608
+        ],
+        "loss_first_minute_fraction": 0.08216079015615516,
+        "loss_second_minute_fraction": 0.12045467086023286,
+        "loss_two_minutes_fraction": 0.20261546101638803,
+        "average_loss_per_minute_fraction": 0.10130773050819401,
+        "exponential_half_life_minutes": 6.1227152055654654,
+        "linear_zero_profit_delay_minutes": 9.870915032679738,
+        "second_minute_costs_more_than_first": true,
+        "one_tick_extra_slippage_share_of_net_per_trade": 0.09076863653920433,
+        "net_per_trade_in_ticks": 11.017021276595745
+      },
+      {
+        "version": "V132",
+        "net_usd_by_delay": [
+          5067.75,
+          4767.25,
+          3995.5
+        ],
+        "trades_by_delay": [
+          313,
+          307,
+          296
+        ],
+        "net_per_trade_usd_by_delay": [
+          16.190894568690094,
+          15.528501628664495,
+          13.49831081081081
+        ],
+        "loss_first_minute_fraction": 0.059296531991514974,
+        "loss_second_minute_fraction": 0.15228651768536333,
+        "loss_two_minutes_fraction": 0.2115830496768783,
+        "average_loss_per_minute_fraction": 0.10579152483843915,
+        "exponential_half_life_minutes": 5.831425704342697,
+        "linear_zero_profit_delay_minutes": 9.452553042667288,
+        "second_minute_costs_more_than_first": true,
+        "one_tick_extra_slippage_share_of_net_per_trade": 0.07720388732672291,
+        "net_per_trade_in_ticks": 12.952715654952076
+      }
+    ],
+    "mean_average_loss_per_minute_fraction": 0.10988497854025048,
+    "half_life_range_minutes": [
+      4.930185371341554,
+      6.1227152055654654
+    ],
+    "assumptions": [
+      "'delay N' = N one-minute bars of extra entry delay (as described by the user)",
+      "half-life: profit(d) = profit(0) * exp(-lambda d) fitted through the delay-0 and delay-2 points only",
+      "three points cannot establish the shape of the decay; the half-life and the zero-profit delay are rough extrapolations, not measurements",
+      "delay also removes trades (fewer completed trades at longer delay), so part of the loss is missed trades rather than worse prices"
+    ]
+  },
+  "f_target_mathematics": {
+    "breakeven_win_rate_formula": "p_breakeven = 1 / (1 + R), R = average win / average loss (both after costs)",
+    "breakeven_win_rate_at_payoff_3": 0.25,
+    "breakeven_win_rate_at_payoff_1.41_net": 0.41493775933609955,
+    "breakeven_at_payoff_1.41_if_ratio_is_before_costs": [
+      {
+        "key": "V128 delay0",
+        "implied_gross_avg_win_usd": 118.39713857570999,
+        "implied_gross_avg_loss_usd": 83.96960182674468,
+        "breakeven_win_rate_after_costs": 0.44952842372135793,
+        "net_payoff_after_costs": 1.224553436958759
+      },
+      {
+        "key": "V128 delay1",
+        "implied_gross_avg_win_usd": 88.21358762426,
+        "implied_gross_avg_loss_usd": 62.56282810231206,
+        "breakeven_win_rate_after_costs": 0.4613641183012462,
+        "net_payoff_after_costs": 1.1674854205871583
+      },
+      {
+        "key": "V128 delay2",
+        "implied_gross_avg_win_usd": 81.82192031192885,
+        "implied_gross_avg_loss_usd": 58.02973071768004,
+        "breakeven_win_rate_after_costs": 0.4649907973121617,
+        "net_payoff_after_costs": 1.1505801959531496
+      },
+      {
+        "key": "V131 delay0",
+        "implied_gross_avg_win_usd": 115.9377632053905,
+        "implied_gross_avg_loss_usd": 82.22536397545426,
+        "breakeven_win_rate_after_costs": 0.45026219178518867,
+        "net_payoff_after_costs": 1.2209282019332428
+      },
+      {
+        "key": "V131 delay1",
+        "implied_gross_avg_win_usd": 86.46480826240796,
+        "implied_gross_avg_loss_usd": 61.32255905135317,
+        "breakeven_win_rate_after_costs": 0.462303106775699,
+        "net_payoff_after_costs": 1.1630830192218058
+      },
+      {
+        "key": "V131 delay2",
+        "implied_gross_avg_win_usd": 82.56772777721724,
+        "implied_gross_avg_loss_usd": 58.55867218242358,
+        "breakeven_win_rate_after_costs": 0.4645386844783965,
+        "net_payoff_after_costs": 1.1526732507171966
+      },
+      {
+        "key": "V132 delay0",
+        "implied_gross_avg_win_usd": 108.54637289214125,
+        "implied_gross_avg_loss_usd": 76.98324318591578,
+        "breakeven_win_rate_after_costs": 0.4526675846220794,
+        "net_payoff_after_costs": 1.2091265952583605
+      },
+      {
+        "key": "V132 delay1",
+        "implied_gross_avg_win_usd": 79.9468150516478,
+        "implied_gross_avg_loss_usd": 56.69986883095589,
+        "breakeven_win_rate_after_costs": 0.4661647617126363,
+        "net_payoff_after_costs": 1.1451642898234387
+      },
+      {
+        "key": "V132 delay2",
+        "implied_gross_avg_win_usd": 82.21386699980778,
+        "implied_gross_avg_loss_usd": 58.30770709206225,
+        "breakeven_win_rate_after_costs": 0.46475217427727833,
+        "net_payoff_after_costs": 1.1516843929887342
+      }
+    ],
+    "random_walk_prob_plus3R_before_minus1R": 0.25,
+    "random_walk_note": "For a driftless random walk (a fair game) the chance of gaining +aR before losing -bR is b / (a + b) = 1/4 for a = 3, b = 1: a 3:1 bracket with no edge wins 25% of the time and earns exactly nothing before costs",
+    "target_expectancy_R_per_trade": 2.0,
+    "kelly_fraction_at_target": 0.6666666666666666,
+    "equity_goal": {
+      "start_usd": 10000.0,
+      "end_usd": 500000.0,
+      "trades": 120000,
+      "multiple": 50.0,
+      "required_geometric_return_per_trade": 3.260072310395934e-05,
+      "required_geometric_return_per_trade_pct": 0.003260072310395934,
+      "required_log_growth_per_trade": 3.2600191711901216e-05,
+      "verified_expression": "(500000/10000)**(1/120000) - 1"
+    },
+    "growth_if_target_hit_rate_were_real": [
+      {
+        "risk_fraction": 0.0025,
+        "log_growth_per_trade": 0.004978228574496113,
+        "geometric_return_per_trade": 0.00499064054235641,
+        "ratio_to_required_growth": 152.70549997038,
+        "trades_to_reach_target": 785.8263128916522,
+        "log10_equity_multiple_after_120k_trades": 259.4420639468104,
+        "win_rate_sufficient_for_equity_goal_at_payoff_3": 0.25420486573244117,
+        "win_rate_sufficient_for_equity_goal_at_payoff_1.41": 0.4210825402256605
+      },
+      {
+        "risk_fraction": 0.005,
+        "log_growth_per_trade": 0.00991332391442692,
+        "geometric_return_per_trade": 0.009962623683467219,
+        "ratio_to_required_growth": 304.08790236677976,
+        "trades_to_reach_target": 394.62273594580677,
+        "log10_equity_multiple_after_120k_trades": 516.6362248026186,
+        "win_rate_sufficient_for_equity_goal_at_payoff_3": 0.25351001930936956,
+        "win_rate_sufficient_for_equity_goal_at_payoff_1.41": 0.4191080747280165
+      },
+      {
+        "risk_fraction": 0.01,
+        "log_growth_per_trade": 0.01965651771778294,
+        "geometric_return_per_trade": 0.019850979116989593,
+        "ratio_to_required_growth": 602.9571203597252,
+        "trades_to_reach_target": 199.01912747693865,
+        "log10_equity_multiple_after_120k_trades": 1024.4060613919958,
+        "win_rate_sufficient_for_equity_goal_at_payoff_3": 0.2545608546446628,
+        "win_rate_sufficient_for_equity_goal_at_payoff_1.41": 0.4192165568969367
+      },
+      {
+        "risk_fraction": 0.02,
+        "log_growth_per_trade": 0.03865100426360197,
+        "geometric_return_per_trade": 0.03940767149816097,
+        "ratio_to_required_growth": 1185.6066554814709,
+        "trades_to_reach_target": 101.21400672406685,
+        "log10_equity_multiple_after_120k_trades": 2014.3101446041671,
+        "win_rate_sufficient_for_equity_goal_at_payoff_3": 0.2578678595487543,
+        "win_rate_sufficient_for_equity_goal_at_payoff_1.41": 0.42145995942224007
+      }
+    ],
+    "win_rate_expectancy_grid": {
+      "payoffs": [
+        0.5,
+        0.724,
+        1.0,
+        1.41,
+        2.0,
+        3.0
+      ],
+      "rows": [
+        {
+          "win_rate": 0.25,
+          "expectancy_by_payoff": {
+            "0.5": -0.625,
+            "0.724": -0.569,
+            "1": -0.5,
+            "1.41": -0.3975,
+            "2": -0.25,
+            "3": 0.0
+          }
+        },
+        {
+          "win_rate": 0.3,
+          "expectancy_by_payoff": {
+            "0.5": -0.5499999999999999,
+            "0.724": -0.4828,
+            "1": -0.39999999999999997,
+            "1.41": -0.27699999999999997,
+            "2": -0.09999999999999998,
+            "3": 0.19999999999999996
+          }
+        },
+        {
+          "win_rate": 0.4,
+          "expectancy_by_payoff": {
+            "0.5": -0.39999999999999997,
+            "0.724": -0.31039999999999995,
+            "1": -0.19999999999999996,
+            "1.41": -0.03600000000000003,
+            "2": 0.20000000000000007,
+            "3": 0.6000000000000002
+          }
+        },
+        {
+          "win_rate": 0.4149,
+          "expectancy_by_payoff": {
+            "0.5": -0.37764999999999993,
+            "0.724": -0.2847124,
+            "1": -0.17019999999999996,
+            "1.41": -9.099999999995223e-05,
+            "2": 0.24470000000000003,
+            "3": 0.6596
+          }
+        },
+        {
+          "win_rate": 0.5,
+          "expectancy_by_payoff": {
+            "0.5": -0.25,
+            "0.724": -0.138,
+            "1": 0.0,
+            "1.41": 0.20499999999999996,
+            "2": 0.5,
+            "3": 1.0
+          }
+        },
+        {
+          "win_rate": 0.55,
+          "expectancy_by_payoff": {
+            "0.5": -0.17499999999999993,
+            "0.724": -0.05179999999999996,
+            "1": 0.10000000000000009,
+            "1.41": 0.3255,
+            "2": 0.6500000000000001,
+            "3": 1.2000000000000002
+          }
+        },
+        {
+          "win_rate": 0.58,
+          "expectancy_by_payoff": {
+            "0.5": -0.13000000000000006,
+            "0.724": -8.000000000008001e-05,
+            "1": 0.15999999999999992,
+            "1.41": 0.3977999999999998,
+            "2": 0.7399999999999999,
+            "3": 1.3199999999999998
+          }
+        },
+        {
+          "win_rate": 0.6,
+          "expectancy_by_payoff": {
+            "0.5": -0.10000000000000003,
+            "0.724": 0.03439999999999993,
+            "1": 0.19999999999999996,
+            "1.41": 0.44599999999999995,
+            "2": 0.7999999999999999,
+            "3": 1.4
+          }
+        },
+        {
+          "win_rate": 0.75,
+          "expectancy_by_payoff": {
+            "0.5": 0.125,
+            "0.724": 0.2929999999999999,
+            "1": 0.5,
+            "1.41": 0.8074999999999999,
+            "2": 1.25,
+            "3": 2.0
+          }
+        }
+      ],
+      "unit": "expectancy per trade in units of the average loss: p*R - (1-p)"
+    },
+    "payoff_needed_grid": {
+      "expectancies": [
+        0.0,
+        0.1,
+        0.25,
+        0.5,
+        1.0,
+        2.0
+      ],
+      "rows": [
+        {
+          "win_rate": 0.3,
+          "payoff_needed_by_expectancy": {
+            "0": 2.3333333333333335,
+            "0.1": 2.6666666666666665,
+            "0.25": 3.1666666666666665,
+            "0.5": 4.0,
+            "1": 5.666666666666667,
+            "2": 9.000000000000002
+          }
+        },
+        {
+          "win_rate": 0.4,
+          "payoff_needed_by_expectancy": {
+            "0": 1.4999999999999998,
+            "0.1": 1.7499999999999998,
+            "0.25": 2.125,
+            "0.5": 2.75,
+            "1": 4.0,
+            "2": 6.5
+          }
+        },
+        {
+          "win_rate": 0.5,
+          "payoff_needed_by_expectancy": {
+            "0": 1.0,
+            "0.1": 1.2,
+            "0.25": 1.5,
+            "0.5": 2.0,
+            "1": 3.0,
+            "2": 5.0
+          }
+        },
+        {
+          "win_rate": 0.58,
+          "payoff_needed_by_expectancy": {
+            "0": 0.7241379310344829,
+            "0.1": 0.8965517241379312,
+            "0.25": 1.1551724137931036,
+            "0.5": 1.5862068965517244,
+            "1": 2.4482758620689657,
+            "2": 4.172413793103448
+          }
+        },
+        {
+          "win_rate": 0.6,
+          "payoff_needed_by_expectancy": {
+            "0": 0.6666666666666667,
+            "0.1": 0.8333333333333334,
+            "0.25": 1.0833333333333335,
+            "0.5": 1.5,
+            "1": 2.3333333333333335,
+            "2": 4.0
+          }
+        },
+        {
+          "win_rate": 0.75,
+          "payoff_needed_by_expectancy": {
+            "0": 0.3333333333333333,
+            "0.1": 0.4666666666666666,
+            "0.25": 0.6666666666666666,
+            "0.5": 1.0,
+            "1": 1.6666666666666667,
+            "2": 3.0
+          }
+        }
+      ],
+      "unit": "payoff R needed so that p*R - (1-p) equals the stated expectancy"
+    },
+    "the_58_percent_bot": {
+      "win_rate": 0.58,
+      "trades": 100000,
+      "wilson95": [
+        0.5769379330528532,
+        0.5830559208491335
+      ],
+      "breakeven_payoff": 0.7241379310344829,
+      "expectancy_at_payoff_1.41": 0.3977999999999998,
+      "expectancy_at_payoff_3": 1.3199999999999998,
+      "status": "supplied, not reproduced"
+    },
+    "assumptions": [
+      "growth figures use ideal fractional sizing (risking exactly the stated fraction of current equity on every trade, every win exactly +3R and every loss exactly -1R after costs); real accounts trade whole contracts with position limits, which slows growth",
+      "payoff grids are pure algebra and assume nothing about any market"
+    ]
+  },
+  "g_feasibility_120k": {
+    "target_trades": 120000,
+    "at_supplied_frequency": {
+      "quoted_0.29": {
+        "trades_per_session": 0.29,
+        "sessions_needed": 413793.1034482759,
+        "years_needed": 1642.0361247947455
+      },
+      "lowest_supplied": {
+        "trades_per_session": 0.28,
+        "sessions_needed": 428571.4285714285,
+        "years_needed": 1700.6802721088434
+      },
+      "highest_supplied": {
+        "trades_per_session": 0.41125,
+        "sessions_needed": 291793.3130699088,
+        "years_needed": 1157.9099724996381
+      }
+    },
+    "mes_launch_date": "2019-05-06",
+    "mes_launch_note": "KNOWN FACT TO VERIFY: CME listed Micro E-mini S&P 500 (MES) futures on 6 May 2019",
+    "as_of": "2026-12-18",
+    "weekdays_since_launch": 1989,
+    "years_since_launch": 7.623902794281115,
+    "trades_possible_in_all_mes_history_at_0.29": 576.81,
+    "share_of_target_possible_in_all_mes_history": 0.004806749999999999,
+    "frequency_needed": [
+      {
+        "label": "1",
+        "years": 1.0,
+        "trades_per_session_needed": 476.1904761904762,
+        "minutes_between_trades_rth_only": 0.819,
+        "minutes_between_trades_full_globex": 2.898
+      },
+      {
+        "label": "2",
+        "years": 2.0,
+        "trades_per_session_needed": 238.0952380952381,
+        "minutes_between_trades_rth_only": 1.638,
+        "minutes_between_trades_full_globex": 5.796
+      },
+      {
+        "label": "5",
+        "years": 5.0,
+        "trades_per_session_needed": 95.23809523809524,
+        "minutes_between_trades_rth_only": 4.095,
+        "minutes_between_trades_full_globex": 14.49
+      },
+      {
+        "label": "10",
+        "years": 10.0,
+        "trades_per_session_needed": 47.61904761904762,
+        "minutes_between_trades_rth_only": 8.19,
+        "minutes_between_trades_full_globex": 28.98
+      },
+      {
+        "label": "7.6 (all MES history to date)",
+        "years": 7.623902794281115,
+        "trades_per_session_needed": 62.460197754315395,
+        "minutes_between_trades_rth_only": 6.243976388516233,
+        "minutes_between_trades_full_globex": 22.094070297826672
+      }
+    ],
+    "cost_of_120k_round_trips_one_contract_usd": 840000.0,
+    "profit_target_usd": 490000.0,
+    "assumptions": [
+      "252 sessions per year",
+      "weekdays since launch are counted without removing exchange holidays (slightly too many)",
+      "one position at a time; 'minutes between trades' is the average spacing of entries",
+      "cost figure assumes ONE contract per trade at the supplied $7.00 round trip"
+    ]
+  },
+  "h_sample_sizes": {
+    "cases": [
+      {
+        "from": 0.58,
+        "to": 0.75,
+        "alpha_two_sided": 0.05,
+        "power": 0.8,
+        "one_sample_trades": 62,
+        "two_sample_trades_per_system": 120
+      },
+      {
+        "from": 0.58,
+        "to": 0.75,
+        "alpha_two_sided": 0.05,
+        "power": 0.95,
+        "one_sample_trades": 98,
+        "two_sample_trades_per_system": 198
+      },
+      {
+        "from": 0.58,
+        "to": 0.6,
+        "alpha_two_sided": 0.05,
+        "power": 0.8,
+        "one_sample_trades": 4759,
+        "two_sample_trades_per_system": 9493
+      },
+      {
+        "from": 0.58,
+        "to": 0.6,
+        "alpha_two_sided": 0.05,
+        "power": 0.95,
+        "one_sample_trades": 7861,
+        "two_sample_trades_per_system": 15715
+      }
+    ],
+    "highest_wilson_upper_bound_among_supplied_rows": 0.6377407656497468,
+    "supplied_rows_already_exclude_75pct": true,
+    "assumptions": [
+      "one-sample: is ONE system's true win rate the first value or the second? normal approximation",
+      "two-sample: comparing TWO independent systems, equal numbers of trades each",
+      "significance 5% two-sided; power 80% and 95% both shown",
+      "INDEPENDENT trades; clustered or overlapping trades need more"
+    ]
+  },
+  "conclusions": [
+    "Arithmetic: the supplied figures are internally consistent (wins never exceed trades; every net figure plus $7 per trade is a whole number of MES ticks at one contract). Consistency is not verification: the numbers remain supplied, not reproduced.",
+    "Win rates are 52.0% to 58.0%, nowhere near the 75% target; the highest 95% upper bound among the nine rows is 63.8%.",
+    "The V128 vs V132 win-rate gap at delay 1 (57.58% vs 57.98%) has z = 0.09, p = 0.93: no detectable difference. About 233,816 independent trades per version would be needed to detect a gap that small.",
+    "Taken alone and under the stated approximation, each row's profit looks statistically positive (naive t between 3.8 and 5.9). After allowing for the search over many versions the answer depends on assumptions that cannot be checked. Number of the 9 rows that keep a deflated-Sharpe probability of at least 95%: under the most favourable assumption about trade variability, 7 if exactly 132 independent versions were tried, 2 if 1,000 and 1 if 10,000; if real per-trade variability is 1.5x the theoretical minimum, 0, 0 and 0. In plain words: the supplied results are not obviously luck, and they are not established either. The evidence that survives is suggestive at best and rests on favourable assumptions; it is a reason to test on unseen data, not proof of an edge.",
+    "Delay: each minute of entry delay removed on average 11% of the delay-0 profit (rough half-life 5-6 minutes, from three points only). If the edge is real it is short-lived and sensitive to execution speed and slippage.",
+    "Targets: a 3:1 bracket breaks even at a 25% win rate, and with no edge it wins 25% of the time. A true 75% win rate at a realised 3:1 would be +2R per trade; the equity goal ($10k to $500k in 120,000 trades) needs only 0.00326% per trade. The win-rate target implies growth roughly 153 to 1,186 times faster than the money target needs (for 0.25% to 2% risk per trade): the two halves of the target do not describe the same system.",
+    "A win rate alone (58%, 75% or any other) says nothing about profit. At 58% the breakeven payoff is 0.72; below that a 58% bot loses money, above it it makes money. With 100,000 trades the 58% figure is measured to about +/-0.3 points, so more trades will not move it: it is that system's hit rate, not a stage on the way to 75%.",
+    "120,000 genuine out-of-sample trades are not reachable at the supplied frequency: at 0.29 trades per session it takes about 413,793 sessions (~1,642 years); MES has existed for about 7.6 years. Telling 58% from 75% needs only about 62 independent trades; telling 58% from 60% needs about 4,759."
+  ]
+}

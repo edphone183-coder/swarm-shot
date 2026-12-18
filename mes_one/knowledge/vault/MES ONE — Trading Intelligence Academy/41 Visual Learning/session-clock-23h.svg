@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" width="640" height="250" role="img" aria-label="The Globex day from 18:00 to 17:00 Eastern Time with Tokyo, London and New York cash hours and the one-hour maintenance break">
+  <title>The 23-hour Globex day in New York time</title>
+  <rect width="640" height="250" fill="#ffffff"/>
+  <text x="16" y="24" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#191919">The 23-hour Globex day (New York time, US summer time, UK in step)</text>
+  <!-- scale: 18:00 at x=40, 24 px per hour, 17:00 at x=592, 18:00 next at x=616 -->
+  <rect x="40" y="60" width="552" height="22" rx="4" fill="#257de0"/>
+  <rect x="594" y="60" width="22" height="22" rx="4" fill="#666666" fill-opacity="0.35"/>
+  <text x="46" y="76" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#ffffff">Globex open 18:00 to 17:00</text>
+  <text x="605" y="52" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#666666" text-anchor="middle">break</text>
+  <!-- Tokyo cash 20:00-02:30 EDT : x=88 .. 244 -->
+  <rect x="88" y="100" width="156" height="18" rx="4" fill="#00b894"/>
+  <text x="252" y="114" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#191919">Tokyo cash 20:00 to 02:30 (lunch break not shown)</text>
+  <!-- London cash 03:00-11:30 : x=256 .. 460 -->
+  <rect x="256" y="130" width="204" height="18" rx="4" fill="#f2a600"/>
+  <text x="250" y="144" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#191919" text-anchor="end">London cash 03:00 to 11:30</text>
+  <!-- New York cash 09:30-16:00 : x=412 .. 568 -->
+  <rect x="412" y="160" width="156" height="18" rx="4" fill="#f47230"/>
+  <text x="406" y="174" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#191919" text-anchor="end">New York cash 09:30 to 16:00</text>
+  <!-- ticks -->
+  <g stroke="#666666" stroke-width="1">
+    <line x1="40" y1="196" x2="616" y2="196"/>
+    <line x1="40" y1="192" x2="40" y2="200"/><line x1="184" y1="192" x2="184" y2="200"/>
+    <line x1="256" y1="192" x2="256" y2="200"/><line x1="388" y1="192" x2="388" y2="200"/>
+    <line x1="412" y1="192" x2="412" y2="200"/><line x1="568" y1="192" x2="568" y2="200"/>
+    <line x1="592" y1="192" x2="592" y2="200"/>
+  </g>
+  <g font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#666666" text-anchor="middle">
+    <text x="40" y="214">18:00</text><text x="184" y="214">00:00</text><text x="256" y="214">03:00</text>
+    <text x="384" y="214">08:30</text><text x="418" y="214">09:30</text><text x="564" y="214">16:00</text><text x="598" y="214">17:00</text>
+  </g>
+  <text x="16" y="240" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#666666">08:30 US data. 16:00 CME settlement. In mismatch weeks London is one hour later in New York time.</text>
+</svg>

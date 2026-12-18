@@ -1,0 +1,57 @@
+{
+  "champion": "968ded4fb6b728e9b4f0faaae2cf5102b4d95587f523ac5df5fff34051ffd2bf",
+  "history": [
+    {
+      "event": "register",
+      "seq": 1,
+      "ts": 1797620829.9454908,
+      "version_id": "968ded4fb6b728e9b4f0faaae2cf5102b4d95587f523ac5df5fff34051ffd2bf"
+    },
+    {
+      "event": "bootstrap_no_trade_champion",
+      "provisional": true,
+      "reason": "No strategy had positive net expectancy on the research set that survived removing its three best days under the standard profile ($7 round trip, 1-bar delay). Doing nothing is the pre-registered champion in that case.",
+      "seq": 2,
+      "ts": 1797621069.3832767,
+      "version_id": "968ded4fb6b728e9b4f0faaae2cf5102b4d95587f523ac5df5fff34051ffd2bf"
+    }
+  ],
+  "pareto_frontier": [],
+  "schema": 1,
+  "versions": {
+    "968ded4fb6b728e9b4f0faaae2cf5102b4d95587f523ac5df5fff34051ffd2bf": {
+      "code_version": "cycle-001",
+      "config": {
+        "gate": false,
+        "min_rr": 3.0,
+        "profile": "c700_d1",
+        "strategy": "NO-TRADE"
+      },
+      "dataset_hash": "a2f681eae4f60d492ed95af8fb95246c963adae26091fe341e7b2d671db51f9a",
+      "notes": "cycle 001 pre-registered champion rule -> NO-TRADE",
+      "promotion": {
+        "evidence": {
+          "closed_max_drawdown_cents": 0,
+          "completed_trades": 0,
+          "marked_max_drawdown_cents": 0,
+          "max_contracts": 5,
+          "net_profit_cents": 0,
+          "realised_payoff_ratio": null,
+          "recent_period_net_cents": 0,
+          "risk_fraction": 0.005,
+          "win_rate": 0.0,
+          "wins": 0
+        },
+        "kind": "bootstrap_no_trade_champion",
+        "no_trade": true,
+        "previous_champion": null,
+        "provisional": true,
+        "reason": "No strategy had positive net expectancy on the research set that survived removing its three best days under the standard profile ($7 round trip, 1-bar delay). Doing nothing is the pre-registered champion in that case."
+      },
+      "provisional": true,
+      "rejections": [],
+      "status": "champion",
+      "version_id": "968ded4fb6b728e9b4f0faaae2cf5102b4d95587f523ac5df5fff34051ffd2bf"
+    }
+  }
+}

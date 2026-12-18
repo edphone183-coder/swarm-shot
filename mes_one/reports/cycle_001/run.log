@@ -1,0 +1,45 @@
+bars=84075 tradable_days=59 research=35 holdout=23 signals=2996
+research trend_retest: n=214 net=$-3150.5
+research retest_plain: n=250 net=$-1662.5
+research orb: n=19 net=$-69.25
+research vwap_reversion: n=92 net=$-1021.5
+research failed_breakout: n=179 net=$-2470.5
+research trend_pullback: n=101 net=$-19.5
+research all_combined: n=314 net=$-1996.75
+champion: NO-TRADE
+{
+ "champion": "NO-TRADE",
+ "headline": {
+  "label": "NO-TRADE champion on holdout",
+  "split": "holdout",
+  "completed": 0,
+  "wins": 0,
+  "win_rate": null,
+  "wilson": [
+   null,
+   null
+  ],
+  "net": 0.0,
+  "expectancy": null,
+  "profit_factor": null,
+  "payoff": null,
+  "planned_rr": null,
+  "max_dd": 0.0,
+  "marked_dd": 0.0,
+  "official_120k_win_rate": 0.0
+ },
+ "counts": {
+  "unique_market_dates": 59,
+  "unique_signals": 2996,
+  "unique_trades": 1393,
+  "training_examples": 1089,
+  "simulated_scenarios": 252000907,
+  "bootstrap_paths": 1000000,
+  "strategy_profile_evaluations": 66,
+  "expected_max_tstat_from_luck": 2.38
+ },
+ "audit": 0,
+ "tests": "699 passed, 1 xfailed in 88.25s (0:01:28)",
+ "runtime_s": 191.2
+}
+wrote reports/dashboard.html (1558260 bytes)

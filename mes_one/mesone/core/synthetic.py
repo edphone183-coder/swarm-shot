@@ -21,14 +21,15 @@ def make_bars(days: int = 20, seed: int = 0, start: str = "2024-01-08", start_pr
     rng = np.random.default_rng(seed)
     ts_all, o_all, h_all, l_all, c_all, v_all = [], [], [], [], [], []
     price = float(start_price_ticks)
-    day = pd.Timestamp(start, tz="America/New_York").normalize()
+    date = pd.Timestamp(start).normalize()          # naive calendar date; localised per day (DST-safe)
     made = 0
     logvol = 0.0
     prev_ret = 0.0
     while made < days:
-        if day.weekday() >= 5:
-            day += pd.Timedelta(days=1)
+        if date.weekday() >= 5:
+            date += pd.Timedelta(days=1)
             continue
+        day = date.tz_localize("America/New_York")
         if rth_only:
             t0 = day + pd.Timedelta(hours=9, minutes=30)
             nbar = 390
@@ -59,6 +60,6 @@ def make_bars(days: int = 20, seed: int = 0, start: str = "2024-01-08", start_pr
             prev_ret = cl - op
             price = float(c_t)
         made += 1
-        day += pd.Timedelta(days=1)
+        date += pd.Timedelta(days=1)
     return Bars(symbol, np.array(ts_all), np.array(o_all), np.array(h_all), np.array(l_all),
                 np.array(c_all), np.array(v_all), 60, f"synthetic(seed={seed},edge={edge})", True)

@@ -149,6 +149,9 @@ def simulate_trade(
             marks.pop()
 
     pnl_ticks = side * (exit_px - entry)
+    # excursions can never be smaller than what was actually realised (audit finding F-01)
+    mfe = max(mfe, pnl_ticks)
+    mae = max(mae, -pnl_ticks)
     gross = pnl_ticks * tv * qty
     return Trade(
         signal=sig, plan=plan, fill_idx=fill_idx, exit_idx=exit_idx,
@@ -202,17 +205,23 @@ def run_backtest(
         if len({s.side for s in group}) > 1:
             rejections.extend(Rejection(s, "conflicting_signals") for s in group)
             continue
-        sig = group[0]
-        rejections.extend(Rejection(s, "duplicate_signal") for s in group[1:])
-        if sig.decision_idx + 1 + cfg.entry_delay_bars <= busy_until:
-            rejections.append(Rejection(sig, "position_open"))
+        if group[0].decision_idx + 1 + cfg.entry_delay_bars <= busy_until:
+            rejections.extend(Rejection(s, "position_open") for s in group)
             continue
-        out = simulate_trade(bars, sig, cfg, inst, sizer, can_enter, force_flat)
-        if isinstance(out, Rejection):
-            rejections.append(out)
-            continue
-        trades.append(out)
-        busy_until = out.exit_idx
-        if risk is not None:
-            risk.on_close(out.exit_ts, out.net_pnl_cents)
+        # Same-bar, same-side signals: take the first that is actually tradable; an invalid
+        # earlier one must not mask a valid later one (audit finding F-05).
+        taken = False
+        for sig in group:
+            if taken:
+                rejections.append(Rejection(sig, "duplicate_signal"))
+                continue
+            out = simulate_trade(bars, sig, cfg, inst, sizer, can_enter, force_flat)
+            if isinstance(out, Rejection):
+                rejections.append(out)
+                continue
+            taken = True
+            trades.append(out)
+            busy_until = out.exit_idx
+            if risk is not None:
+                risk.on_close(out.exit_ts, out.net_pnl_cents)
     return BacktestResult(trades, rejections, cfg, start_equity_cents)

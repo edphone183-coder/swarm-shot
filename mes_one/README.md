@@ -1,0 +1,62 @@
+# MES One
+
+A simulation-only research system for Micro E-mini S&P 500 (MES) futures, written from scratch in Python.
+It never connects to a broker, never places orders and has no code path that could.
+
+**Current result (cycle 001): no trading edge has been found. The protected champion is NO-TRADE.**
+All figures are preliminary: the sample is tiny against the 120,000-trade standard the project sets itself.
+
+## Start here
+
+| To do this | Read or run |
+|---|---|
+| Understand where the project stands | `PROJECT_STATE.md` |
+| Read the cycle 001 report | `reports/cycle_001/REPORT.md` |
+| See the dashboard | open `reports/dashboard.html` in a browser |
+| See what is weak or missing | `KNOWN_WEAKNESSES.md` |
+| See what was learned | `DISCOVERIES.md`, `RESEARCH_HISTORY.md` |
+| Open the knowledge vault | open `knowledge/vault/MES ONE — Trading Intelligence Academy` as an Obsidian vault |
+
+## Run it
+
+```bash
+cd mes_one
+pip install -r requirements.txt
+python -m pytest -q                                   # full test suite
+python -m mesone.pipeline.run_cycle                   # full research cycle (about 3 minutes)
+python -m mesone.dashboard.build reports/dashboard_data.json reports/dashboard.html
+```
+
+The cycle needs market data in `data/raw/`. Raw third-party data is deliberately not committed; see
+`data/raw/topstepx_github/PROVENANCE.md` for how to fetch the sample used in cycle 001, and
+`mesone/data/loaders.py` (`load_ninjatrader_export`) for loading your own NinjaTrader exports.
+
+## Layout
+
+```
+mesone/core         instruments, integer tick/cent accounting, 3:1 net bracket, event-driven simulator
+mesone/data         loaders, validation, sessions, resampling, same-bar study
+mesone/features     causal features (53 columns) with a look-ahead test harness
+mesone/strategies   six transparent rule-based baselines
+mesone/risk         independent risk engine (integer contracts, daily/weekly limits, drawdown halt)
+mesone/memory       SQLite store: decisions frozen before outcomes, hash-chained audit log
+mesone/models       trade-quality models, walk-forward validation, drift monitoring
+mesone/evaluation   metrics, statistics, champion registry and the 15 promotion rules
+mesone/research     Monte Carlo account simulation, $10k-to-$500k challenge
+mesone/audit        independent replay auditor (shares no code with the simulator)
+mesone/knowledge    vault indexer and note writer
+mesone/ingestion    offline economic calendar (FOMC dates)
+mesone/pipeline     the cycle runner
+mesone/dashboard    static dashboard generator
+```
+
+## Rules the code enforces
+
+- Prices are integer ticks and money is integer cents. Contracts are whole numbers.
+- A decision made at the close of a bar can fill no earlier than the open of the next bar.
+- A trade is taken only if the planned reward, after costs, is at least three times the planned risk, after costs.
+- Stops fill at the stop or worse. Targets fill only when price trades through them. If a bar touches both, the stop
+  is assumed first.
+- The risk engine has the last word on every order and cannot be overridden by a strategy or model.
+- Decisions are written to the store before their outcomes exist, and the audit log is hash-chained.
+- Historical, Monte Carlo, synthetic and shadow statistics are kept in separate categories and never added together.

@@ -1,0 +1,68 @@
+{
+  "name": "topstepx_github",
+  "generated_utc": "2026-12-18T18:55:13Z",
+  "n_files": 6,
+  "dataset_hash": "f59d2b006ad16c0a51f0672f72f404dbe7092997daa17776f948f495e600952e",
+  "files": [
+    {
+      "file": "ES_1h_20250321_20260415.csv",
+      "path": "data/raw/topstepx_github/ES_1h_20250321_20260415.csv",
+      "bytes": 348775,
+      "sha256": "29c4c18cd850aba3541ba9b78fee0706594a36fbe1fd5e03c90639d4efdaad5b",
+      "has_header": true,
+      "rows": 6270,
+      "first_stamp": "2025-03-21T17:00:00",
+      "last_stamp": "2026-04-15T22:00:00"
+    },
+    {
+      "file": "ES_1min_20260120_20260415.csv",
+      "path": "data/raw/topstepx_github/ES_1min_20260120_20260415.csv",
+      "bytes": 4540566,
+      "sha256": "e24e9a02d5e69e075b48965eb83e14f0a49c5355c298362a468af067f160ccfb",
+      "has_header": true,
+      "rows": 83924,
+      "first_stamp": "2026-01-20T15:58:00",
+      "last_stamp": "2026-04-15T23:29:00"
+    },
+    {
+      "file": "ES_tick_20260309_20260415.csv",
+      "path": "data/raw/topstepx_github/ES_tick_20260309_20260415.csv",
+      "bytes": 29027011,
+      "sha256": "7c9236690e664a9cdc5cefb14e6313013642cbfccc1343f1972ba052a9c4f64a",
+      "has_header": true,
+      "rows": 550556,
+      "first_stamp": "2026-03-09T16:28:26",
+      "last_stamp": "2026-04-15T23:29:51"
+    },
+    {
+      "file": "MES_1h_20250321_20260415.csv",
+      "path": "data/raw/topstepx_github/MES_1h_20250321_20260415.csv",
+      "bytes": 349814,
+      "sha256": "6b5cd71f88aa2972902fa35728755c745b3dd5fdbdee57f7830b39f2a9e2434a",
+      "has_header": true,
+      "rows": 6270,
+      "first_stamp": "2025-03-21T17:00:00",
+      "last_stamp": "2026-04-15T22:00:00"
+    },
+    {
+      "file": "MES_1min_20260120_20260415.csv",
+      "path": "data/raw/topstepx_github/MES_1min_20260120_20260415.csv",
+      "bytes": 4554853,
+      "sha256": "54f66d1f60f1cd2be1831953ec144b59d589622f640f433fe832cff925b4cf4b",
+      "has_header": true,
+      "rows": 84075,
+      "first_stamp": "2026-01-20T13:27:00",
+      "last_stamp": "2026-04-15T23:29:00"
+    },
+    {
+      "file": "MES_tick_20260309_20260415.csv",
+      "path": "data/raw/topstepx_github/MES_tick_20260309_20260415.csv",
+      "bytes": 27450969,
+      "sha256": "7e0406e2d6c7110be5cbcbeb660c3e6f778c6b05c8c12c4d6ecd8186de4bc6ef",
+      "has_header": true,
+      "rows": 521499,
+      "first_stamp": "2026-03-09T16:51:52",
+      "last_stamp": "2026-04-15T23:30:01"
+    }
+  ]
+}
