@@ -66,7 +66,10 @@ def bars_hash(bars: Bars) -> str:
     return h.hexdigest()
 
 
-def build_context(bars: Bars, strategies: list[str] | None = None) -> Context:
+def build_context(bars: Bars, strategies: list[str] | None = None, *,
+                  known_excluded: dict[int, str] | None = None) -> Context:
+    """``known_excluded`` (trading day -> reason) replaces the price-gap roll heuristic when the
+    data source identifies rolls and data holes itself (e.g. by contract identifier)."""
     t0 = time.time()
     inst = get_instrument(bars.symbol)
     day = trading_day(bars.ts)
@@ -74,8 +77,8 @@ def build_context(bars: Bars, strategies: list[str] | None = None) -> Context:
     rth = (minute >= 570) & (minute < 960)
     rth_count = pd.Series(rth.astype(int)).groupby(day).sum()
 
-    rolls = [] if bars.synthetic else suspected_rolls(bars)
-    excluded: dict[int, str] = {}
+    rolls = [] if (bars.synthetic or known_excluded is not None) else suspected_rolls(bars)
+    excluded: dict[int, str] = dict(known_excluded or {})
     for r in rolls:
         nxt = r.get("next_idx")
         if nxt is not None and 0 <= int(nxt) < len(day):

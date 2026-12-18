@@ -201,10 +201,14 @@ def main(argv=None) -> int:
     ap.add_argument("--mc-paths", type=int, default=1_000_000)
     ap.add_argument("--mc-seconds", type=float, default=240.0)
     ap.add_argument("--skip-tests", action="store_true")
-    ap.add_argument("--out", default=str(ROOT / "reports" / "cycle_001"))
+    ap.add_argument("--dataset", choices=("topstepx", "hf_es"), default="topstepx")
+    ap.add_argument("--cycle", default="001")
+    ap.add_argument("--out", default=None)
     args = ap.parse_args(argv)
     t_start = time.time()
-    out = Path(args.out)
+    global CODE_VERSION
+    CODE_VERSION = f"cycle-{args.cycle}"
+    out = Path(args.out) if args.out else ROOT / "reports" / f"cycle_{args.cycle}"
     out.mkdir(parents=True, exist_ok=True)
     std = standard_profile(700, 1)
     names = list(STRATEGIES)
@@ -212,9 +216,22 @@ def main(argv=None) -> int:
     evaluations_counted = 0
 
     # ---- 1. data ------------------------------------------------------------------
-    bars = load_default("MES")
-    dq = validate_bars(bars).to_dict()
-    ctx = build_context(bars)
+    if args.dataset == "hf_es":
+        from mesone.data.hf_es import load_hf_es
+        hf = load_hf_es()                       # the sealed vault is never loaded here
+        bars = hf.bars
+        dq = validate_bars(bars).to_dict()
+        ctx = build_context(bars, known_excluded=hf.excluded)
+        provenance_note = ("Third-party, unverified ES one-minute bars (Hugging Face mirror), evaluated with MES "
+                           "contract economics as a PROXY. Preliminary evidence only.")
+        sealed_note = (f"Sealed vault not loaded: {len(hf.sealed_days)} tradable days from "
+                       f"{hf.sealed_days[0]} to {hf.sealed_days[-1]}.")
+        print(sealed_note, flush=True)
+    else:
+        bars = load_default("MES")
+        dq = validate_bars(bars).to_dict()
+        ctx = build_context(bars)
+        provenance_note, sealed_note = None, None
     R, H = ctx.research_days, ctx.holdout_days
     fmt = lambda d: f"{str(d)[:4]}-{str(d)[4:6]}-{str(d)[6:]}"
     print(f"bars={len(bars)} tradable_days={len(ctx.tradable_days)} research={len(R)} holdout={len(H)} "
@@ -225,7 +242,7 @@ def main(argv=None) -> int:
     if store_path.exists():
         store_path.rename(store_path.with_name(f"memory_{int(time.time())}.sqlite.bak"))   # never overwrite history
     store = MemoryStore(str(store_path))
-    store.audit_append({"event": "cycle_start", "cycle": "001", "dataset_hash": ctx.dataset_hash})
+    store.audit_append({"event": "cycle_start", "cycle": args.cycle, "dataset_hash": ctx.dataset_hash})
 
     def persist(name: str, category: str, cfg: ExecConfig, res: BacktestResult, sigs: list[Signal]) -> None:
         eid = store.start_experiment(name, {"cost": cfg.round_trip_cost_cents, "delay": cfg.entry_delay_bars,
@@ -631,12 +648,12 @@ def main(argv=None) -> int:
                 "Third-party file of stated TopstepX origin; no licence; not an official CME feed.",
                 "Unadjusted continuous front-month series with a contract roll in the 13–15 March 2026 weekend break; "
                 "positions are flat across every break, but multi-day price levels just after the roll are distorted."]
-    data_block = {"symbol": "MES", "source": bars.source, "provenance_note": "Third-party, unverified (GitHub mirror of "
+    data_block = {"symbol": "MES", "source": bars.source, "provenance_note": provenance_note or "Third-party, unverified (GitHub mirror of "
                   "TopstepX/ProjectX data). Preliminary evidence only.", "first": fmt(ctx.tradable_days[0]),
                   "last": fmt(ctx.tradable_days[-1]), "trading_days": len(ctx.tradable_days), "bars": len(bars),
                   "quality_flags": dq_flags, "synthetic": False, "dataset_hash": ctx.dataset_hash}
     dashboard = {
-        "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "cycle": "001",
+        "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "cycle": args.cycle,
         "banner": "PRELIMINARY RESULTS — INSUFFICIENT SAMPLE SIZE", "data": data_block,
         "account": {"start_equity": 10000.0, "target_equity": 500000.0, "official_trades_target": 120000},
         "champion": {"name": champ_name, "status": "provisional", "reason": champ_reason},
@@ -650,7 +667,7 @@ def main(argv=None) -> int:
         "monte_carlo": mc_block, "same_bar": sb,
         "audit": {**audit_total, "findings": audit_total["findings"][:10], "audit_chain_ok": chain_ok},
         "risk": risk_block, "research_counts": counts,
-        "learning": {"notes": learning + notes,
+        "learning": {"notes": learning + notes + ([sealed_note] if sealed_note else []),
                      "mistakes": [{"category": k, "count": v, "net": round(mistake_net[k], 2)}
                                   for k, v in mistakes.most_common()]},
         "session_stats": session_stats, "knowledge": kstats,
@@ -694,10 +711,11 @@ def main(argv=None) -> int:
     dump(out / "results_full.json", clean(full))
     try:
         from mesone.knowledge.writer import write_cycle_notes
-        write_cycle_notes(clean(dashboard), cycle="001")
+        write_cycle_notes(clean(dashboard), cycle=args.cycle)
     except Exception as e:                                  # the vault must never break a research run
         print(f"vault write skipped: {e}", flush=True)
-    dump(ROOT / "reports" / "dashboard_data.json", clean(dashboard))
+    dump(out / "dashboard_data.json", clean(dashboard))          # this cycle's own copy, kept for good
+    dump(ROOT / "reports" / "dashboard_data.json", clean(dashboard))   # "latest", overwritten each cycle
     print(json.dumps(clean({"champion": champ_name, "headline": headline, "counts": counts, "audit": audit_total["failed"],
                             "tests": tests.get("summary"), "runtime_s": round(time.time() - t_start, 1)}), indent=1))
     return 0
