@@ -65,3 +65,18 @@ def test_cycle_004_runner_end_to_end_on_synthetic_market():
     for a in out["audit"].values():
         assert a["failed"] == 0 and a["mismatch_with_table"] == 0
     assert set(out["runs"]) == {"S1_learner", "S2_no_extra_scolding", "S3_no_news"}
+
+
+def test_noise_stop_option_and_validation():
+    import pytest
+    b = make_bars(days=40, seed=5)
+    f = session_frame(b)
+    far = {(s.decision_idx, s.side): s for s in session_signals(b, f, MODEL_COLUMNS, noise_stop="further") if s.strategy.startswith("noise")}
+    near = {(s.decision_idx, s.side): s for s in session_signals(b, f, MODEL_COLUMNS, noise_stop="nearer") if s.strategy.startswith("noise")}
+    both = set(far) & set(near)
+    assert both
+    for k in both:                                   # the nearer stop is never further from the close than the further one
+        c = int(b.c[k[0]])
+        assert abs(c - near[k].stop_ticks) <= abs(c - far[k].stop_ticks)
+    with pytest.raises(ValueError):
+        session_signals(b, f, MODEL_COLUMNS, noise_stop="tightest")

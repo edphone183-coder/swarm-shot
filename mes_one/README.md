@@ -3,9 +3,9 @@
 A simulation-only research system for Micro E-mini S&P 500 (MES) futures, written from scratch in Python.
 It never connects to a broker, never places orders and has no code path that could.
 
-**Current result (cycles 001 to 004): no trading edge has been established. The protected champion is NO-TRADE.**
-The owner's rule is 3:1 reward-to-risk. At 3:1 the best run so far wins 35.5% and is slightly below break-even;
-one lead (noise-band momentum in New York hours) awaits a one-time test on sealed data.
+**Current result (cycles 001 to 005): no trading edge has been established. The protected champion is NO-TRADE.**
+The owner's rule is 3:1 reward-to-risk. The best rule found (noise-band momentum in New York hours) was examined
+once on sealed 2022–2025 data and came out at break-even: 35.0% wins where 35.3% was needed, −$455 on 512 trades.
 Six rule-based strategies lost money after costs on 58 days of 2026 data and again, unchanged, on 318 days of
 2020–2024 data. All figures are preliminary against the 120,000-trade standard the project sets itself.
 
@@ -14,7 +14,7 @@ Six rule-based strategies lost money after costs on 58 days of 2026 data and aga
 | To do this | Read or run |
 |---|---|
 | Understand where the project stands | `PROJECT_STATE.md` |
-| Read the latest report | `reports/cycle_004/REPORT.md` (earlier: `cycle_003`, `cycle_002`, `cycle_001`) |
+| Read the latest report | `reports/cycle_005/REPORT.md` (earlier: `cycle_004` … `cycle_001`) |
 | See the dashboard | open `reports/dashboard.html` in a browser |
 | See what is weak or missing | `KNOWN_WEAKNESSES.md` |
 | See what was learned | `DISCOVERIES.md`, `RESEARCH_HISTORY.md` |

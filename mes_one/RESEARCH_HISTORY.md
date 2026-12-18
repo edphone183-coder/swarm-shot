@@ -314,3 +314,30 @@ NO-TRADE retained. Lead for the next cycle: noise rule, New York hours (D22).
 - The feature code was run once on NQ 2019 for a prices-only session table before registration.
 - The best arm was identified after seeing six. It has no interval of its own.
 - Independent audit of all 8,330 learner and benchmark trades: 0 failures, 0 warnings, 0 mismatches.
+
+## Cycle 005 — 2026-12-18 — "Does the one profitable arm survive data it has never seen?"
+
+Pre-registration: `research/PREREGISTRATION_cycle_005.md` (Part A `0ef463c` before run 1; Part B `c05cb22` before
+the sealed data was loaded). Report: `reports/cycle_005/REPORT.md`.
+
+The owner allowed two more runs and left the choice to the researcher.
+
+### Experiment 26 — run 1, four versions on seen data (tuning, not evidence)
+Noise-band rule, New York hours, alone, 3:1. A baseline: NQ +$2,037.00 (1,264 trades), ES +$523.75 (220).
+B no time limit: NQ +$3,841.50 (1,261), ES +$693.75 (215). C nearer stop: +$1,428.00, −$87.75. D nearer stop and
+no time limit: +$3,059.00, −$89.50. Fixed rule chose B.
+
+### Experiment 27 — run 2, the sealed examination (NQ 2022-01-03 to 2025-07-24, 868 days)
+Frozen rule B: 512 trades, 179 wins (35.0%), −$455.00; before costs +$3,129.00; daily −$0.52 (−7.40 to +6.45);
+2022 −$1,303.00, 2023 +$1,811.00, 2024 +$227.00, 2025 −$1,190.00. **Registered verdict: FAILED.**
+Learner (secondary): 329 trades, 113 wins (34.3%), −$1,202.50.
+
+### Champion decision
+
+NO-TRADE retained.
+
+### Deviations and disclosures
+
+- None after the sealed data was opened. No setting changed; no repeat run.
+- Independent audit of all 841 sealed-data trades: 0 failures, 0 warnings, 0 mismatches.
+- The NQ sealed data is spent.

@@ -1,5 +1,13 @@
 # Changelog
 
+## cycle-005 — 2026-12-18
+
+One rule sharpened on seen data, then examined once on sealed NQ 2022–2025. Verdict as registered: FAILED.
+
+### Added
+- `mesone/pipeline/run_noise_ny.py`: `develop` (four versions on seen data) and `exam` (sealed data, one time).
+- `noise_stop` option ("further" or "nearer") on `session_signals`.
+
 ## cycle-004 — 2026-12-18
 
 Round-the-clock sessions, scheduled-news inputs and two session-generic entry rules, at 3:1 only.

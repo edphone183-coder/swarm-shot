@@ -140,3 +140,13 @@ reported by secondary sources to have weakened after publication. To be tested o
 ## D23 — News inputs and extra inputs did not help (measured)
 Eleven scheduled-news inputs changed the learner's net result by −$1.10 per day (−3.01 to +0.80) on NQ and −$2.82
 (−8.73 to +2.92) on ES. With hundreds of trades, more inputs are more ways to fit noise.
+
+## D24 — The New York noise-band rule is break-even on sealed data (measured once, pre-registered: FAILED)
+Frozen version B on NQ 2022-01 to 2025-07, never seen before: 512 trades, 35.0% wins (needed 35.3%), −$455.00
+after costs, +$3,129.00 before. Daily result −$0.52 (−7.40 to +6.45). The learner on the same period: 329 trades,
+34.3%, −$1,202.50. The lead named in D22 did not survive.
+
+## D25 — Seen-data profit shrank to nothing on unseen data (measured)
+The same rule made +$3.05 per trade on the data used to choose it and −$0.89 per trade on sealed data. The gap is
+the price of choosing the best of six arms and then of four versions. The result flips sign for a cost change of
+about $1 per trade, which is finer than costs are known.

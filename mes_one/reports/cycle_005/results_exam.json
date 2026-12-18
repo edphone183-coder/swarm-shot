@@ -1,0 +1,211 @@
+{
+ "generated_at": "2026-12-18T21:03:45Z",
+ "cycle": "005",
+ "banner": "PRELIMINARY RESULTS \u2014 INSUFFICIENT SAMPLE SIZE",
+ "part": "B",
+ "version": "B",
+ "stop": "further",
+ "max_hold_bars": null,
+ "symbol": "MNQ",
+ "first_day": 20220103,
+ "last_day": 20250724,
+ "evaluated_days": 868,
+ "audit": {
+  "primary_rule": {
+   "checked": 512,
+   "failed": 0,
+   "warnings": 0,
+   "mismatch_with_table": 0
+  },
+  "secondary_learner": {
+   "checked": 329,
+   "failed": 0,
+   "warnings": 0,
+   "mismatch_with_table": 0
+  }
+ },
+ "primary_rule": {
+  "trades": 512,
+  "wins": 179,
+  "win_rate": 0.349609375,
+  "win_rate_wilson95": [
+   0.30956420616105157,
+   0.39189445450559673
+  ],
+  "net_usd": -455.0,
+  "expectancy_usd": -0.8887,
+  "profit_before_costs_usd": 3129.0,
+  "avg_win_usd": 170.92,
+  "avg_loss_usd": -93.24,
+  "payoff": 1.8331,
+  "profit_factor": 0.9853,
+  "max_drawdown_usd": 2706.5,
+  "trades_per_day": 0.59,
+  "daily_net_usd": {
+   "mean": -0.5241935483870968,
+   "lo": -7.402764976958525,
+   "hi": 6.453672235023043
+  },
+  "by_year": {
+   "2022": {
+    "trades": 127,
+    "win_rate": 0.3071,
+    "net_usd": -1303.0
+   },
+   "2023": {
+    "trades": 183,
+    "win_rate": 0.3934,
+    "net_usd": 1811.0
+   },
+   "2024": {
+    "trades": 153,
+    "win_rate": 0.366,
+    "net_usd": 227.0
+   },
+   "2025": {
+    "trades": 49,
+    "win_rate": 0.2449,
+    "net_usd": -1190.0
+   }
+  },
+  "daily_pre_cost_ticks": {
+   "mean": 7.209677419354839,
+   "lo": -6.532949308755758,
+   "hi": 21.121514976958526
+  },
+  "concentration": {
+   "best_day_usd": 436.5,
+   "worst_day_usd": -273.5,
+   "net_without_best_3_days_usd": -1712.0,
+   "profitable_days": 162,
+   "losing_days": 280
+  },
+  "cost_sensitivity_same_trades_usd": {
+   "$4.50": 825.0,
+   "$7.00": -455.0,
+   "$9.50": -1735.0,
+   "$12.00": -3015.0
+  }
+ },
+ "secondary_learner": {
+  "trades": 329,
+  "wins": 113,
+  "win_rate": 0.3434650455927052,
+  "win_rate_wilson95": [
+   0.2942245009039608,
+   0.3963188575918708
+  ],
+  "net_usd": -1202.5,
+  "expectancy_usd": -3.655,
+  "profit_before_costs_usd": 1100.5,
+  "avg_win_usd": 127.35,
+  "avg_loss_usd": -72.19,
+  "payoff": 1.7641,
+  "profit_factor": 0.9229,
+  "max_drawdown_usd": 1749.5,
+  "trades_per_day": 0.379,
+  "daily_net_usd": {
+   "mean": -1.38536866359447,
+   "lo": -6.138940092165898,
+   "hi": 3.514242511520739
+  },
+  "by_year": {
+   "2022": {
+    "trades": 71,
+    "win_rate": 0.2958,
+    "net_usd": -1481.0
+   },
+   "2023": {
+    "trades": 84,
+    "win_rate": 0.3929,
+    "net_usd": 822.5
+   },
+   "2024": {
+    "trades": 134,
+    "win_rate": 0.3507,
+    "net_usd": 204.0
+   },
+   "2025": {
+    "trades": 40,
+    "win_rate": 0.3,
+    "net_usd": -748.0
+   }
+  },
+  "by_arm": {
+   "noise@ASIA": {
+    "trades": 32,
+    "win_rate": 0.4062,
+    "win_rate_wilson95": [
+     0.2552,
+     0.5774
+    ],
+    "net_usd": 186.0,
+    "net_usd_per_trade": 5.81,
+    "profit_before_costs_usd": 410.0,
+    "pre_cost_ticks_per_trade": 25.625
+   },
+   "noise@LONDON": {
+    "trades": 34,
+    "win_rate": 0.2647,
+    "win_rate_wilson95": [
+     0.146,
+     0.4312
+    ],
+    "net_usd": 100.0,
+    "net_usd_per_trade": 2.94,
+    "profit_before_costs_usd": 338.0,
+    "pre_cost_ticks_per_trade": 19.882
+   },
+   "noise@NY": {
+    "trades": 67,
+    "win_rate": 0.3881,
+    "win_rate_wilson95": [
+     0.2805,
+     0.5078
+    ],
+    "net_usd": -378.0,
+    "net_usd_per_trade": -5.64,
+    "profit_before_costs_usd": 91.0,
+    "pre_cost_ticks_per_trade": 2.716
+   },
+   "sorb@ASIA": {
+    "trades": 55,
+    "win_rate": 0.3091,
+    "win_rate_wilson95": [
+     0.2028,
+     0.4403
+    ],
+    "net_usd": -572.0,
+    "net_usd_per_trade": -10.4,
+    "profit_before_costs_usd": -187.0,
+    "pre_cost_ticks_per_trade": -6.8
+   },
+   "sorb@LONDON": {
+    "trades": 51,
+    "win_rate": 0.2745,
+    "win_rate_wilson95": [
+     0.1711,
+     0.4095
+    ],
+    "net_usd": -609.0,
+    "net_usd_per_trade": -11.94,
+    "profit_before_costs_usd": -252.0,
+    "pre_cost_ticks_per_trade": -9.882
+   },
+   "sorb@NY": {
+    "trades": 90,
+    "win_rate": 0.3778,
+    "win_rate_wilson95": [
+     0.2846,
+     0.481
+    ],
+    "net_usd": 70.5,
+    "net_usd_per_trade": 0.78,
+    "profit_before_costs_usd": 700.5,
+    "pre_cost_ticks_per_trade": 15.567
+   }
+  },
+  "arms_benched_at_end": []
+ },
+ "verdict": "FAILED"
+}

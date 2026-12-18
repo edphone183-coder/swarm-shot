@@ -83,3 +83,10 @@ Changes to the ranking above:
 - **New: realised payoff at 3:1 is about 1.5,** because of session-end and four-hour exits. A trailing exit, as in
   the published method, has not been built.
 - The lead in D22 is one arm of six, picked after the fact.
+
+## Cycle 005 update
+
+- **The NQ sealed data (2022–2025) is spent.** It was used once, as registered. The only unseen data left is the
+  106-day ES vault (2024-02-13 to 2024-07-19), too short to settle anything alone.
+- **No edge has survived an out-of-sample test in five cycles.** The best rule is break-even after costs.
+- **Results near break-even depend on the cost assumption.** $7 per round trip has not been verified for MNQ.

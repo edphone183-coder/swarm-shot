@@ -1,0 +1,3 @@
+[exam] rule B: trades=512 win=0.349609375 net=$-455.0
+[exam] learner: trades=329 win=0.3434650455927052 net=$-1202.5
+wrote /home/user/swarm-shot/mes_one/reports/cycle_005/results_exam.json; verdict=FAILED

@@ -1,10 +1,10 @@
 # PROJECT STATE — MES One
 
-Last updated: 2026-12-18, end of cycle 004.
+Last updated: 2026-12-18, end of cycle 005.
 
 ## Current project status
 
-The research platform is built, tested and independently audited. Four research cycles have been run.
+The research platform is built, tested and independently audited. Five research cycles have been run.
 **No trading edge has been found.** Cycle 003 added a learner that is praised for gains and scolded for losses.
 It reached a 73% win rate on two datasets and lost money on both, because its wins averaged $24 and its losses $87.
 In cycles 001 and 002, six rule-based intraday strategies lost money after costs on 58 days of 2026
@@ -81,6 +81,10 @@ Locked to 3:1 (addendum 003b) the learner won 22.5% of 448 NQ trades (−$5,038.
 +$3,446.50 after costs on NQ (775 trades, 38.8% wins) and −$521.00 on ES (153 trades). It is one arm of six,
 picked afterwards, and needs a one-time test on sealed data before anything is claimed.
 
+**Cycle 005 — that test was run and the lead FAILED (`reports/cycle_005/REPORT.md`).** The rule, frozen, on sealed
+NQ 2022-01 to 2025-07: 512 trades, 35.0% wins (needed 35.3%), −$455.00 after costs, +$3,129.00 before. The learner
+on the same period: 329 trades, 34.3%, −$1,202.50. Break-even, not profitable. **The NQ sealed data is spent.**
+
 Official 120,000-trade win rate: **PRELIMINARY RESULTS — INSUFFICIENT SAMPLE SIZE.** The largest single run has
 4,813 trades across both streams.
 
@@ -126,7 +130,7 @@ Not verified:
 | ES 2023-02-22 to 2024-02-12 (127 days) | Seen. Used by the cycle 003 learner stream. Spent. |
 | NQ 2015–2021 (1,726 days) | Seen in cycle 003. Open for development work. |
 | **ES 2024-02-13 to 2024-07-19 (106 days)** | **Sealed. Never loaded. Reserved for one final validation.** |
-| **NQ 2022-01 to 2025-07** | **Sealed. Downloaded, never loaded. `run_adaptive.py` loads 2015–2021 only.** |
+| NQ 2022-01 to 2025-07 | **Spent.** Used once for the cycle 005 examination. No longer unseen. |
 
 The loader (`mesone/data/hf_es.py`) does not return the sealed days unless `include_sealed=True` is passed. Nothing
 in the pipeline passes it. Opening the vault is a one-time, pre-registered event.
@@ -150,6 +154,7 @@ in the pipeline passes it. Opening the vault is a one-time, pre-registered event
 - Cycle 002: `reports/cycle_002/REPORT.md`.
 - Cycle 003: `reports/cycle_003/REPORT.md`.
 - Cycle 004: `reports/cycle_004/REPORT.md`.
+- Cycle 005: `reports/cycle_005/REPORT.md`.
 - Full log: `RESEARCH_HISTORY.md`.
 
 ## Rejected hypotheses
@@ -203,8 +208,9 @@ See `KNOWN_WEAKNESSES.md` (ranked, with a cycle 002 update).
 
 ## Next research objectives
 
-0. **Next:** freeze the noise rule in New York hours exactly as coded and test it once on sealed NQ 2022–2025,
-   pre-registered. Ask the owner before opening the vault: it can be used only once.
+0. The noise rule in New York hours had its one fair test and failed (cycle 005). Do not tune it further on NQ.
+   A tradable edge must exceed about $1 per micro contract per trade, the precision of the cost assumption.
+   Most useful next: the owner's own bot rules and NinjaTrader data, tested in this harness.
 1. Do not tune the six baselines, their brackets or the learner's settings further. Three datasets agree the
    entries have no edge before costs, and no bracket or learning rule changes that.
 2. Test the owner's own bot inside this harness once its rules and data are supplied.
@@ -225,6 +231,8 @@ python -m research.exploratory.cycle_002_gate_attribution
 python -m mesone.pipeline.run_adaptive                                  # cycle 003 learner, NQ 2015–2021 and ES (about 4 minutes)
 python -m mesone.pipeline.run_adaptive_3to1                             # the same learner locked to 3:1
 python -m mesone.pipeline.run_sessions                                  # cycle 004: sessions and news at 3:1 (about 1 minute)
+python -m mesone.pipeline.run_noise_ny develop                          # cycle 005 run 1 (seen data)
+# python -m mesone.pipeline.run_noise_ny exam                           # cycle 005 run 2: ALREADY RUN ONCE on sealed data; do not re-run to tune
 python -m mesone.dashboard.build reports/dashboard_data.json reports/dashboard.html
 ```
 
