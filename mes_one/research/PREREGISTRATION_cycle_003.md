@@ -107,3 +107,43 @@ a single validation on the sealed NQ and ES data, agreed with the owner first.
 ## Multiple-testing account
 
 Five learner runs and six benchmarks on two streams. Only V1 bears on L2 and L3.
+
+---
+
+# Addendum 003b — the learner restricted to 3:1 (written 2026-12-18, after the cycle 003 results, before this run)
+
+## Why
+
+After seeing the cycle 003 result the owner said the bot "should be 3:1". The 73% win rate came from brackets
+far below 3:1, which the owner does not accept. This addendum runs the same learner with **only** the 3:1-after-
+costs bracket (`net3.0`). Nothing else changes: same streams, same signals, same warm-up, same costs, same
+learner settings, same sealed data.
+
+## What is already known and must be said first
+
+- At 3:1 after costs the break-even win rate is 25%. A 75% win rate at 3:1 would mean earning twice the risk on
+  the average trade. No such result is expected and none will be manufactured.
+- Cycle 003 already showed these signals at 3:1: 23.6% wins over all candidates and 23.5% one at a time on NQ;
+  20.5% on ES. The cycle 003 primary run took 225 (NQ) and 284 (ES) 3:1 trades among other shapes.
+
+## Runs (all with scold factor 2.0, shape `net3.0` only)
+
+| Run | Rule for taking a trade |
+|---|---|
+| T1 (primary) | profit-first: estimated profit after costs is positive |
+| T2 | estimated win chance at least 30% |
+| T3 | estimated win chance at least 35% |
+| T4 | estimated win chance at least 40% |
+| T5 | estimated win chance at least 50% |
+
+Benchmark: take every 3:1 candidate, one position at a time.
+
+## Hypotheses
+
+- **M1 (profit).** T1's daily net profit has a day-block 95% interval above zero on both streams. *Predicted: no.*
+- **M2 (win rate above break-even).** Some run wins more than 25% with a Wilson 95% lower bound above 25% on at
+  least 300 trades, on both streams. *Predicted: no.*
+- **M3 (does selectivity work).** Realised win rate rises from T2 to T5. *Descriptive. A run with fewer than 100
+  trades is reported and not interpreted.*
+
+Success: M1 on both streams. Five runs on two streams; only T1 bears on M1.
