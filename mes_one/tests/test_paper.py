@@ -139,3 +139,21 @@ def test_status_text_without_target_for_rsi2_main():
     assert "first close above the 5-day average" in now_text(s)
     s["open_position"]["target"] = 130.0
     assert "target 130.0" in now_text(s)
+
+
+def test_rsi2_research_options_tighter_stop_and_risk_cap():
+    from mesone.paper import pullback_engine as pe
+    b = bars(n=900, seed=21, drift=0.0005)
+    hist = pd.DataFrame({"date": [str(d) for d in b.date], "o": b.o, "h": b.h, "l": b.l, "c": b.c})
+    base = pe.new_state("T", "T", 80.0, 0.01, hist["date"].iat[0])
+    assert "stop_ranges" not in base and "max_risk_usd" not in base        # paper ledgers unchanged
+    pe.step(base, hist, use_rolls=False)
+    tight = pe.new_state("T", "T", 80.0, 0.01, hist["date"].iat[0], stop_ranges=0.5)
+    pe.step(tight, hist, use_rolls=False)
+    assert np.median([t["risk_usd"] for t in tight["trades"]]) < np.median([t["risk_usd"] for t in base["trades"]])
+    cap = float(np.median([t["risk_usd"] for t in base["trades"]]))
+    capped = pe.new_state("T", "T", 80.0, 0.01, hist["date"].iat[0], max_risk_usd=cap)
+    pe.step(capped, hist, use_rolls=False)
+    assert 0 < len(capped["trades"]) < len(base["trades"])
+    assert max(t["risk_usd"] for t in capped["trades"]) <= cap + 80.0 * 0.01   # at most one tick of rounding
+    assert any("skip: risk above" in a for e in capped["log"] for a in e["actions"])
