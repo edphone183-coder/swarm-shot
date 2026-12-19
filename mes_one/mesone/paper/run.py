@@ -32,15 +32,30 @@ START_DATE = "2026-12-21"          # first close at which a paper decision may b
 # RSI(2) stop: 1.5x the usual daily range since 2026-12-19 (owner's choice after cycle 025; better than 2.0x in 5 of
 # 6 comparisons). A 2.0x copy runs as a shadow on MNQ/MES so the monthly learning rule can switch back on paper evidence.
 RSI2_VERSIONS = {"rsi2_pullback": 1.5, "rsi2_pullback_2x": 2.0, "rsi2_pullback_meta": 1.5}
+CAP, CAP_N = "rsi2_pullback_cap2", 2  # main rule with at most 2 positions open across the four markets (cycles 032-033)
+CAP_ORDER = ("MES", "MNQ", "MYM", "M2K")
 META = "rsi2_pullback_meta"          # main rule + cycle 027/030 learning layer (it can only skip entries)
 
 
 def rsi2_state(m: str, sym: str, usd: float, tick: float, name: str) -> dict:
-    st = rsi2.new_state(m, sym, usd, tick, START_DATE, stop_ranges=RSI2_VERSIONS[name])
+    st = rsi2.new_state(m, sym, usd, tick, START_DATE, stop_ranges=RSI2_VERSIONS.get(name, 1.5))
     st["variant"] = name
-    st["rule"] = (f"cycle 013 RSI(2) pullback (Connors & Alvarez 2008) + {RSI2_VERSIONS[name]}x-range protective stop, one contract"
-                  + (" + learning layer that may skip entries (cycle 030)" if name == META else ""))
+    st["rule"] = (f"cycle 013 RSI(2) pullback (Connors & Alvarez 2008) + {RSI2_VERSIONS.get(name, 1.5)}x-range protective stop, one contract"
+                  + (" + learning layer that may skip entries (cycle 030)" if name == META else "")
+                  + (f" + at most {CAP_N} positions open across MES, MNQ, MYM, M2K (cycle 033)" if name == CAP else ""))
     return st
+
+
+def step_capped(states: dict, H: dict, cap: int = CAP_N) -> None:
+    """Advance the capped ledgers jointly, one date at a time, so the cap sees every market's open positions."""
+    busy = lambda: sum((states[m]["position"] is not None) + (states[m]["pending_entry"] is not None) for m in states)
+    flt = lambda m, u, d: (busy() < cap, {"why": f"({cap} positions already open or decided)"})
+    idx = {m: dict(zip(H[m]["date"], H[m].index)) for m in states}
+    dates = sorted(set().union(*({d for d in H[m]["date"] if d > (states[m]["last_processed_date"] or "")} for m in states)))
+    for d in dates:
+        for m in states:
+            if d in idx[m]:
+                rsi2.step(states[m], H[m].loc[:idx[m][d]], entry_filter=flt)
 
 
 DESCRIBE = {
@@ -55,6 +70,7 @@ def main() -> int:
     DIR.mkdir(exist_ok=True)
     lines = []
     failed = False
+    H = {}                                 # each market's price history today, for the jointly stepped capped ledgers
     try:                                   # VIX for the learning layer; without it the layer's ledgers wait (fail closed)
         vix = fetch_daily("^VIX", 0.01, drop_bad=True).set_index("date")["c"]
         flt = meta.make_filter(DIR, vix)
@@ -68,6 +84,7 @@ def main() -> int:
             failed = True
             lines.append(f"{m}: no data today ({e}); ledgers unchanged")
             continue
+        H[m] = hist
         for v in VARIANTS:
             path = ledger_path(m, v)
             state = json.loads(path.read_text()) if path.exists() else new_state(m, sym, usd, tick, START_DATE, v)
@@ -101,6 +118,7 @@ def main() -> int:
             failed = True
             lines.append(f"{m}: no data today ({e}); ledger unchanged")
             continue
+        H[m] = hist
         for name in (rsi2.NAME, META):
             if name == META and flt is None:
                 continue
@@ -112,8 +130,17 @@ def main() -> int:
             if name == rsi2.NAME and vix is not None:
                 meta.record_paper_rows(DIR, m, state, hist, vix)
             path.write_text(json.dumps(state, indent=1))
+    if all(m in H for m in CAP_ORDER):
+        info = {**MARKETS, **EXTRA_MARKETS}
+        states = {m: (json.loads(ledger_path(m, CAP).read_text()) if ledger_path(m, CAP).exists()
+                      else rsi2_state(m, *info[m], CAP)) for m in CAP_ORDER}
+        step_capped(states, H)
+        for m in CAP_ORDER:
+            ledger_path(m, CAP).write_text(json.dumps(states[m], indent=1))
+    else:
+        lines.append("capped ledgers unchanged today (they need all four price feeds)")
     if not failed:
-        note = review(DIR, MARKETS, tuple(VARIANTS) + tuple(RSI2_VERSIONS))
+        note = review(DIR, MARKETS, tuple(VARIANTS) + tuple(RSI2_VERSIONS) + (CAP,))
         if note:
             lines.append(note)
     write_status()
@@ -160,7 +187,7 @@ def write_status() -> None:
             "the stop (2x ATR); the two RSI(2) versions differ only in the stop: 1.5x vs 2.0x the usual daily range)", "",
             "| Version | Trades | Wins | Win rate | Net | Drawdown |", "|---|---|---|---|---|---|"]
     from mesone.paper.learn import pooled
-    for v in tuple(VARIANTS) + tuple(RSI2_VERSIONS):
+    for v in tuple(VARIANTS) + tuple(RSI2_VERSIONS) + (CAP,):
         s = pooled(DIR, MARKETS, v)
         wr = f"{s['win_rate']:.1%}" if s["win_rate"] is not None else "—"
         out.append(f"| `{v}`{' (main)' if v == main else ''} | {s['trades']} | {s['wins']} | {wr} | ${s['net_usd']:,.2f} | ${s['max_drawdown_usd']:,.2f} |")
@@ -192,6 +219,14 @@ def write_status() -> None:
         st = json.loads(p.read_text()); s = summary(st); sig = st.get("signals", [])
         out.append(f"| {m} | {len(sig)} | {sum(not x['kept'] for x in sig)} | {s['trades']} | {s['wins']} | ${s['net_usd']:,.2f} | "
                    f"${s['max_drawdown_usd']:,.2f} | {now_text(s)} |")
+    out += ["", f"## Position-cap shadow (cycles 032-033): the main rule with at most {CAP_N} positions open across the four markets", "",
+            "In 2003–2026 it halved the worst drawdown (20.5R to 10.5R) but made about 40% less. Not adopted; watched on paper.", "",
+            "| Market | Trades | Wins | Net at $7 | Drawdown | Now |", "|---|---|---|---|---|---|"]
+    for m in CAP_ORDER:
+        p = ledger_path(m, CAP)
+        if p.exists():
+            st = json.loads(p.read_text()); s = summary(st)
+            out.append(f"| {m} | {s['trades']} | {s['wins']} | ${s['net_usd']:,.2f} | ${s['max_drawdown_usd']:,.2f} | {now_text(s)} |")
     hist = load_main(DIR)["history"]
     out += ["", "## Learning rule (fixed 2026-12-19, research/PREREGISTRATION_cycle_010.md)", "",
             "Once a month the versions are compared on paper trades only (both markets pooled). The main version is",

@@ -157,3 +157,35 @@ def test_rsi2_research_options_tighter_stop_and_risk_cap():
     assert 0 < len(capped["trades"]) < len(base["trades"])
     assert max(t["risk_usd"] for t in capped["trades"]) <= cap + 80.0 * 0.01   # at most one tick of rounding
     assert any("skip: risk above" in a for e in capped["log"] for a in e["actions"])
+
+
+def test_capped_ledgers_never_hold_more_than_the_cap():
+    from mesone.paper import pullback_engine as pe
+    from mesone.paper.run import step_capped
+    H = {}
+    for k, m in enumerate(("MES", "MNQ", "MYM", "M2K")):
+        b = bars(n=700, seed=30 + k, drift=0.0004)
+        H[m] = pd.DataFrame({"date": [str(d) for d in b.date], "o": b.o, "h": b.h, "l": b.l, "c": b.c})
+    states = {m: pe.new_state(m, m, 10.0, 0.01, H[m].date.iat[0], stop_ranges=1.5) for m in H}
+    peak = []
+    orig = pe.step
+    def spy(state, hist, use_rolls=True, entry_filter=None):
+        out = orig(state, hist, use_rolls=use_rolls, entry_filter=entry_filter)
+        peak.append(sum((s["position"] is not None) + (s["pending_entry"] is not None) for s in states.values()))
+        return out
+    pe.step = spy
+    try:
+        step_capped(states, H, cap=2)
+    finally:
+        pe.step = orig
+    assert max(peak) <= 2 and sum(len(s["trades"]) for s in states.values()) > 10
+    assert any(not x["kept"] for s in states.values() for x in s.get("signals", []))
+
+
+def test_every_paper_ledger_starts_from_a_valid_state():
+    from mesone.paper.run import CAP, META, RSI2_VERSIONS, rsi2_state
+    for name in list(RSI2_VERSIONS) + [CAP]:
+        st = rsi2_state("MES", "ES=F", 5.0, 0.25, name)
+        assert st["variant"] == name and st["last_processed_date"] is None and st["stop_ranges"] == RSI2_VERSIONS.get(name, 1.5)
+    assert "learning layer" in rsi2_state("MES", "ES=F", 5.0, 0.25, META)["rule"]
+    assert "at most 2 positions" in rsi2_state("MES", "ES=F", 5.0, 0.25, CAP)["rule"]

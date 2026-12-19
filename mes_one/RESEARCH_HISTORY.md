@@ -560,3 +560,10 @@ significant after Holm correction (best 0.023 → 0.16).
 Registered (`research/PREREGISTRATION_cycle_032.md`). Report: `reports/cycle_032/REPORT.md`. Joint four-market run:
 cap 2 halves the drawdown (20.5R → 10.5R) and the worst year (−12.5R → −6.5R) but cuts profit (+66.3R → +39.2R) and
 the Sharpe ratio (0.44 → 0.34): NO IMPROVEMENT by the mark; a steadier-but-smaller option for the owner.
+
+## Cycle 033 — 2026-12-19 — Position cap as a paper shadow
+
+Registered (`research/PREREGISTRATION_cycle_033.md`). The owner left the cap decision to the researcher: the main rule
+stays uncapped (cycle 032's mark was not met); the 2-position cap runs as paper shadow `rsi2_pullback_cap2` on the four
+markets, stepped jointly day by day, judged by the monthly learning rule. Daily run checked end to end offline
+(idempotent on a second run).
