@@ -589,3 +589,8 @@ Registered (`research/PREREGISTRATION_cycle_036.md`). Report: `reports/cycle_036
 six unseen markets pooled +0.004R a trade (p 0.44), 3 of 6 positive. Currencies lose (they trend after drops).
 Treasuries ZN +0.087R (p 0.084) and ZB +0.063R (p 0.17), uncorrelated with the stock indexes (yearly corr −0.11):
 a post-hoc lead, checked in cycle 037 on 5-year and 2-year notes. Nothing changed on paper.
+
+## Cycle 037 — 2026-12-19 — Treasury lead on unseen 5-year and 2-year notes
+
+Registered (`research/PREREGISTRATION_cycle_037.md`). Report: `reports/cycle_037/REPORT.md`. NOT CONFIRMED: ZF +0.119R
+(p 0.03) but ZT −0.093R; pooled +0.010R (p 0.42). Nothing added to paper; the main rule stays on the four stock indexes.

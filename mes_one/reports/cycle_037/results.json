@@ -1,0 +1,109 @@
+{
+ "data": {
+  "ZF": {
+   "source": "Yahoo Finance ZF=F daily (third-party, unverified, not back-adjusted)",
+   "first": "2000-09-21",
+   "last": "2026-12-18",
+   "rows": 6538,
+   "dropped_inconsistent_bars_at_fetch": 65,
+   "sha256": "feda4cc80864799701975e55792afeb3e6abe941ff051664989e8f0a16004f78"
+  },
+  "ZT": {
+   "source": "Yahoo Finance ZT=F daily (third-party, unverified, not back-adjusted)",
+   "first": "2000-06-02",
+   "last": "2026-12-18",
+   "rows": 6488,
+   "dropped_inconsistent_bars_at_fetch": 169,
+   "sha256": "eaab9eb16fb562214cbdd4a3451a8c674557b97806b72b82e81bec0b7003c9f6"
+  }
+ },
+ "per_market": {
+  "ZF": {
+   "trades": 143,
+   "win_pct": 68.5,
+   "net_usd": 11030.26,
+   "net_per_trade": 77.13,
+   "max_drawdown_usd": 2363.94,
+   "exits": {
+    "bounce_exit": 103,
+    "stop": 35,
+    "roll_exit": 3,
+    "stop_gap": 2
+   },
+   "net_by_year": {
+    "2001": 448.89,
+    "2002": 247.06,
+    "2003": 567.37,
+    "2004": -279.63,
+    "2006": 111.0,
+    "2007": 1811.2,
+    "2008": 1218.24,
+    "2009": 4523.76,
+    "2010": 2171.37,
+    "2011": -1220.06,
+    "2012": 1265.11,
+    "2013": -194.5,
+    "2014": -639.81,
+    "2015": 73.57,
+    "2016": -53.55,
+    "2017": -311.69,
+    "2019": 1154.94,
+    "2020": 898.73,
+    "2021": 110.19,
+    "2023": -897.62,
+    "2024": -734.89,
+    "2025": 571.45,
+    "2026": 189.13
+   },
+   "mean_r": 0.1188,
+   "sum_r": 16.99,
+   "median_risk_usd": 491.38,
+   "p_mean_r_gt_0": 0.0315
+  },
+  "ZT": {
+   "trades": 150,
+   "win_pct": 55.3,
+   "net_usd": 2137.53,
+   "net_per_trade": 14.25,
+   "max_drawdown_usd": 2966.99,
+   "exits": {
+    "bounce_exit": 87,
+    "stop": 56,
+    "roll_exit": 4,
+    "stop_gap": 3
+   },
+   "net_by_year": {
+    "2001": 801.26,
+    "2002": 687.0,
+    "2003": 201.0,
+    "2006": 220.38,
+    "2007": 2045.57,
+    "2008": -462.25,
+    "2009": 809.56,
+    "2010": -223.81,
+    "2011": -1045.74,
+    "2012": -274.76,
+    "2013": 43.94,
+    "2016": -34.19,
+    "2019": 1954.26,
+    "2020": 65.26,
+    "2021": -107.75,
+    "2023": -764.81,
+    "2024": -678.57,
+    "2025": -1039.56,
+    "2026": -59.26
+   },
+   "mean_r": -0.0933,
+   "sum_r": -14.0,
+   "median_risk_usd": 257.0,
+   "p_mean_r_gt_0": 0.8866
+  }
+ },
+ "pooled": {
+  "trades": 293,
+  "mean_r": 0.0102,
+  "win_pct": 61.8,
+  "p_one_sided": 0.4199
+ },
+ "verdict": "NOT CONFIRMED"
+}
