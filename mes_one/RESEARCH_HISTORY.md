@@ -442,3 +442,10 @@ Registered before running (`research/PREREGISTRATION_cycle_015.md`, commit `95cf
 `reports/cycle_015/REPORT.md`. An evolutionary search over 35 indicators on five charts (NQ 15m and 60m, QQQ daily and
 weekly, SPY daily) with a failure memory, 3:1 after costs. 5,662 rules tried. Top rules looked strong on the search
 years (t up to 3.2) but none survived the check years at the registered Bonferroni bar; NO RULE FOUND. Exam data unused.
+
+## Cycle 016 — 2026-12-19 — "Know every pattern, when and where, and where to put the stop"
+
+Registered before running (`research/PREREGISTRATION_cycle_016.md`, commit `9caef80`). Report:
+`reports/cycle_016/REPORT.md`. 3,534 combinations of 28 patterns × direction × 5 charts × market condition × 3 stop
+placements at 3:1. 345 made money in the search years; the 20 best were checked on later years; none survived. NO
+PATTERN FOUND. Stop lesson: a wide stop (2× ATR) lost the least on 4 of 5 charts; stops behind the pattern were no better.
