@@ -1,6 +1,6 @@
 # PROJECT STATE — MES One
 
-Last updated: 2026-12-18, end of cycle 006.
+Last updated: 2026-12-19, end of cycle 007.
 
 ## Current project status
 
@@ -12,7 +12,9 @@ filtered rule at a planned 3:1. One micro contract: +$25,241 on 314 trades on se
 prediction; it made less than simply holding; it is too large for a $10,000 account under the project's risk
 limit; and 33 unseen trades prove nothing. See `reports/cycle_006/REPORT.md`.
 
-**No intraday trading edge has been found.** Cycle 003 added a learner that is praised for gains and scolded for losses.
+**No intraday trading edge has been found.** Cycle 007 tested three same-day rules at 3:1 (including the
+published last-half-hour momentum effect); all earned under $1 per trade before costs and lost after. The sealed
+ES period (2024-02-13 to 2024-07-19) is still sealed. Cycle 003 added a learner that is praised for gains and scolded for losses.
 It reached a 73% win rate on two datasets and lost money on both, because its wins averaged $24 and its losses $87.
 In cycles 001 and 002, six rule-based intraday strategies lost money after costs on 58 days of 2026
 MES data (cycle 001) and again, unchanged, on 318 days of 2020–2024 ES data (cycle 002). Before costs they earn
@@ -259,6 +261,7 @@ python -m mesone.pipeline.run_sessions                                  # cycle 
 python -m mesone.pipeline.run_noise_ny develop                          # cycle 005 run 1 (seen data)
 python -m mesone.pipeline.run_night                                     # cycle 006 run 1: overnight rule (FAILED after costs)
 python -m mesone.pipeline.run_swing run3_seen                           # cycle 006: swing rule on seen NQ and ES, corrected learner, $10,000 account
+python -m mesone.pipeline.run_daytrade develop                         # cycle 007: same-day rules on seen data (none qualified)
 # python -m mesone.pipeline.run_swing exam                              # cycle 006 run 3A: ALREADY RUN ONCE on the 2026 sample; it is now seen
 # python -m mesone.pipeline.run_noise_ny exam                           # cycle 005 run 2: ALREADY RUN ONCE on sealed data; do not re-run to tune
 python -m mesone.dashboard.build reports/dashboard_data.json reports/dashboard.html

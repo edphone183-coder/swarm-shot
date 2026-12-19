@@ -177,3 +177,8 @@ with single risks up to 8.1% of the account.
 ## D31 — The learner cannot learn from thirty trades a year (measured, after correcting an error)
 Corrected for multi-day trades, the learner took 104 of 314 entries and finished at −$185.50. Its first run-2
 figure (+$35,874) came from stacking positions and grading trades before they ended, and is void.
+
+## D32 — Same-day rules earn under $1 per trade before costs (measured, NQ 2015–2025 and ES)
+Last-half-hour momentum: +$0.67 per trade before costs over 2,374 trades; with the trend filter +$0.31; a
+trend-filtered morning long +$0.91 over 1,956. After $7 they lose $8,838 to $15,017, and they still lose at
+$2.50. The published intraday-momentum effect is far smaller than the fee here.

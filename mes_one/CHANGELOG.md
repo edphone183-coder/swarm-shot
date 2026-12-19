@@ -1,5 +1,13 @@
 # Changelog
 
+## cycle-007 — 2026-12-19
+
+Three same-day rules at 3:1. None qualified; the sealed ES period stays sealed.
+
+### Added
+- `mesone/sessions/daytrade.py` (`last30`, `last30_trend`, `day_trend_long`), `mesone/pipeline/run_daytrade.py`,
+  `tests/test_daytrade.py`.
+
 ## cycle-006 — 2026-12-18
 
 Overnight and multi-day holding at 3:1. First rule profitable after costs; champion still NO-TRADE.

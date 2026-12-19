@@ -371,3 +371,13 @@ contract breaks the risk limit on $10,000.
   corrected with tests, and re-run; the original file is kept.
 - Run 2 was designed after run 1 on the same data.
 - Long-history daily data could not be fetched; 2000–2002 and 2008 remain untested.
+
+## Cycle 007 — 2026-12-19 — "Can a same-day rule profit at 3:1?"
+
+Registered before running (`research/PREREGISTRATION_cycle_007.md`, commit `fac7c4b`). Report:
+`reports/cycle_007/REPORT.md`.
+
+### Experiment 32 — three same-day rules on seen data (NQ 2015–2025, ES unsealed)
+`last30` −$15,016.50 (2,374 trades); `last30_trend` −$8,838.00 (1,322); `day_trend_long` −$11,909.50 (1,956) on
+NQ; on ES only `day_trend_long` was positive (+$357.00, 104 trades). No rule qualified; the sealed ES period was
+not opened. Champion NO-TRADE; challenger `swing_long` unchanged.

@@ -1,0 +1,8 @@
+[nq] last30: trades=2374 win=0.33277169334456613 net=$-15016.5 before=$1601.5
+[nq] last30_trend: trades=1322 win=0.3267776096822995 net=$-8838.0 before=$416.0
+[nq] day_trend_long: trades=1956 win=0.4376278118609407 net=$-11909.5 before=$1782.5
+[es] last30: trades=191 win=0.33507853403141363 net=$-1285.75 before=$51.25
+[es] last30_trend: trades=95 win=0.3157894736842105 net=$-872.5 before=$-207.5
+[es] day_trend_long: trades=104 win=0.47115384615384615 net=$357.0 before=$1085.0
+chosen: None
+wrote /home/user/swarm-shot/mes_one/reports/cycle_007/results_run1_develop.json
