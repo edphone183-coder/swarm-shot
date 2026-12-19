@@ -5,3 +5,4 @@ scikit-learn>=1.5
 pyarrow>=15
 pytest>=8
 hypothesis>=6
+matplotlib>=3.8  # charts (mesone/pipeline/make_charts.py)
