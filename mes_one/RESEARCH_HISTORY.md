@@ -496,3 +496,11 @@ Yahoo ES=F/NQ=F daily since 2000 through the paper engines with rolls. Unseen wi
 RSI(2) pullback HOLDS UP (MES 69 trades 63.8% +$2,833; MNQ 30 trades 70.0% +$2,861; pooled p 0.19); C_calm FAILS
 (MES +$5,842, MNQ −$2,980). Since 2025-07-18 both rules lost on MNQ. Cycle 021's recent C_calm figures were affected
 by a short warm-up (direction unchanged). No rule changed.
+
+## Cycle 023 — 2026-12-19 — Fit RSI(2) into $10,000?
+
+Owner made RSI(2) the main paper rule (`paper/main.json`). Registered (`research/PREREGISTRATION_cycle_023.md`,
+commit `e4f40fe`). Report: `reports/cycle_023/REPORT.md`. Stops of 0.5–2.0× the daily range, with and without a $200
+risk cap, on real futures. DOES NOT FIT: at today's prices nearly every trade risks more than $200; the only stop
+that fits (0.5×) breaks the rule (28–37% wins). Lead: a 1.5× stop beat 2.0× on the check years (seen after the fact).
+The current rule needs about $38,000 to trade one MES contract at 2% risk.

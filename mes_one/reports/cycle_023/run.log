@@ -1,0 +1,15 @@
+stop_0.5x MES: S 191/37.2%/$-80.75 risk 47.0 | C 95/28.4%/$783.75 | 2y fit 21/34 MNQ: S 257/36.2%/$-1448.0 risk 49.5 | C 52/38.5%/$5382.5 | 2y fit 0/38 | 10k: {'start': 10000.0, 'end': 9262.5, 'taken': 64, 'rejected': 31, 'max_dd_pct': 28.2, 'out_of_business': False}
+stop_0.5x_cap200 MES: S 191/37.2%/$-80.75 risk 47.0 | C 79/26.6%/$-158.0 | 2y fit 20/20 MNQ: S 223/38.1%/$882.5 risk 45.0 | C 0/None%/$None | 2y fit 0/0 | 10k: {'start': 10000.0, 'end': 9262.5, 'taken': 64, 'rejected': 15, 'max_dd_pct': 28.2, 'out_of_business': False}
+stop_0.75x MES: S 182/47.3%/$258.5 risk 67.0 | C 88/39.8%/$1801.5 | 2y fit 3/31 MNQ: S 233/47.2%/$1053.0 risk 71.0 | C 48/41.7%/$1052.5 | 2y fit 0/35 | 10k: {'start': 10000.0, 'end': 10020.75, 'taken': 38, 'rejected': 50, 'max_dd_pct': 9.9, 'out_of_business': False}
+stop_0.75x_cap200 MES: S 182/47.3%/$258.5 risk 67.0 | C 36/33.3%/$-172.0 | 2y fit 3/3 MNQ: S 191/49.7%/$2069.0 risk 60.5 | C 0/None%/$None | 2y fit 0/0 | 10k: {'start': 10000.0, 'end': 9812.5, 'taken': 34, 'rejected': 2, 'max_dd_pct': 9.9, 'out_of_business': False}
+stop_1.0x MES: S 162/56.2%/$1049.75 risk 87.0 | C 83/47.0%/$1240.25 | 2y fit 0/29 MNQ: S 219/51.6%/$716.0 risk 92.0 | C 42/50.0%/$803.0 | 2y fit 0/29 | 10k: {'start': 10000.0, 'end': 9864.5, 'taken': 14, 'rejected': 69, 'max_dd_pct': 7.9, 'out_of_business': False}
+stop_1.0x_cap200 MES: S 157/56.7%/$1319.75 risk 83.25 | C 12/41.7%/$271.0 | 2y fit 0/0 MNQ: S 169/54.4%/$1060.5 risk 75.0 | C 0/None%/$None | 2y fit 0/0 | 10k: {'start': 10000.0, 'end': 10271.0, 'taken': 12, 'rejected': 0, 'max_dd_pct': 7.1, 'out_of_business': False}
+stop_1.5x MES: S 141/63.1%/$1406.75 risk 127.0 | C 71/60.6%/$3614.25 | 2y fit 0/24 MNQ: S 196/58.7%/$483.5 risk 134.5 | C 35/62.9%/$5254.0 | 2y fit 0/25 | 10k: {'start': 10000.0, 'end': 10367.25, 'taken': 2, 'rejected': 69, 'max_dd_pct': 0.0, 'out_of_business': False}
+stop_1.5x_cap200 MES: S 127/63.0%/$902.25 risk 119.5 | C 2/100.0%/$367.25 | 2y fit 0/0 MNQ: S 133/63.2%/$943.0 risk 100.5 | C 0/None%/$None | 2y fit 0/0 | 10k: {'start': 10000.0, 'end': 10367.25, 'taken': 2, 'rejected': 0, 'max_dd_pct': 0.0, 'out_of_business': False}
+stop_2.0x MES: S 136/67.6%/$2055.5 risk 167.0 | C 69/63.8%/$2833.25 | 2y fit 0/23 MNQ: S 178/62.9%/$-585.5 risk 174.5 | C 30/70.0%/$2861.0 | 2y fit 0/20 | 10k: {'start': 10000.0, 'end': 10123.0, 'taken': 1, 'rejected': 68, 'max_dd_pct': 0.0, 'out_of_business': False}
+stop_2.0x_cap200 MES: S 102/71.6%/$2163.5 risk 145.75 | C 1/100.0%/$123.0 | 2y fit 0/0 MNQ: S 103/68.0%/$898.0 risk 120.0 | C 0/None%/$None | 2y fit 0/0 | 10k: {'start': 10000.0, 'end': 10123.0, 'taken': 1, 'rejected': 0, 'max_dd_pct': 0.0, 'out_of_business': False}
+qualified: ['stop_2.0x_cap200', 'stop_1.5x', 'stop_1.0x_cap200', 'stop_1.0x', 'stop_1.5x_cap200', 'stop_0.75x_cap200', 'stop_0.75x'] chosen: stop_2.0x_cap200 verdict: DOES NOT FIT
+
+real	3m0.951s
+user	11m32.721s
+sys	0m0.485s
