@@ -5,7 +5,7 @@
 
 **Main version now: `C_calm`.** Shadow versions run beside it on the same days; see the learning rule below.
 
-Updated 2026-12-19 02:10 EST. Rule: the 3:1 swing rule with the turbulent-market filter (cycle 009 `C_calm`), on daily
+Updated 2026-12-19 02:34 EST. Rule: the 3:1 swing rule with the turbulent-market filter (cycle 009 `C_calm`), on daily
 end-of-day futures prices from Yahoo Finance (third-party, delayed, unverified). One micro contract per
 market, $7 per round trip. Decisions counted from the close of 2026-12-21; nothing before that is counted.
 
@@ -22,6 +22,14 @@ market, $7 per round trip. Decisions counted from the close of 2026-12-21; nothi
 | `B_pullback` | 0 | 0 | — | $0.00 | $0.00 |
 | `C_calm` (main) | 0 | 0 | — | $0.00 | $0.00 |
 | `D_pullback_calm` | 0 | 0 | — | $0.00 | $0.00 |
+
+## Win-often comparison: RSI(2) pullback (cycle 013, not 3:1, not eligible to become main)
+
+Buys a dip in an uptrend, sells on the first bounce, protective stop at 2x the usual daily range. It passed
+its registered test on data after its 2008 publication (62-64% wins) but made far less than the 3:1 rule.
+
+| Market | Trades | Wins | Win rate | Net at $7 | Net at real cost | Drawdown | Now |
+|---|---|---|---|---|---|---|---|
 
 ## Learning rule (fixed 2026-12-19, research/PREREGISTRATION_cycle_010.md)
 

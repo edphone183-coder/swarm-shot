@@ -16,6 +16,7 @@ from mesone.daily.swing import VARIANTS
 from mesone.paper.engine import RULE, new_state, step, summary
 from mesone.paper.fetch import ET, fetch_daily
 from mesone.paper.learn import load_main, review
+from mesone.paper import pullback_engine as rsi2
 
 ROOT = Path(__file__).resolve().parents[2]
 DIR = ROOT / "paper"
@@ -48,6 +49,13 @@ def main() -> int:
                     lines.append(f"{m} {e['date']}: " + ("; ".join(e["actions"]) or "no action") + f" (close {e['c']})")
                 if not ev:
                     lines.append(f"{m}: no new completed day")
+        # cycle 013 win-often comparison: its own ledger, never eligible to become the main 3:1 version
+        path = ledger_path(m, rsi2.NAME)
+        state = json.loads(path.read_text()) if path.exists() else rsi2.new_state(m, sym, usd, tick, START_DATE)
+        for e in rsi2.step(state, hist):
+            if e["actions"]:
+                lines.append(f"{m} {e['date']} [RSI(2) comparison]: " + "; ".join(e["actions"]))
+        path.write_text(json.dumps(state, indent=1))
     if not failed:
         note = review(DIR, MARKETS, VARIANTS)
         if note:
@@ -92,6 +100,20 @@ def write_status() -> None:
         s = pooled(DIR, MARKETS, v)
         wr = f"{s['win_rate']:.1%}" if s["win_rate"] is not None else "—"
         out.append(f"| `{v}`{' (main)' if v == main else ''} | {s['trades']} | {s['wins']} | {wr} | ${s['net_usd']:,.2f} | ${s['max_drawdown_usd']:,.2f} |")
+    out += ["", "## Win-often comparison: RSI(2) pullback (cycle 013, not 3:1, not eligible to become main)", "",
+            "Buys a dip in an uptrend, sells on the first bounce, protective stop at 2x the usual daily range. It passed",
+            "its registered test on data after its 2008 publication (62-64% wins) but made far less than the 3:1 rule.", "",
+            "| Market | Trades | Wins | Win rate | Net at $7 | Net at real cost | Drawdown | Now |", "|---|---|---|---|---|---|---|---|"]
+    for m in MARKETS:
+        p = ledger_path(m, rsi2.NAME)
+        if not p.exists():
+            continue
+        st = json.loads(p.read_text()); s = summary(st)
+        wr = f"{s['win_rate']:.1%}" if s["win_rate"] is not None else "—"
+        now_txt = (f"long since {s['open_position']['entry_date']} at {s['open_position']['entry']}, stop {s['open_position']['stop']}"
+                   if s["open_position"] else ("buying at next open" if s["pending_entry"] else "flat"))
+        real = s["net_usd"] + s["trades"] * (7.0 - REAL_COST[m])
+        out.append(f"| {m} | {s['trades']} | {s['wins']} | {wr} | ${s['net_usd']:,.2f} | ${real:,.2f} | ${s['max_drawdown_usd']:,.2f} | {now_txt} |")
     hist = load_main(DIR)["history"]
     out += ["", "## Learning rule (fixed 2026-12-19, research/PREREGISTRATION_cycle_010.md)", "",
             "Once a month the versions are compared on paper trades only (both markets pooled). The main version is",

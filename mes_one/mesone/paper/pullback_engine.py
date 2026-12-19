@@ -1,0 +1,73 @@
+"""Day-by-day paper state machine for the cycle 013 RSI(2) pullback rule (a win-often comparison, not 3:1).
+
+Reproduces `mesone.daily.pullback.simulate` exactly when rolls are off (tested). With rolls on, as for the main
+paper rule: nothing is held into a contract-roll week and no entry is decided when the next day is in one.
+It is reported beside the main 3:1 rule and is not one of the versions the monthly learning rule may choose.
+"""
+from __future__ import annotations
+
+import math
+
+import pandas as pd
+
+from mesone.daily.data import DailyBars
+from mesone.daily.pullback import STOP_RANGES, features
+from mesone.paper.engine import next_weekday, roll_week
+
+NAME = "rsi2_pullback"
+COST_USD = 7.0
+
+
+def new_state(market: str, symbol: str, usd_per_point: float, tick: float, start_date: str) -> dict:
+    return {"market": market, "variant": NAME, "feed_symbol": symbol, "usd_per_point": usd_per_point, "tick": tick,
+            "fee_usd": COST_USD, "rule": "cycle 013 RSI(2) pullback (Connors & Alvarez 2008) + 2x-range protective stop, one contract",
+            "start_date": start_date, "last_processed_date": None, "pending_entry": None, "position": None,
+            "trades": [], "log": []}
+
+
+def step(state: dict, hist: pd.DataFrame, use_rolls: bool = True) -> list[dict]:
+    events = []
+    last = state["last_processed_date"]
+    todo = hist[hist["date"] > last] if last else hist[hist["date"] >= state["start_date"]]
+    M, tick = state["usd_per_point"], state["tick"]
+    for j in todo.index:
+        upto = hist.loc[:j]
+        b = DailyBars(state["market"], upto["date"].to_numpy("datetime64[D]"), *(upto[k].to_numpy(float) for k in "ohlc"), M, tick)
+        f = features(b)
+        row = hist.loc[j]; d = row["date"]
+        ev = {"date": d, "o": row.o, "h": row.h, "l": row.l, "c": row.c, "actions": []}
+        pos = state["position"]
+        entered_today = False
+        if state["pending_entry"] is not None:
+            pe = state["pending_entry"]; state["pending_entry"] = None
+            fill = float(row.o)
+            stop = math.floor((fill - STOP_RANGES * pe["usual_range"]) / tick) * tick
+            pos = state["position"] = {"decided": pe["decided"], "entry_date": d, "entry": fill, "stop": stop,
+                                       "risk_usd": round((fill - stop) * M + COST_USD, 2), "journal": pe.get("journal")}
+            entered_today = True
+            ev["actions"].append(f"BUY 1 at {fill} (stop {stop}, sell on the first close above the 5-day average)")
+        if pos is not None:
+            x = None
+            if not entered_today and row.o <= pos["stop"]:
+                x = (float(row.o), "stop_gap")
+            elif row.l <= pos["stop"]:
+                x = (pos["stop"], "stop")
+            elif bool((f["close"] > f["exit_avg"]).iat[-1]):
+                x = (float(row.c), "bounce_exit")
+            elif use_rolls and roll_week(next_weekday(d)):
+                x = (float(row.c), "roll_exit")
+            if x is not None:
+                net = (x[0] - pos["entry"]) * M - COST_USD
+                state["trades"].append({**pos, "exit_date": d, "exit": x[0], "reason": x[1], "net_usd": round(net, 2)})
+                state["position"] = pos = None
+                ev["actions"].append(f"SELL 1 at {x[0]} ({x[1]}), net ${net:.2f}")
+        if pos is None and state["pending_entry"] is None and d >= state["start_date"]:
+            blocked = use_rolls and (roll_week(d) or roll_week(next_weekday(d)))
+            if bool(f["entry"].iat[-1]) and not blocked:
+                lr = f.iloc[-1]
+                state["pending_entry"] = {"decided": d, "usual_range": float(lr.usual_range), "journal": {
+                    "rsi2": round(float(lr.rsi2), 2), "above_trend_pct": round(float(lr.close / lr.trend_avg - 1) * 100, 3)}}
+                ev["actions"].append("decide: buy at next open (RSI(2) below 10 in an uptrend)")
+        state["log"].append(ev); events.append(ev)
+        state["last_processed_date"] = d
+    return events

@@ -78,3 +78,18 @@ def test_learning_rule_needs_enough_trades_and_runs_monthly(tmp_path):
     ledger("ledger_X.json", main, last="2027-09-01")
     assert "switched C_calm -> B_pullback" in review(tmp_path, ["X"], ["C_calm", "B_pullback"])
     assert load_main(tmp_path)["main"] == "B_pullback" and len(good) >= MIN_TRADES
+
+
+def test_rsi2_paper_engine_matches_its_backtest():
+    from mesone.daily.pullback import simulate as pb_simulate
+    from mesone.paper import pullback_engine as pe
+    b = bars(n=900, seed=21, drift=0.0005)
+    hist = pd.DataFrame({"date": [str(d) for d in b.date], "o": b.o, "h": b.h, "l": b.l, "c": b.c})
+    st = pe.new_state("T", "T", 80.0, 0.01, hist["date"].iat[0])
+    for k in range(1, len(hist) + 1, 41):
+        pe.step(st, hist.iloc[:k], use_rolls=False)
+    pe.step(st, hist, use_rolls=False)
+    ref = pb_simulate(b, 7.0)
+    assert len(ref) > 5
+    assert [(str(b.date[r.entered]), str(b.date[r.exited]), round(r.net_usd, 2), r.reason) for r in ref] == \
+           [(t["entry_date"], t["exit_date"], t["net_usd"], t["reason"]) for t in st["trades"]]

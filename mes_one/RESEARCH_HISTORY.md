@@ -418,3 +418,12 @@ gives the same order of size.
 Planned next step: diversify the same 3:1 rule across uncorrelated markets (gold, bonds, currencies, energy),
 which is the best-documented way to raise return per unit of drawdown in trend following. Blocked: no free daily
 history for those markets was reachable this session (Yahoo returned 429; the Hugging Face futures set is gated).
+
+## Cycle 013 — 2026-12-19 — "A published win-often rule?"
+
+Registered before running (`research/PREREGISTRATION_cycle_013.md`, commit `b65a258`). Report:
+`reports/cycle_013/REPORT.md`. RSI(2) pullback (Connors & Alvarez 2008) with a 2x-range protective stop, on daily
+QQQ/SPY. After publication (2009 on): QQQ 156 trades, 64.1% wins, +$3,325; SPY 109 trades, 62.4%, +$231, at $7.
+PASSED its three marks, so it was added to paper trading as a comparison ledger (not 3:1, not eligible to become the
+main version). It made far less than C_calm 3:1 on the same years (QQQ +$14,939). A resampled 100,000-trade check
+(not new evidence) and a $1,000 account check are in the report: $1,000 is wiped out in most paths on either rule.
