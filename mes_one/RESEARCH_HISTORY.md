@@ -405,3 +405,16 @@ rule lost on QQQ 2000–2014 (−$2,388.66) and made +$1,753.25 on SPY. The chal
 
 Registered before running (`research/PREREGISTRATION_cycle_011.md`, commit `f88e1b4`). Report:
 `reports/cycle_011/REPORT.md`. Both rules FAILED as registered (NQ −$6,011.00 and −$2,586.00 after costs).
+
+## Cycle 012 note — 2026-12-19 — "What would $30,000 a month take?"
+
+Not an experiment: no rule was changed, fitted or newly tested. `mesone/pipeline/run_scale.py` scales the frozen
+C_calm daily swing results from cycle 009 (one MNQ + one MES) to the size that would average $30,000 a month.
+Output: `reports/cycle_012/SCALE.md`. In 2015 onward (the good years) one set earned about $2,100–$2,200 a year
+with a worst drop of about $4,200–$4,400, so $30,000 a month needs roughly 160–170 sets, a worst drop near
+$700,000 and an account near $2.7–3.0 million. In 2000–2014 the same rule earned nothing, so no size works there.
+Cross-check: cycle 006's minute-bar swing_long on NQ 2015–2025 (≈ $2,300 a year, worst drop $5,190 per MNQ)
+gives the same order of size.
+Planned next step: diversify the same 3:1 rule across uncorrelated markets (gold, bonds, currencies, energy),
+which is the best-documented way to raise return per unit of drawdown in trend following. Blocked: no free daily
+history for those markets was reachable this session (Yahoo returned 429; the Hugging Face futures set is gated).
