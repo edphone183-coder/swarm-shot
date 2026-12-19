@@ -1,0 +1,1451 @@
+{
+ "NQ_15m": {
+  "bars": 68405,
+  "parts": {
+   "search": [
+    "2015-01-02T09:30",
+    "2021-04-30T13:00"
+   ],
+   "check": [
+    "2021-04-30T13:15",
+    "2023-06-06T14:15"
+   ],
+   "exam": [
+    "2023-06-06T14:30",
+    "2025-07-24T15:45"
+   ]
+  },
+  "rules_tried": 490,
+  "generations": [
+   {
+    "generation": 0,
+    "rules_tried": 490,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 1,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 2,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 3,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 4,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 5,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 6,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 7,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 8,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 9,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 10,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 11,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 12,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 13,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 14,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 15,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 16,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 17,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 18,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 19,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 20,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   }
+  ],
+  "top": [],
+  "survivors": 0,
+  "passed": 0,
+  "lessons_worst": [
+   {
+    "indicator": "adx14",
+    "tried": 14,
+    "helped": 0
+   },
+   {
+    "indicator": "atr14_rel",
+    "tried": 14,
+    "helped": 0
+   },
+   {
+    "indicator": "atr5_over_atr50",
+    "tried": 14,
+    "helped": 0
+   },
+   {
+    "indicator": "bb_pctb",
+    "tried": 14,
+    "helped": 0
+   },
+   {
+    "indicator": "bb_width",
+    "tried": 14,
+    "helped": 0
+   },
+   {
+    "indicator": "cci20",
+    "tried": 14,
+    "helped": 0
+   },
+   {
+    "indicator": "close_location",
+    "tried": 14,
+    "helped": 0
+   },
+   {
+    "indicator": "di_diff",
+    "tried": 14,
+    "helped": 0
+   }
+  ],
+  "lessons_best": [
+   {
+    "indicator": "volume_z20",
+    "tried": 14,
+    "helped": 0
+   },
+   {
+    "indicator": "streak",
+    "tried": 14,
+    "helped": 0
+   },
+   {
+    "indicator": "stoch_k5",
+    "tried": 14,
+    "helped": 0
+   },
+   {
+    "indicator": "stoch_k14",
+    "tried": 14,
+    "helped": 0
+   },
+   {
+    "indicator": "sma20_slope",
+    "tried": 14,
+    "helped": 0
+   },
+   {
+    "indicator": "rsi2",
+    "tried": 14,
+    "helped": 0
+   },
+   {
+    "indicator": "rsi14",
+    "tried": 14,
+    "helped": 0
+   },
+   {
+    "indicator": "ret_60",
+    "tried": 14,
+    "helped": 0
+   }
+  ],
+  "seconds": 5.8
+ },
+ "NQ_60m": {
+  "bars": 18417,
+  "parts": {
+   "search": [
+    "2015-01-02T09:30",
+    "2021-04-30T12:30"
+   ],
+   "check": [
+    "2021-04-30T13:30",
+    "2023-06-06T13:30"
+   ],
+   "exam": [
+    "2023-06-06T14:30",
+    "2025-07-24T15:30"
+   ]
+  },
+  "rules_tried": 490,
+  "generations": [
+   {
+    "generation": 0,
+    "rules_tried": 490,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 1,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 2,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 3,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 4,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 5,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 6,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 7,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 8,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 9,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 10,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 11,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 12,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 13,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 14,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 15,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 16,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 17,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 18,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 19,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 20,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   }
+  ],
+  "top": [],
+  "survivors": 0,
+  "passed": 0,
+  "lessons_worst": [
+   {
+    "indicator": "adx14",
+    "tried": 14,
+    "helped": 0
+   },
+   {
+    "indicator": "atr14_rel",
+    "tried": 14,
+    "helped": 0
+   },
+   {
+    "indicator": "atr5_over_atr50",
+    "tried": 14,
+    "helped": 0
+   },
+   {
+    "indicator": "bb_pctb",
+    "tried": 14,
+    "helped": 0
+   },
+   {
+    "indicator": "bb_width",
+    "tried": 14,
+    "helped": 0
+   },
+   {
+    "indicator": "cci20",
+    "tried": 14,
+    "helped": 0
+   },
+   {
+    "indicator": "close_location",
+    "tried": 14,
+    "helped": 0
+   },
+   {
+    "indicator": "di_diff",
+    "tried": 14,
+    "helped": 0
+   }
+  ],
+  "lessons_best": [
+   {
+    "indicator": "volume_z20",
+    "tried": 14,
+    "helped": 0
+   },
+   {
+    "indicator": "streak",
+    "tried": 14,
+    "helped": 0
+   },
+   {
+    "indicator": "stoch_k5",
+    "tried": 14,
+    "helped": 0
+   },
+   {
+    "indicator": "stoch_k14",
+    "tried": 14,
+    "helped": 0
+   },
+   {
+    "indicator": "sma20_slope",
+    "tried": 14,
+    "helped": 0
+   },
+   {
+    "indicator": "rsi2",
+    "tried": 14,
+    "helped": 0
+   },
+   {
+    "indicator": "rsi14",
+    "tried": 14,
+    "helped": 0
+   },
+   {
+    "indicator": "ret_60",
+    "tried": 14,
+    "helped": 0
+   }
+  ],
+  "seconds": 2.5
+ },
+ "QQQ_1d": {
+  "bars": 6087,
+  "parts": {
+   "search": [
+    "1999-11-01",
+    "2014-05-08"
+   ],
+   "check": [
+    "2014-05-09",
+    "2019-03-11"
+   ],
+   "exam": [
+    "2019-03-12",
+    "2024-01-10"
+   ]
+  },
+  "rules_tried": 490,
+  "generations": [
+   {
+    "generation": 0,
+    "rules_tried": 490,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 1,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 2,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 3,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 4,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 5,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 6,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 7,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 8,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 9,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 10,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 11,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 12,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 13,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 14,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 15,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 16,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 17,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 18,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 19,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   },
+   {
+    "generation": 20,
+    "rules_tried": 490,
+    "new_rules": 0,
+    "best_fitness": -Infinity
+   }
+  ],
+  "top": [],
+  "survivors": 0,
+  "passed": 0,
+  "lessons_worst": [
+   {
+    "indicator": "adx14",
+    "tried": 14,
+    "helped": 0
+   },
+   {
+    "indicator": "atr14_rel",
+    "tried": 14,
+    "helped": 0
+   },
+   {
+    "indicator": "atr5_over_atr50",
+    "tried": 14,
+    "helped": 0
+   },
+   {
+    "indicator": "bb_pctb",
+    "tried": 14,
+    "helped": 0
+   },
+   {
+    "indicator": "bb_width",
+    "tried": 14,
+    "helped": 0
+   },
+   {
+    "indicator": "cci20",
+    "tried": 14,
+    "helped": 0
+   },
+   {
+    "indicator": "close_location",
+    "tried": 14,
+    "helped": 0
+   },
+   {
+    "indicator": "day_of_week",
+    "tried": 14,
+    "helped": 0
+   }
+  ],
+  "lessons_best": [
+   {
+    "indicator": "wk_rsi14",
+    "tried": 14,
+    "helped": 0
+   },
+   {
+    "indicator": "wk_dist_sma40",
+    "tried": 14,
+    "helped": 0
+   },
+   {
+    "indicator": "volume_z20",
+    "tried": 14,
+    "helped": 0
+   },
+   {
+    "indicator": "streak",
+    "tried": 14,
+    "helped": 0
+   },
+   {
+    "indicator": "stoch_k5",
+    "tried": 14,
+    "helped": 0
+   },
+   {
+    "indicator": "stoch_k14",
+    "tried": 14,
+    "helped": 0
+   },
+   {
+    "indicator": "sma20_slope",
+    "tried": 14,
+    "helped": 0
+   },
+   {
+    "indicator": "rsi2",
+    "tried": 14,
+    "helped": 0
+   }
+  ],
+  "seconds": 0.5
+ },
+ "SPY_1d": {
+  "bars": 5000,
+  "parts": {
+   "search": [
+    "2000-01-03",
+    "2011-12-02"
+   ],
+   "check": [
+    "2011-12-05",
+    "2015-11-24"
+   ],
+   "exam": [
+    "2015-11-25",
+    "2019-11-14"
+   ]
+  },
+  "rules_tried": 1313,
+  "generations": [
+   {
+    "generation": 0,
+    "rules_tried": 490,
+    "best_fitness": -1.351
+   },
+   {
+    "generation": 1,
+    "rules_tried": 511,
+    "new_rules": 21,
+    "best_fitness": 0.865
+   },
+   {
+    "generation": 2,
+    "rules_tried": 685,
+    "new_rules": 174,
+    "best_fitness": 2.841
+   },
+   {
+    "generation": 3,
+    "rules_tried": 838,
+    "new_rules": 153,
+    "best_fitness": 3.079
+   },
+   {
+    "generation": 4,
+    "rules_tried": 963,
+    "new_rules": 125,
+    "best_fitness": 3.878
+   },
+   {
+    "generation": 5,
+    "rules_tried": 1035,
+    "new_rules": 72,
+    "best_fitness": 3.962
+   },
+   {
+    "generation": 6,
+    "rules_tried": 1094,
+    "new_rules": 59,
+    "best_fitness": 4.704
+   },
+   {
+    "generation": 7,
+    "rules_tried": 1165,
+    "new_rules": 71,
+    "best_fitness": 5.939
+   },
+   {
+    "generation": 8,
+    "rules_tried": 1218,
+    "new_rules": 53,
+    "best_fitness": 5.939
+   },
+   {
+    "generation": 9,
+    "rules_tried": 1268,
+    "new_rules": 50,
+    "best_fitness": 5.939
+   },
+   {
+    "generation": 10,
+    "rules_tried": 1297,
+    "new_rules": 29,
+    "best_fitness": 5.939
+   },
+   {
+    "generation": 11,
+    "rules_tried": 1313,
+    "new_rules": 16,
+    "best_fitness": 5.939
+   }
+  ],
+  "top": [
+   {
+    "rule": "SELL when dist_sma200 in its bottom two fifths and ichimoku_conv_base in its top two fifths and stoch_k14 in its top fifth",
+    "search": {
+     "trades": 51,
+     "net_usd": 1496.75,
+     "mean_r": 0.2074,
+     "t": 5.939,
+     "win_pct": 96.1,
+     "max_dd": 146.5
+    },
+    "check": {
+     "trades": 2,
+     "net_usd": -217.75,
+     "mean_r": -0.6108,
+     "t": -0.707,
+     "win_pct": 50.0,
+     "max_dd": 244.5
+    },
+    "check_p": 1.0,
+    "survives_check": false
+   },
+   {
+    "rule": "SELL when ichimoku_conv_base in its top fifth and stoch_k14 in its top fifth and wk_dist_sma40 in its bottom two fifths",
+    "search": {
+     "trades": 48,
+     "net_usd": 1289.5,
+     "mean_r": 0.2011,
+     "t": 5.435,
+     "win_pct": 95.8,
+     "max_dd": 193.5
+    },
+    "check": {
+     "trades": 3,
+     "net_usd": -183.5,
+     "mean_r": -0.319,
+     "t": -0.552,
+     "win_pct": 66.7,
+     "max_dd": 244.5
+    },
+    "check_p": 0.68177,
+    "survives_check": false
+   },
+   {
+    "rule": "SELL when ichimoku_conv_base in its top two fifths and stoch_k14 in its top fifth and wk_dist_sma40 in its bottom two fifths",
+    "search": {
+     "trades": 60,
+     "net_usd": 1632.75,
+     "mean_r": 0.1916,
+     "t": 5.315,
+     "win_pct": 95.0,
+     "max_dd": 146.5
+    },
+    "check": {
+     "trades": 3,
+     "net_usd": -183.5,
+     "mean_r": -0.319,
+     "t": -0.552,
+     "win_pct": 66.7,
+     "max_dd": 244.5
+    },
+    "check_p": 0.68177,
+    "survives_check": false
+   },
+   {
+    "rule": "SELL when dist_high252 in its fifths 2-3 and ichimoku_conv_base in its top fifth and stoch_k14 in its top fifth",
+    "search": {
+     "trades": 45,
+     "net_usd": 971.0,
+     "mean_r": 0.1832,
+     "t": 4.704,
+     "win_pct": 95.6,
+     "max_dd": 91.75
+    },
+    "check": {
+     "trades": 8,
+     "net_usd": -152.75,
+     "mean_r": -0.15,
+     "t": -0.62,
+     "win_pct": 75.0,
+     "max_dd": 244.5
+    },
+    "check_p": 0.72254,
+    "survives_check": false
+   },
+   {
+    "rule": "SELL when dist_sma200 in its bottom two fifths and ichimoku_conv_base in its top fifth and stoch_k14 in its top fifth",
+    "search": {
+     "trades": 42,
+     "net_usd": 1137.75,
+     "mean_r": 0.1957,
+     "t": 4.633,
+     "win_pct": 95.2,
+     "max_dd": 193.5
+    },
+    "check": {
+     "trades": 2,
+     "net_usd": -217.75,
+     "mean_r": -0.6108,
+     "t": -0.707,
+     "win_pct": 50.0,
+     "max_dd": 244.5
+    },
+    "check_p": 1.0,
+    "survives_check": false
+   },
+   {
+    "rule": "SELL when dist_sma200 in its bottom two fifths and sma20_slope in its top two fifths and stoch_k14 in its top fifth",
+    "search": {
+     "trades": 53,
+     "net_usd": 1367.75,
+     "mean_r": 0.1794,
+     "t": 4.432,
+     "win_pct": 94.3,
+     "max_dd": 146.5
+    },
+    "check": {
+     "trades": 2,
+     "net_usd": -210.25,
+     "mean_r": -0.6038,
+     "t": -0.693,
+     "win_pct": 50.0,
+     "max_dd": 244.5
+    },
+    "check_p": 1.0,
+    "survives_check": false
+   },
+   {
+    "rule": "SELL when dist_sma200 in its fifths 2-3 and ichimoku_conv_base in its top fifth and stoch_k14 in its top fifth",
+    "search": {
+     "trades": 42,
+     "net_usd": 922.0,
+     "mean_r": 0.1795,
+     "t": 4.299,
+     "win_pct": 95.2,
+     "max_dd": 91.75
+    },
+    "check": {
+     "trades": 9,
+     "net_usd": -262.25,
+     "mean_r": -0.2291,
+     "t": -0.967,
+     "win_pct": 66.7,
+     "max_dd": 349.75
+    },
+    "check_p": 0.81918,
+    "survives_check": false
+   },
+   {
+    "rule": "SELL when dist_sma200 in its bottom two fifths and stoch_k14 in its top fifth and streak in its top fifth",
+    "search": {
+     "trades": 56,
+     "net_usd": 1646.75,
+     "mean_r": 0.1746,
+     "t": 3.962,
+     "win_pct": 92.9,
+     "max_dd": 193.5
+    },
+    "check": {
+     "trades": 3,
+     "net_usd": -163.5,
+     "mean_r": -0.3093,
+     "t": -0.531,
+     "win_pct": 66.7,
+     "max_dd": 244.5
+    },
+    "check_p": 0.67567,
+    "survives_check": false
+   },
+   {
+    "rule": "SELL when dist_sma200 in its bottom two fifths and stoch_k14 in its top fifth and wk_rsi14 in its fifths 2-3",
+    "search": {
+     "trades": 49,
+     "net_usd": 1062.25,
+     "mean_r": 0.1686,
+     "t": 3.878,
+     "win_pct": 93.9,
+     "max_dd": 106.25
+    },
+    "check": {
+     "trades": 3,
+     "net_usd": -166.0,
+     "mean_r": -0.3111,
+     "t": -0.534,
+     "win_pct": 66.7,
+     "max_dd": 244.5
+    },
+    "check_p": 0.67675,
+    "survives_check": false
+   },
+   {
+    "rule": "SELL when macd_hist in its top fifth and stoch_k14 in its top fifth and wk_dist_sma40 in its bottom two fifths",
+    "search": {
+     "trades": 82,
+     "net_usd": 2041.25,
+     "mean_r": 0.1517,
+     "t": 3.831,
+     "win_pct": 91.5,
+     "max_dd": 220.0
+    },
+    "check": {
+     "trades": 8,
+     "net_usd": -408.25,
+     "mean_r": -0.2702,
+     "t": -1.019,
+     "win_pct": 62.5,
+     "max_dd": 503.5
+    },
+    "check_p": 0.82897,
+    "survives_check": false
+   }
+  ],
+  "survivors": 0,
+  "passed": 0,
+  "lessons_worst": [
+   {
+    "indicator": "ichimoku_base_dist",
+    "tried": 46,
+    "helped": 0
+   },
+   {
+    "indicator": "ret_5",
+    "tried": 42,
+    "helped": 0
+   },
+   {
+    "indicator": "bb_pctb",
+    "tried": 159,
+    "helped": 3
+   },
+   {
+    "indicator": "bb_width",
+    "tried": 30,
+    "helped": 0
+   },
+   {
+    "indicator": "donchian_pos55",
+    "tried": 27,
+    "helped": 0
+   },
+   {
+    "indicator": "atr5_over_atr50",
+    "tried": 26,
+    "helped": 0
+   },
+   {
+    "indicator": "donchian_pos20",
+    "tried": 25,
+    "helped": 0
+   },
+   {
+    "indicator": "day_of_week",
+    "tried": 23,
+    "helped": 0
+   }
+  ],
+  "lessons_best": [
+   {
+    "indicator": "wk_dist_sma40",
+    "tried": 146,
+    "helped": 26
+   },
+   {
+    "indicator": "close_location",
+    "tried": 58,
+    "helped": 9
+   },
+   {
+    "indicator": "dist_sma200",
+    "tried": 227,
+    "helped": 36
+   },
+   {
+    "indicator": "ichimoku_conv_base",
+    "tried": 113,
+    "helped": 15
+   },
+   {
+    "indicator": "macd_hist",
+    "tried": 50,
+    "helped": 6
+   },
+   {
+    "indicator": "stoch_k14",
+    "tried": 666,
+    "helped": 82
+   },
+   {
+    "indicator": "rsi2",
+    "tried": 68,
+    "helped": 7
+   },
+   {
+    "indicator": "atr14_rel",
+    "tried": 25,
+    "helped": 2
+   }
+  ],
+  "seconds": 0.6
+ },
+ "QQQ_1w": {
+  "bars": 1263,
+  "parts": {
+   "search": [
+    "1999-11-05",
+    "2014-05-02"
+   ],
+   "check": [
+    "2014-05-09",
+    "2019-03-08"
+   ],
+   "exam": [
+    "2019-03-15",
+    "2024-01-12"
+   ]
+  },
+  "rules_tried": 1100,
+  "generations": [
+   {
+    "generation": 0,
+    "rules_tried": 448,
+    "best_fitness": 0.647
+   },
+   {
+    "generation": 1,
+    "rules_tried": 611,
+    "new_rules": 163,
+    "best_fitness": 3.789
+   },
+   {
+    "generation": 2,
+    "rules_tried": 788,
+    "new_rules": 177,
+    "best_fitness": 3.904
+   },
+   {
+    "generation": 3,
+    "rules_tried": 928,
+    "new_rules": 140,
+    "best_fitness": 3.904
+   },
+   {
+    "generation": 4,
+    "rules_tried": 1026,
+    "new_rules": 98,
+    "best_fitness": 3.904
+   },
+   {
+    "generation": 5,
+    "rules_tried": 1082,
+    "new_rules": 56,
+    "best_fitness": 3.904
+   },
+   {
+    "generation": 6,
+    "rules_tried": 1100,
+    "new_rules": 18,
+    "best_fitness": 3.904
+   }
+  ],
+  "top": [
+   {
+    "rule": "SELL when atr14_rel in its top fifth and obv_slope20 in its bottom two fifths and streak in its middle fifth",
+    "search": {
+     "trades": 21,
+     "net_usd": 2369.7,
+     "mean_r": 0.2429,
+     "t": 3.904,
+     "win_pct": 95.2,
+     "max_dd": 225.3
+    },
+    "check": {
+     "trades": 0,
+     "net_usd": 0.0,
+     "t": NaN,
+     "mean_r": NaN,
+     "win_pct": NaN,
+     "max_dd": 0.0
+    },
+    "check_p": 1.0,
+    "survives_check": false
+   },
+   {
+    "rule": "SELL when atr14_rel in its top fifth and streak in its middle fifth",
+    "search": {
+     "trades": 31,
+     "net_usd": 3305.3,
+     "mean_r": 0.2222,
+     "t": 3.789,
+     "win_pct": 93.5,
+     "max_dd": 343.4
+    },
+    "check": {
+     "trades": 0,
+     "net_usd": 0.0,
+     "t": NaN,
+     "mean_r": NaN,
+     "win_pct": NaN,
+     "max_dd": 0.0
+    },
+    "check_p": 1.0,
+    "survives_check": false
+   },
+   {
+    "rule": "SELL when atr5_over_atr50 in its top two fifths and close_location in its fifths 3-4 and rsi14 in its bottom fifth",
+    "search": {
+     "trades": 21,
+     "net_usd": 1782.7,
+     "mean_r": 0.229,
+     "t": 3.712,
+     "win_pct": 95.2,
+     "max_dd": 266.8
+    },
+    "check": {
+     "trades": 3,
+     "net_usd": 110.7,
+     "mean_r": -0.1219,
+     "t": -0.278,
+     "win_pct": 66.7,
+     "max_dd": 237.3
+    },
+    "check_p": 0.59635,
+    "survives_check": false
+   },
+   {
+    "rule": "SELL when atr14_rel in its top fifth and ret_1 in its bottom two fifths and streak in its middle fifth",
+    "search": {
+     "trades": 30,
+     "net_usd": 3219.3,
+     "mean_r": 0.2195,
+     "t": 3.625,
+     "win_pct": 93.3,
+     "max_dd": 343.4
+    },
+    "check": {
+     "trades": 0,
+     "net_usd": 0.0,
+     "t": NaN,
+     "mean_r": NaN,
+     "win_pct": NaN,
+     "max_dd": 0.0
+    },
+    "check_p": 1.0,
+    "survives_check": false
+   },
+   {
+    "rule": "SELL when atr14_rel in its top fifth and ret_1 in its bottom fifth and streak in its middle fifth",
+    "search": {
+     "trades": 27,
+     "net_usd": 2782.3,
+     "mean_r": 0.2098,
+     "t": 3.125,
+     "win_pct": 92.6,
+     "max_dd": 343.4
+    },
+    "check": {
+     "trades": 0,
+     "net_usd": 0.0,
+     "t": NaN,
+     "mean_r": NaN,
+     "win_pct": NaN,
+     "max_dd": 0.0
+    },
+    "check_p": 1.0,
+    "survives_check": false
+   },
+   {
+    "rule": "SELL when atr14_rel in its top fifth and dist_sma20 in its bottom two fifths and streak in its middle fifth",
+    "search": {
+     "trades": 27,
+     "net_usd": 2805.8,
+     "mean_r": 0.2094,
+     "t": 3.12,
+     "win_pct": 92.6,
+     "max_dd": 343.4
+    },
+    "check": {
+     "trades": 0,
+     "net_usd": 0.0,
+     "t": NaN,
+     "mean_r": NaN,
+     "win_pct": NaN,
+     "max_dd": 0.0
+    },
+    "check_p": 1.0,
+    "survives_check": false
+   },
+   {
+    "rule": "SELL when atr14_rel in its top two fifths and dist_sma20 in its bottom fifth and streak in its middle fifth",
+    "search": {
+     "trades": 27,
+     "net_usd": 2714.8,
+     "mean_r": 0.2081,
+     "t": 3.103,
+     "win_pct": 92.6,
+     "max_dd": 343.4
+    },
+    "check": {
+     "trades": 3,
+     "net_usd": -461.0,
+     "mean_r": -0.5611,
+     "t": -1.278,
+     "win_pct": 33.3,
+     "max_dd": 636.0
+    },
+    "check_p": 0.8353,
+    "survives_check": false
+   },
+   {
+    "rule": "SELL when donchian_pos55 in its bottom fifth and rsi14 in its bottom fifth and streak in its middle fifth",
+    "search": {
+     "trades": 27,
+     "net_usd": 1852.3,
+     "mean_r": 0.1995,
+     "t": 2.993,
+     "win_pct": 92.6,
+     "max_dd": 343.4
+    },
+    "check": {
+     "trades": 0,
+     "net_usd": 0.0,
+     "t": NaN,
+     "mean_r": NaN,
+     "win_pct": NaN,
+     "max_dd": 0.0
+    },
+    "check_p": 1.0,
+    "survives_check": false
+   },
+   {
+    "rule": "SELL when atr14_rel in its top fifth and stoch_k14 in its bottom two fifths and streak in its middle fifth",
+    "search": {
+     "trades": 26,
+     "net_usd": 2660.8,
+     "mean_r": 0.2054,
+     "t": 2.95,
+     "win_pct": 92.3,
+     "max_dd": 343.4
+    },
+    "check": {
+     "trades": 0,
+     "net_usd": 0.0,
+     "t": NaN,
+     "mean_r": NaN,
+     "win_pct": NaN,
+     "max_dd": 0.0
+    },
+    "check_p": 1.0,
+    "survives_check": false
+   },
+   {
+    "rule": "SELL when atr14_rel in its top fifth and macd in its bottom fifth and streak in its middle fifth",
+    "search": {
+     "trades": 26,
+     "net_usd": 2264.8,
+     "mean_r": 0.204,
+     "t": 2.933,
+     "win_pct": 92.3,
+     "max_dd": 343.4
+    },
+    "check": {
+     "trades": 0,
+     "net_usd": 0.0,
+     "t": NaN,
+     "mean_r": NaN,
+     "win_pct": NaN,
+     "max_dd": 0.0
+    },
+    "check_p": 1.0,
+    "survives_check": false
+   }
+  ],
+  "survivors": 0,
+  "passed": 0,
+  "lessons_worst": [
+   {
+    "indicator": "bb_width",
+    "tried": 35,
+    "helped": 0
+   },
+   {
+    "indicator": "di_diff",
+    "tried": 32,
+    "helped": 0
+   },
+   {
+    "indicator": "dist_sma50",
+    "tried": 31,
+    "helped": 0
+   },
+   {
+    "indicator": "rsi2",
+    "tried": 28,
+    "helped": 0
+   },
+   {
+    "indicator": "dist_high252",
+    "tried": 26,
+    "helped": 0
+   },
+   {
+    "indicator": "dist_sma200",
+    "tried": 26,
+    "helped": 0
+   },
+   {
+    "indicator": "ret_20",
+    "tried": 26,
+    "helped": 0
+   },
+   {
+    "indicator": "stoch_k5",
+    "tried": 25,
+    "helped": 0
+   }
+  ],
+  "lessons_best": [
+   {
+    "indicator": "streak",
+    "tried": 282,
+    "helped": 40
+   },
+   {
+    "indicator": "donchian_pos55",
+    "tried": 42,
+    "helped": 5
+   },
+   {
+    "indicator": "stoch_k14",
+    "tried": 80,
+    "helped": 10
+   },
+   {
+    "indicator": "ret_1",
+    "tried": 68,
+    "helped": 8
+   },
+   {
+    "indicator": "atr14_rel",
+    "tried": 210,
+    "helped": 25
+   },
+   {
+    "indicator": "ichimoku_base_dist",
+    "tried": 39,
+    "helped": 4
+   },
+   {
+    "indicator": "rsi14",
+    "tried": 210,
+    "helped": 24
+   },
+   {
+    "indicator": "dist_sma20",
+    "tried": 76,
+    "helped": 8
+   }
+  ],
+  "seconds": 0.2
+ }
+}

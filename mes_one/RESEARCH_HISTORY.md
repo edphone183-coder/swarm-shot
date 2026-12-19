@@ -463,3 +463,10 @@ Registered before running (`research/PREREGISTRATION_cycle_018.md`, commit `066b
 Walk-forward "looks like a loser" filter FAILED (SPY better, QQQ +$13,220 → −$611). A 17R circuit breaker was added to
 all paper ledgers. Correction: cycle 012's dollar drawdowns were at historical prices; in risk units the main rule's
 worst drawdown was 39R (2011–2016).
+
+## Cycle 019 — 2026-12-19 — "Find the 80% win rate"
+
+Registered (`research/PREREGISTRATION_cycle_019.md`, commit `8ebe3cc`). Report: `reports/cycle_019/REPORT.md`. The
+cycle 015 loop with a win-often shape (target a third of the stop) and a 75% win-rate requirement. 3,883 rules; on
+NQ 15m/60m and QQQ daily nothing had ≥ 75% wins and profit even in the search years; SPY daily found 95–96% win-rate
+rules (2000–2011) that lost in the check years. NO RULE FOUND.
