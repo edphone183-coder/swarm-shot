@@ -19,7 +19,8 @@ def builders():
             ("QQQ_1d", lambda: S.daily("QQQ")), ("SPY_1d", lambda: S.daily("SPY")), ("QQQ_1w", lambda: S.weekly("QQQ"))]
 
 
-def main() -> int:
+def main(shape: str = "3to1", out: Path = OUT, min_win: float | None = None) -> int:
+    OUT = out
     OUT.mkdir(parents=True, exist_ok=True)
     logf = open(OUT / "run.log", "w")
 
@@ -31,8 +32,8 @@ def main() -> int:
     for name, build in builders():
         t0 = time.time()
         s = build()
-        oc = E.outcomes(s)
-        lab = R.Lab(name, I.compute(s), oc)
+        oc = E.outcomes(s, shape=shape)
+        lab = R.Lab(name, I.compute(s), oc, min_win=min_win)
         log(f"{name}: {len(s)} bars {s.t[0]} .. {s.t[-1]}, {len(lab.indicators)} indicators")
         res = R.run(lab, log=log)
         top = []
@@ -40,13 +41,15 @@ def main() -> int:
             row = {"rule": R.describe(rule), "search": lab.evaluate(rule, 0), "check": lab.evaluate(rule, 1),
                    "check_p": round(R.p_value(rule, lab, 1), 5)}
             c = row["check"]
-            row["survives_check"] = bool(c["trades"] >= R.min_trades(name) / 3 and c["net_usd"] > 0 and row["check_p"] < 0.05 / N_CHECKS)
+            row["survives_check"] = bool(c["trades"] >= R.min_trades(name) / 3 and c["net_usd"] > 0 and row["check_p"] < 0.05 / N_CHECKS
+                                         and (min_win is None or c["win_pct"] >= min_win))
             top.append((rule, row))
         survivors = [x for x in top if x[1]["survives_check"]]
         for rule, row in survivors:                                       # exam: survivors only, once
             row["exam"] = lab.evaluate(rule, 2)
             row["exam_p"] = round(R.p_value(rule, lab, 2), 5)
-            row["passed"] = bool(row["exam"]["net_usd"] > 0 and row["exam_p"] < 0.05 / len(survivors))
+            row["passed"] = bool(row["exam"]["net_usd"] > 0 and row["exam_p"] < 0.05 / len(survivors)
+                                 and (min_win is None or row["exam"]["win_pct"] >= min_win))
         n = len(s); a, b = E.part_bounds(n)
         results[name] = {
             "bars": n, "parts": {"search": [str(s.t[0]), str(s.t[a - 1])], "check": [str(s.t[a]), str(s.t[b - 1])],

@@ -33,7 +33,7 @@ def part_bounds(n: int) -> tuple[int, int]:
     return int(n * SPLITS[0]), int(n * SPLITS[1])
 
 
-def bracket(s: Series, i: int, side: int, dist: float, cost: float = COST_USD):
+def bracket(s: Series, i: int, side: int, dist: float, cost: float = COST_USD, shape: str = "3to1"):
     """Trade decided at the close of bar i. Returns (exit_idx, exit_px, reason, net, risk) or None."""
     e = i + 1
     n = len(s)
@@ -48,7 +48,10 @@ def bracket(s: Series, i: int, side: int, dist: float, cost: float = COST_USD):
     if risk_pts <= 0:
         return None
     net_risk = risk_pts * M + cost
-    target = fill + side * math.ceil(((MIN_RR * net_risk + cost) / M) / tk) * tk
+    if shape == "win_often":          # cycle 019: target one third of the stop distance, in points
+        target = fill + side * max(tk, math.ceil((risk_pts / 3) / tk) * tk)
+    else:
+        target = fill + side * math.ceil(((MIN_RR * net_risk + cost) / M) / tk) * tk
     for j in range(e, n):
         o, h, l = s.o[j], s.h[j], s.l[j]
         if j > e and (o - stop) * side <= 0:
@@ -83,7 +86,7 @@ def stop_distances(s: Series, how: str) -> dict[int, np.ndarray]:
     raise ValueError(how)
 
 
-def outcomes(s: Series, cost: float = COST_USD, stop: str = "range") -> Outcomes:
+def outcomes(s: Series, cost: float = COST_USD, stop: str = "range", shape: str = "3to1") -> Outcomes:
     n = len(s)
     dists = stop_distances(s, stop)
     a, b = part_bounds(n)
@@ -94,7 +97,7 @@ def outcomes(s: Series, cost: float = COST_USD, stop: str = "range") -> Outcomes
         net[side] = np.full(n, np.nan)
         risk[side] = np.full(n, np.nan)
         for i in range(n):
-            r = bracket(s, i, side, dist[i], cost)
+            r = bracket(s, i, side, dist[i], cost, shape)
             if r is not None:
                 ex[side][i], net[side][i], risk[side][i] = r[0], r[3], r[4]
     part = np.where(np.arange(n) < a, 0, np.where(np.arange(n) < b, 1, 2))

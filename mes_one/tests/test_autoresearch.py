@@ -138,3 +138,15 @@ def test_stop_placements():
     assert np.allclose(E.outcomes(s).net[1], E.outcomes(s, stop="range").net[1], equal_nan=True)
     w = E.stop_distances(s, "wide")[1]
     assert np.nanmedian(w) > np.nanmedian(rng_d[1])
+
+
+def test_win_often_target_is_a_third_of_the_stop():
+    s = rand_series(n=300, seed=10)
+    d = E.usual_range(s)
+    i = 100
+    r3 = E.bracket(s, i, 1, d[i])
+    rw = E.bracket(s, i, 1, d[i], shape="win_often")
+    assert r3[4] == rw[4]                                      # same stop, same risk
+    oc = E.outcomes(s, shape="win_often")
+    w = np.nanmean(oc.net[1] > 0)
+    assert w > np.nanmean(E.outcomes(s).net[1] > 0)

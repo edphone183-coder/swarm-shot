@@ -53,8 +53,8 @@ class Memory:
 class Lab:
     """Evaluates rules for one series on one part, with caching."""
 
-    def __init__(self, name: str, feats: dict[str, np.ndarray], oc: E.Outcomes):
-        self.name, self.oc = name, oc
+    def __init__(self, name: str, feats: dict[str, np.ndarray], oc: E.Outcomes, min_win: float | None = None):
+        self.name, self.oc, self.min_win = name, oc, min_win
         n = len(next(iter(feats.values())))
         a, _ = E.part_bounds(n)
         self.indicators = sorted(feats)
@@ -88,6 +88,8 @@ class Lab:
     def fitness(self, rule: Rule) -> float:
         s = self.evaluate(rule, 0)
         if s["trades"] < min_trades(self.name) or s["net_usd"] <= 0 or not math.isfinite(s["t"]):
+            return -math.inf
+        if self.min_win is not None and s["win_pct"] < self.min_win:
             return -math.inf
         return s["t"]
 
