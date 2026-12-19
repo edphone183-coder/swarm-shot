@@ -50,8 +50,8 @@ does not exist in this data, and claiming one would be making numbers up.
 1 previous `cycle-008`; 2 new `cycle-009` (C_calm, not promoted); 3 code `mesone/daily/`,
 `mesone/pipeline/run_daily_swing.py`, `tests/test_daily_swing.py`; 4–5 registered in
 `research/PREREGISTRATION_cycle_009.md` (commit `e4ee804`); 6 QQQ daily 1999–2024, SPY daily 2000–2019,
-third-party, futures economics by fixed ratio; 7 about 3,770 new dates (2000–2014); 8 1,048 unseen-period trades
-across the four variants and two files (A and C: 1,049 with QQQ dev excluded, see tables); 9 no learner;
+third-party, futures economics by fixed ratio; 7 3,816 new dates (1999-11 to 2014-12); 8 1,756 unseen-period trades
+across the four variants and two files; 9 no learner;
 10 12 scenarios; 11–22 in the tables; 23 next-open entry throughout; 24 QQQ A loses before costs, so no fee
 level saves it; 25 not applicable; 26 no unseen result is distinguishable from no edge; 27 740 tests passed, 1
 expected failure; 28 the swing rule depends on a rising market; 29 D34, D35; 30 not eligible; 31 forward paper
