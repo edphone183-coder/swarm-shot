@@ -5,7 +5,7 @@
 
 **Main version now: `rsi2_pullback`.** Shadow versions run beside it on the same days; see the learning rule below.
 
-Updated 2026-12-19 06:39 EST. Main rule: the RSI(2) pullback rule (cycle 013: buys a dip in an uptrend, sells on the first bounce, protective stop at 1.5x the usual daily range since cycle 025; NOT 3:1), made main by the owner on 2026-12-19 after it held up on unseen real futures in cycle 022. On daily
+Updated 2026-12-19 07:34 EST. Main rule: the RSI(2) pullback rule (cycle 013: buys a dip in an uptrend, sells on the first bounce, protective stop at 1.5x the usual daily range since cycle 025; NOT 3:1), made main by the owner on 2026-12-19 after it held up on unseen real futures in cycle 022. On daily
 end-of-day futures prices from Yahoo Finance (third-party, delayed, unverified). One micro contract per
 market, $7 per round trip. Decisions counted from the close of 2026-12-21; nothing before that is counted.
 
@@ -24,6 +24,7 @@ the stop (2x ATR); the two RSI(2) versions differ only in the stop: 1.5x vs 2.0x
 | `C_calm_wide` | 0 | 0 | — | $0.00 | $0.00 |
 | `rsi2_pullback` (main) | 0 | 0 | — | $0.00 | $0.00 |
 | `rsi2_pullback_2x` | 0 | 0 | — | $0.00 | $0.00 |
+| `rsi2_pullback_meta` | 0 | 0 | — | $0.00 | $0.00 |
 
 ## RSI(2) pullback (cycle 013, not 3:1) — MAIN VERSION
 
@@ -33,6 +34,16 @@ cycle 022 (99 trades, 63.8-70% wins, profit on both markets; not statistically s
 Russell (M2K) were added on 2026-12-19 after it carried over to them in cycle 024.
 
 | Market | Trades | Wins | Win rate | Net at $7 | Net at real cost | Drawdown | Now |
+|---|---|---|---|---|---|---|---|
+
+## Learning layer shadow (cycle 030): the main rule, but skipping signals the model expects to lose
+
+Gradient boosting on seven decision-time inputs (RSI(2), trend distance, volatility regime, 5-day return, distance
+from the 20-day low, VIX, VIX stretch), refitted every January on earlier trades including the main rule's own
+closed paper trades. Walk-forward 2010–2026 it kept 61% of trades, all of the profit and half the drawdown, but
+that was the better of two models tried (a lead, not proof). It can only skip entries.
+
+| Market | Signals seen | Skipped | Trades | Wins | Net at $7 | Drawdown | Now |
 |---|---|---|---|---|---|---|---|
 
 ## Learning rule (fixed 2026-12-19, research/PREREGISTRATION_cycle_010.md)

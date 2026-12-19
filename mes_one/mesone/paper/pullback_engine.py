@@ -28,7 +28,9 @@ def new_state(market: str, symbol: str, usd_per_point: float, tick: float, start
             "trades": [], "log": []}
 
 
-def step(state: dict, hist: pd.DataFrame, use_rolls: bool = True) -> list[dict]:
+def step(state: dict, hist: pd.DataFrame, use_rolls: bool = True, entry_filter=None) -> list[dict]:
+    """entry_filter (optional, cycle 030): callable(market, hist_up_to_today, date) -> (keep, info). It can only skip an
+    entry; it never changes a stop, the contract count or a risk limit. Every signal it sees is logged in state["signals"]."""
     events = []
     last = state["last_processed_date"]
     todo = hist[hist["date"] > last] if last else hist[hist["date"] >= state["start_date"]]
@@ -44,7 +46,7 @@ def step(state: dict, hist: pd.DataFrame, use_rolls: bool = True) -> list[dict]:
         if state["pending_entry"] is not None:
             pe = state["pending_entry"]; state["pending_entry"] = None
             fill = float(row.o)
-            stop = math.floor((fill - state.get("stop_ranges", STOP_RANGES) * pe["usual_range"]) / tick) * tick
+            stop = round(math.floor((fill - state.get("stop_ranges", STOP_RANGES) * pe["usual_range"]) / tick) * tick, 10)
             pos = state["position"] = {"decided": pe["decided"], "entry_date": d, "entry": fill, "stop": stop,
                                        "risk_usd": round((fill - stop) * M + COST_USD, 2), "journal": pe.get("journal")}
             entered_today = True
@@ -74,6 +76,8 @@ def step(state: dict, hist: pd.DataFrame, use_rolls: bool = True) -> list[dict]:
             if (bool(f["entry"].iat[-1]) and not blocked and cap is not None
                     and state.get("stop_ranges", STOP_RANGES) * float(lr.usual_range) * M + COST_USD > cap):
                 ev["actions"].append(f"skip: risk above the ${cap:.0f} cap")
+            elif bool(f["entry"].iat[-1]) and not blocked and entry_filter is not None and not _ask(state, entry_filter, upto, d, ev):
+                pass
             elif bool(f["entry"].iat[-1]) and not blocked:
                 state["pending_entry"] = {"decided": d, "usual_range": float(lr.usual_range), "journal": {
                     "rsi2": round(float(lr.rsi2), 2), "above_trend_pct": round(float(lr.close / lr.trend_avg - 1) * 100, 3)}}
@@ -81,3 +85,11 @@ def step(state: dict, hist: pd.DataFrame, use_rolls: bool = True) -> list[dict]:
         state["log"].append(ev); events.append(ev)
         state["last_processed_date"] = d
     return events
+
+
+def _ask(state: dict, entry_filter, upto: pd.DataFrame, d: str, ev: dict) -> bool:
+    keep, info = entry_filter(state["market"], upto, d)
+    state.setdefault("signals", []).append({"decided": d, "kept": bool(keep), **info})
+    if not keep:
+        ev["actions"].append("skip: learning layer " + info.get("why", ""))
+    return bool(keep)

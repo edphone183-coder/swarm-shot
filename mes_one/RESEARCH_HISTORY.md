@@ -540,3 +540,10 @@ Registered (`research/PREREGISTRATION_cycle_028.md`, `_029.md`, commit `9308c66`
 `reports/cycle_029/`. 24 one-minute RSI(2) versions on NQ: all lost after costs in the search years (best gross
 $0.73 a trade vs $2.88 cost): NO VERSION. $1,000 a month at about 21 trades a day, 55 real months 2021–2025: 0 months
 ended above $1,000; blown in 78% (at $2.88) and 100% (at $7) of months; median end $93.
+
+## Cycle 030 — 2026-12-19 — Learning layer on paper
+
+Registered (`research/PREREGISTRATION_cycle_030.md`, commit `fc5c72f`). Report: `reports/cycle_030/REPORT.md`. The
+gradient-boosting layer runs as paper shadow `rsi2_pullback_meta` on four markets, refitted each January on history
+plus the main rule's own closed paper trades; it can only skip entries and fails closed. Reproduces cycle 027
+exactly; sensitive to tiny feature changes (six-decimal rounding moved 4.5R).

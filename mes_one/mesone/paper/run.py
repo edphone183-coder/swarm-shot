@@ -16,7 +16,7 @@ from mesone.daily.swing import PAPER_VARIANTS as VARIANTS
 from mesone.paper.engine import RULE, new_state, step, summary
 from mesone.paper.fetch import ET, fetch_daily
 from mesone.paper.learn import load_main, review
-from mesone.paper import pullback_engine as rsi2
+from mesone.paper import meta, pullback_engine as rsi2
 
 ROOT = Path(__file__).resolve().parents[2]
 DIR = ROOT / "paper"
@@ -31,13 +31,15 @@ REAL_COST = {"MNQ": 1.88 + 2 * 0.50, "MES": 1.88 + 2 * 1.25, "MYM": 1.88 + 2 * 0
 START_DATE = "2026-12-21"          # first close at which a paper decision may be made; fixed, never moved
 # RSI(2) stop: 1.5x the usual daily range since 2026-12-19 (owner's choice after cycle 025; better than 2.0x in 5 of
 # 6 comparisons). A 2.0x copy runs as a shadow on MNQ/MES so the monthly learning rule can switch back on paper evidence.
-RSI2_VERSIONS = {"rsi2_pullback": 1.5, "rsi2_pullback_2x": 2.0}
+RSI2_VERSIONS = {"rsi2_pullback": 1.5, "rsi2_pullback_2x": 2.0, "rsi2_pullback_meta": 1.5}
+META = "rsi2_pullback_meta"          # main rule + cycle 027/030 learning layer (it can only skip entries)
 
 
 def rsi2_state(m: str, sym: str, usd: float, tick: float, name: str) -> dict:
     st = rsi2.new_state(m, sym, usd, tick, START_DATE, stop_ranges=RSI2_VERSIONS[name])
     st["variant"] = name
-    st["rule"] = f"cycle 013 RSI(2) pullback (Connors & Alvarez 2008) + {RSI2_VERSIONS[name]}x-range protective stop, one contract"
+    st["rule"] = (f"cycle 013 RSI(2) pullback (Connors & Alvarez 2008) + {RSI2_VERSIONS[name]}x-range protective stop, one contract"
+                  + (" + learning layer that may skip entries (cycle 030)" if name == META else ""))
     return st
 
 
@@ -53,6 +55,12 @@ def main() -> int:
     DIR.mkdir(exist_ok=True)
     lines = []
     failed = False
+    try:                                   # VIX for the learning layer; without it the layer's ledgers wait (fail closed)
+        vix = fetch_daily("^VIX", 0.01, drop_bad=True).set_index("date")["c"]
+        flt = meta.make_filter(DIR, vix)
+    except Exception as e:
+        vix = flt = None
+        lines.append(f"VIX: no data today ({e}); learning-layer ledgers unchanged")
     for m, (sym, usd, tick) in MARKETS.items():
         try:
             hist = fetch_daily(sym, tick)
@@ -72,10 +80,14 @@ def main() -> int:
                     lines.append(f"{m}: no new completed day")
         # cycle 013 RSI(2) pullback: main version since the owner's choice of 2026-12-19; 2.0x-stop copy as a shadow
         for name in RSI2_VERSIONS:
+            if name == META and flt is None:
+                continue
             path = ledger_path(m, name)
             state = json.loads(path.read_text()) if path.exists() else rsi2_state(m, sym, usd, tick, name)
             is_main = load_main(DIR)["main"] == name
-            ev = rsi2.step(state, hist)
+            ev = rsi2.step(state, hist, entry_filter=flt if name == META else None)
+            if name == rsi2.NAME and vix is not None:
+                meta.record_paper_rows(DIR, m, state, hist, vix)
             for e in ev:
                 if is_main:
                     lines.append(f"{m} {e['date']}: " + ("; ".join(e["actions"]) or "no action") + f" (close {e['c']})")
@@ -89,12 +101,17 @@ def main() -> int:
             failed = True
             lines.append(f"{m}: no data today ({e}); ledger unchanged")
             continue
-        path = ledger_path(m, rsi2.NAME)
-        state = json.loads(path.read_text()) if path.exists() else rsi2_state(m, sym, usd, tick, rsi2.NAME)
-        for e in rsi2.step(state, hist):
-            if e["actions"]:
-                lines.append(f"{m} {e['date']} [RSI(2), added market]: " + "; ".join(e["actions"]) + f" (close {e['c']})")
-        path.write_text(json.dumps(state, indent=1))
+        for name in (rsi2.NAME, META):
+            if name == META and flt is None:
+                continue
+            path = ledger_path(m, name)
+            state = json.loads(path.read_text()) if path.exists() else rsi2_state(m, sym, usd, tick, name)
+            for e in rsi2.step(state, hist, entry_filter=flt if name == META else None):
+                if e["actions"] and name == rsi2.NAME:
+                    lines.append(f"{m} {e['date']} [RSI(2), added market]: " + "; ".join(e["actions"]) + f" (close {e['c']})")
+            if name == rsi2.NAME and vix is not None:
+                meta.record_paper_rows(DIR, m, state, hist, vix)
+            path.write_text(json.dumps(state, indent=1))
     if not failed:
         note = review(DIR, MARKETS, tuple(VARIANTS) + tuple(RSI2_VERSIONS))
         if note:
@@ -162,6 +179,19 @@ def write_status() -> None:
         now_txt = now_text(s)
         real = s["net_usd"] + s["trades"] * (7.0 - REAL_COST[m])
         out.append(f"| {m} | {s['trades']} | {s['wins']} | {wr} | ${s['net_usd']:,.2f} | ${real:,.2f} | ${s['max_drawdown_usd']:,.2f} | {now_txt} |")
+    out += ["", "## Learning layer shadow (cycle 030): the main rule, but skipping signals the model expects to lose", "",
+            "Gradient boosting on seven decision-time inputs (RSI(2), trend distance, volatility regime, 5-day return, distance",
+            "from the 20-day low, VIX, VIX stretch), refitted every January on earlier trades including the main rule's own",
+            "closed paper trades. Walk-forward 2010–2026 it kept 61% of trades, all of the profit and half the drawdown, but",
+            "that was the better of two models tried (a lead, not proof). It can only skip entries.", "",
+            "| Market | Signals seen | Skipped | Trades | Wins | Net at $7 | Drawdown | Now |", "|---|---|---|---|---|---|---|---|"]
+    for m in list(MARKETS) + list(EXTRA_MARKETS):
+        p = ledger_path(m, META)
+        if not p.exists():
+            continue
+        st = json.loads(p.read_text()); s = summary(st); sig = st.get("signals", [])
+        out.append(f"| {m} | {len(sig)} | {sum(not x['kept'] for x in sig)} | {s['trades']} | {s['wins']} | ${s['net_usd']:,.2f} | "
+                   f"${s['max_drawdown_usd']:,.2f} | {now_text(s)} |")
     hist = load_main(DIR)["history"]
     out += ["", "## Learning rule (fixed 2026-12-19, research/PREREGISTRATION_cycle_010.md)", "",
             "Once a month the versions are compared on paper trades only (both markets pooled). The main version is",
