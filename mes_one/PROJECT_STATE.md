@@ -42,6 +42,11 @@ None.
 
 ## Experimental challengers
 
+**Cost reference (2026-12-19):** NinjaTrader publishes about $1.88 per round trip in fees for a micro contract on
+its free plan (commission $0.39, exchange/NFA $0.36, clearing $0.19 per side; its pricing blog, Aug 2026; not
+verified against the owner's account). With one tick of slippage each way that is about $2.88 on MNQ and $4.38 on
+MES. The project's official cost stays $7; the paper status shows both.
+
 **Paper trading (cycle 010):** the 3:1 swing rule with the turbulent-market filter is tracked forward on daily
 end-of-day prices for MNQ and MES from the close of 2026-12-21 (`paper/STATUS.md`, `paper/ledger_*.json`,
 `python -m mesone.paper.run`, run each weekday after the close by a scheduled task). Simulation only. Shadow versions A, B and D run on the same days;

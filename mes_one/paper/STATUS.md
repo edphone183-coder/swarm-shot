@@ -5,14 +5,14 @@
 
 **Main version now: `C_calm`.** Shadow versions run beside it on the same days; see the learning rule below.
 
-Updated 2026-12-19 01:52 EST. Rule: the 3:1 swing rule with the turbulent-market filter (cycle 009 `C_calm`), on daily
+Updated 2026-12-19 02:10 EST. Rule: the 3:1 swing rule with the turbulent-market filter (cycle 009 `C_calm`), on daily
 end-of-day futures prices from Yahoo Finance (third-party, delayed, unverified). One micro contract per
 market, $7 per round trip. Decisions counted from the close of 2026-12-21; nothing before that is counted.
 
-| Market | Days | Trades | Wins | Win rate | Net | Worst trade | Drawdown | Now |
-|---|---|---|---|---|---|---|---|---|
-| MNQ | 0 | 0 | 0 | — | $0.00 | — | $0.00 | flat |
-| MES | 0 | 0 | 0 | — | $0.00 | — | $0.00 | flat |
+| Market | Days | Trades | Wins | Win rate | Net at $7 | Net at real cost | Worst trade | Drawdown | Now |
+|---|---|---|---|---|---|---|---|---|---|
+| MNQ | 0 | 0 | 0 | — | $0.00 | $0.00 ($2.88) | — | $0.00 | flat |
+| MES | 0 | 0 | 0 | — | $0.00 | $0.00 ($4.38) | — | $0.00 | flat |
 
 ## Shadow versions (same days, same fees, same rule apart from the entry filter)
 

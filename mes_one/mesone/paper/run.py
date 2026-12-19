@@ -20,6 +20,10 @@ from mesone.paper.learn import load_main, review
 ROOT = Path(__file__).resolve().parents[2]
 DIR = ROOT / "paper"
 MARKETS = {"MNQ": ("NQ=F", 2.0, 0.25), "MES": ("ES=F", 5.0, 0.25)}
+# Realistic cost per round trip, for reporting beside the official $7: NinjaTrader free-plan fees for a micro
+# contract ($1.88: commission, exchange/NFA and clearing, from its published schedule, Aug 2026, unverified)
+# plus one tick of slippage on entry and on exit. The trading rule itself still plans with $7.
+REAL_COST = {"MNQ": 1.88 + 2 * 0.50, "MES": 1.88 + 2 * 1.25}
 START_DATE = "2026-12-21"          # first close at which a paper decision may be made; fixed, never moved
 
 
@@ -66,7 +70,7 @@ def write_status() -> None:
            f"Updated {now}. Rule: the 3:1 swing rule with the turbulent-market filter (cycle 009 `C_calm`), on daily",
            "end-of-day futures prices from Yahoo Finance (third-party, delayed, unverified). One micro contract per",
            f"market, $7 per round trip. Decisions counted from the close of {START_DATE}; nothing before that is counted.", "",
-           "| Market | Days | Trades | Wins | Win rate | Net | Worst trade | Drawdown | Now |", "|---|---|---|---|---|---|---|---|---|"]
+           "| Market | Days | Trades | Wins | Win rate | Net at $7 | Net at real cost | Worst trade | Drawdown | Now |", "|---|---|---|---|---|---|---|---|---|---|"]
     main = load_main(DIR)["main"]
     out.insert(5, f"**Main version now: `{main}`.** Shadow versions run beside it on the same days; see the learning rule below.\n")
     for m in MARKETS:
@@ -78,7 +82,8 @@ def write_status() -> None:
                    f"target {s['open_position']['target']}") if s["open_position"] else (
                    "buying at next open" if s["pending_entry"] else "flat")
         wr = f"{s['win_rate']:.1%}" if s["win_rate"] is not None else "—"
-        out.append(f"| {m} | {s['days_processed']} | {s['trades']} | {s['wins']} | {wr} | ${s['net_usd']:,.2f} | "
+        real = s["net_usd"] + s["trades"] * (7.0 - REAL_COST[m])
+        out.append(f"| {m} | {s['days_processed']} | {s['trades']} | {s['wins']} | {wr} | ${s['net_usd']:,.2f} | ${real:,.2f} (${REAL_COST[m]:.2f}) | "
                    f"{'$%.2f' % s['worst_trade_usd'] if s['worst_trade_usd'] is not None else '—'} | ${s['max_drawdown_usd']:,.2f} | {now_txt} |")
     out += ["", "## Shadow versions (same days, same fees, same rule apart from the entry filter)", "",
             "| Version | Trades | Wins | Win rate | Net | Drawdown |", "|---|---|---|---|---|---|"]
