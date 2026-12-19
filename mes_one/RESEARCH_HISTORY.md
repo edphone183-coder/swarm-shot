@@ -477,3 +477,14 @@ Registered (`research/PREREGISTRATION_cycle_020.md`, commit `d3aaec9`). Report: 
 rule ensemble (28 rules positive in every era on both markets) FAILED (QQQ −$4,968 on later years). Walk-forward
 gradient boosting on 35 indicators + 28 patterns, refitted yearly from 2008, made money on both markets out of sample
 (QQQ +$824, SPY +$5,658) but FAILED the p < 0.025 bar (0.23, 0.18). Lead only.
+
+## Cycle 021 — 2026-12-19 — Capital, sizing and risk reality for $10,000
+
+Registered (`research/PREREGISTRATION_cycle_021.md`, commit `5dd4158`). Report: `reports/cycle_021/REPORT.md`.
+Whole-contract account simulator with margin cap and a $5,000 out-of-business line; champion scorecard; historical
+replay; 1,000,000-path block-bootstrap Monte Carlo per budget and stress scenario; capital table. Findings: at
+0.5–2% risk a $10,000 account rejects every C_calm trade; at 10% the real order goes out of business; P(month-12
+profit ≥ $30k) ≤ 1.7% in every scenario; about 81 MNQ contracts would be needed at demonstrated returns. New unseen
+check on real ES/NQ futures 2025-07 to 2026-12: C_calm lost on both (−4.8R, −12.3R). No rule or limit changed.
+Also written: `research/LIBRARY.md` (sources and what was and was not accessed) and `research/ROADMAP.md`
+(directive status and backlog).

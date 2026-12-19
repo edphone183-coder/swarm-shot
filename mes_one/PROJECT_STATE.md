@@ -1,6 +1,6 @@
 # PROJECT STATE — MES One
 
-Last updated: 2026-12-19, cycle 011 (ICT patterns tested; paper trading running).
+Last updated: 2026-12-19, cycle 021 (capital and sizing study; see reports/cycle_021/REPORT.md). Main paper rule C_calm lost on real futures 2025-07 to 2026-12; a $10,000 account cannot take its trades at 0.5–2% risk.
 
 ## Current project status
 

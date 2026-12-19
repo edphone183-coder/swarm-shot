@@ -130,3 +130,15 @@ Changes to the ranking above:
 | Latency and slippage vs HFT | Decides once a day on daily bars, so milliseconds do not matter; $7 per round trip includes slippage | Gap slippage at the open is real and modelled; fast intraday rules all failed after costs |
 | Liquidity traps, flash crashes, stop hunts | Only liquid index micros; nothing held into roll weeks; fills at the stop or worse, never better | Overnight and news gaps remain |
 | Regulation, accountability | Never connected to a broker; no orders; nothing like spoofing is possible | Any live use needs the owner's own decision and broker rules |
+
+## Cycle 021 update (2026-12-19): capital and the newest unseen data
+
+1. **The main paper rule C_calm lost on real futures, 2025-07-18 to 2026-12-18** (never used to choose it):
+   MES 31 trades, 22.6% wins, −4.8R (−$2,366); MNQ 33 trades, 18.2% wins, −12.3R (−$9,950). Not enough trades to
+   reject it (about 6% chance at a 30% true win rate), but it is the newest evidence and it is negative.
+2. **A $10,000 account cannot trade it at sane risk.** One contract risks about $371 (MES) or $782 (MNQ) today;
+   at 0.5–2% per trade every trade is rejected; at 10% the real trade order fell below $5,000 within a dozen trades.
+3. **Profit is concentrated.** All years: MNQ's net turns negative without its 10 best trades, MES's without its
+   5 best; MES 2015-on is +$20 without its best 3 months.
+4. **$30,000 a month is not supported:** at most 1.7% of a million resampled paths, even at a reckless 25% risk.
+   Demonstrated MNQ profit (2015 on) is about $4,445 per contract per year. See `reports/cycle_021/REPORT.md`.
