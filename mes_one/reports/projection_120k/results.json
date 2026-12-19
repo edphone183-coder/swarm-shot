@@ -1,0 +1,92 @@
+{
+ "label": "RESAMPLED REAL TRADES - NOT NEW MARKET EVIDENCE",
+ "main_rule": {
+  "real_trades": 725,
+  "mean_r": 0.0914,
+  "mean_usd_today": 58.9,
+  "risk_today_per_contract": {
+   "M2K": 375.25,
+   "MES": 571.38,
+   "MNQ": 1154.0,
+   "MYM": 418.5
+  },
+  "trades_per_year": 37.7,
+  "years_for_120k": 3182.0
+ },
+ "A_1000_with_2pct_limit": {
+  "paths": 2000,
+  "pct_out": 0.0,
+  "median_trades_until_out": null,
+  "ending_balance_percentiles": {
+   "p5": 1000.0,
+   "p25": 1000.0,
+   "p50": 1000.0,
+   "p75": 1000.0,
+   "p95": 1000.0
+  },
+  "pct_end_above_1000": 0.0,
+  "avg_profit_per_trade": 0.0,
+  "median_trades_taken": 0,
+  "max_trades_taken": 0
+ },
+ "B_1000_one_contract_no_limit": {
+  "paths": 2000,
+  "pct_out": 74.7,
+  "median_trades_until_out": 5,
+  "ending_balance_percentiles": {
+   "p5": -783.0,
+   "p25": -345.0,
+   "p50": -133.0,
+   "p75": 6374765.0,
+   "p95": 7236927.0
+  },
+  "pct_end_above_1000": 25.4,
+  "avg_profit_per_trade": 14.8
+ },
+ "C_enough_capital_one_contract": {
+  "paths": 2000,
+  "pct_out": 0.0,
+  "median_trades_until_out": null,
+  "ending_balance_percentiles": {
+   "p5": 6562166.0,
+   "p25": 6834632.0,
+   "p50": 7007255.0,
+   "p75": 7195412.0,
+   "p95": 7442280.0
+  },
+  "pct_end_above_1000": 100.0,
+  "avg_profit_per_trade": 58.41
+ },
+ "C_with_costs_doubled": {
+  "paths": 2000,
+  "pct_out": 0.0,
+  "median_trades_until_out": null,
+  "ending_balance_percentiles": {
+   "p5": 5723383.0,
+   "p25": 5984980.0,
+   "p50": 6173759.0,
+   "p75": 6356759.0,
+   "p95": 6597462.0
+  },
+  "pct_end_above_1000": 100.0,
+  "avg_profit_per_trade": 51.41
+ },
+ "D_20_a_day_1000": {
+  "real_trades": 55081,
+  "trades_per_day": 20.9,
+  "days_for_120k": 5732.0,
+  "mean_usd_after_cost": -2.66,
+  "paths": 2000,
+  "pct_out": 100.0,
+  "median_trades_until_out": 317,
+  "ending_balance_percentiles": {
+   "p5": 48.0,
+   "p25": 77.0,
+   "p50": 89.0,
+   "p75": 96.0,
+   "p95": 99.0
+  },
+  "pct_end_above_1000": 0.0,
+  "avg_profit_per_trade": -0.01
+ }
+}

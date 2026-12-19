@@ -567,3 +567,9 @@ Registered (`research/PREREGISTRATION_cycle_033.md`). The owner left the cap dec
 stays uncapped (cycle 032's mark was not met); the 2-position cap runs as paper shadow `rsi2_pullback_cap2` on the four
 markets, stepped jointly day by day, judged by the monthly learning rule. Daily run checked end to end offline
 (idempotent on a second run).
+
+## Cycle 034 — 2026-12-19 — Standing 120k-trade projection from $1,000
+
+Registered (`research/PREREGISTRATION_cycle_034.md`). Report: `reports/projection_120k/REPORT.md` (rerunnable). $1,000
+with the 2% limit: 0 trades. $1,000 with 1 contract and no limit: 74.7% wiped out (median 5 trades). Enough capital:
+about +$7.0M over 120,000 trades, which take about 3,200 years. 20-a-day rule: 100% wiped out, median 317 trades.
