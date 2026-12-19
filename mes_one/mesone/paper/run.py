@@ -183,6 +183,10 @@ def write_status() -> None:
         real = s["net_usd"] + s["trades"] * (7.0 - REAL_COST[m])
         out.append(f"| {m} | {s['days_processed']} | {s['trades']} | {s['wins']} | {wr} | ${s['net_usd']:,.2f} | ${real:,.2f} (${REAL_COST[m]:.2f}) | "
                    f"{'$%.2f' % s['worst_trade_usd'] if s['worst_trade_usd'] is not None else '—'} | ${s['max_drawdown_usd']:,.2f} | {s['drawdown_r']:.1f}R | {now_txt} |")
+    named = {m: json.loads(ledger_path(m, main).read_text()) for m in list(MARKETS) + list(EXTRA_MARKETS) if ledger_path(m, main).exists()}
+    if named:
+        from mesone.paper.risk_desk import lines as desk_lines
+        out += [""] + desk_lines(named)
     out += ["", "## All versions on MNQ + MES (same days, same fees; the 3:1 versions differ in the entry filter, C_calm_wide in",
             "the stop (2x ATR); the two RSI(2) versions differ only in the stop: 1.5x vs 2.0x the usual daily range)", "",
             "| Version | Trades | Wins | Win rate | Net | Drawdown |", "|---|---|---|---|---|---|"]
@@ -237,8 +241,8 @@ def write_status() -> None:
                                                for h in hist) if hist else "none.")]
     out += ["", "Every decision and fill is in the `ledger_<market>*.json` files (append-only logs; `ledger_<market>.json` is",
             "C_calm's). Expect flat spells: both rules buy only in uptrends and stay out of contract-roll weeks. One micro",
-            "contract risks several hundred dollars per trade at current prices (RSI(2): about $760 MES, $1,500 MNQ),",
-            "more than 2% of a $10,000 account.",
+            "contract risks several hundred dollars per trade at current prices (RSI(2) with the 1.5x stop, median of the last",
+            "two years: about $375 M2K, $419 MYM, $571 MES, $1,154 MNQ), more than 2% of a $10,000 account.",
             "", "Circuit breaker (research/PREREGISTRATION_cycle_018.md): a version stops taking new entries in a market once its",
             "drawdown there reaches 17 times the risk of one trade (its worst since 2015). Only the owner can lift it."]
     (DIR / "STATUS.md").write_text("\n".join(out) + "\n")

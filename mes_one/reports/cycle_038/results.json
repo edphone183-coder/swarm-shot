@@ -1,0 +1,55 @@
+{
+ "trades": 725,
+ "brains": {
+  "v1": {
+   "tested": 572,
+   "kept": 348,
+   "skipped": 224,
+   "kept_sum_r": 47.91,
+   "kept_mean_r": 0.1377,
+   "kept_win_pct": 64.4,
+   "kept_max_dd_r": 9.16,
+   "skipped_sum_r": -2.2,
+   "p_kept_better": 0.0235,
+   "kept_losing_years": 7,
+   "years": 17,
+   "all_sum_r": 45.71,
+   "all_max_dd_r": 20.48
+  },
+  "B1_ensemble": {
+   "tested": 572,
+   "kept": 397,
+   "skipped": 175,
+   "kept_sum_r": 45.48,
+   "kept_mean_r": 0.1146,
+   "kept_win_pct": 63.0,
+   "kept_max_dd_r": 11.0,
+   "skipped_sum_r": 0.23,
+   "p_kept_better": 0.0787,
+   "kept_losing_years": 6,
+   "years": 17,
+   "all_sum_r": 45.71,
+   "all_max_dd_r": 20.48,
+   "holm_p": 0.1574,
+   "verdict": "NOT BETTER"
+  },
+  "B2_more_context": {
+   "tested": 572,
+   "kept": 346,
+   "skipped": 226,
+   "kept_sum_r": 41.17,
+   "kept_mean_r": 0.119,
+   "kept_win_pct": 63.0,
+   "kept_max_dd_r": 8.14,
+   "skipped_sum_r": 4.54,
+   "p_kept_better": 0.0918,
+   "kept_losing_years": 6,
+   "years": 17,
+   "all_sum_r": 45.71,
+   "all_max_dd_r": 20.48,
+   "holm_p": 0.1574,
+   "verdict": "NOT BETTER"
+  }
+ },
+ "added_to_paper": null
+}

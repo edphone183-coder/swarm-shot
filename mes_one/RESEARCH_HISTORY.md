@@ -594,3 +594,9 @@ a post-hoc lead, checked in cycle 037 on 5-year and 2-year notes. Nothing change
 
 Registered (`research/PREREGISTRATION_cycle_037.md`). Report: `reports/cycle_037/REPORT.md`. NOT CONFIRMED: ZF +0.119R
 (p 0.03) but ZT −0.093R; pooled +0.010R (p 0.42). Nothing added to paper; the main rule stays on the four stock indexes.
+
+## Cycle 038 — 2026-12-19 — Brain v2 challengers and a risk desk
+
+Registered (`research/PREREGISTRATION_cycle_038.md`). Report: `reports/cycle_038/REPORT.md`. Both challengers NOT
+BETTER than the v1 learning layer (+47.9R kept, drawdown 9.2R): ensemble +45.5R / 11.0R; more context +41.2R / 8.1R;
+Holm p 0.16 each. Risk desk added to the daily STATUS (read-only).
