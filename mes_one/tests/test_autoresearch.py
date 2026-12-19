@@ -150,3 +150,18 @@ def test_win_often_target_is_a_third_of_the_stop():
     oc = E.outcomes(s, shape="win_often")
     w = np.nanmean(oc.net[1] > 0)
     assert w > np.nanmean(E.outcomes(s).net[1] > 0)
+
+
+def test_walkforward_predictions_ignore_the_future():
+    from mesone.autoresearch import generalize as G
+    s = rand_series(n=2600, seed=12)
+    s.t = pd.bdate_range("2003-01-01", periods=2600).to_numpy("datetime64[D]")
+    full = G.walkforward([G.Market(s)])["T_1d"]
+    k = 2000
+    c = cut(s, k)
+    part = G.walkforward([G.Market(c)])["T_1d"]
+    yk = pd.DatetimeIndex(s.t[:k]).year
+    keep = yk < yk[-1]                       # whole years before the cut are predicted identically
+    for side in (1, -1):
+        np.testing.assert_allclose(full[side][:k][keep], part[side][keep], equal_nan=True)
+    assert np.isfinite(full[1]).sum() > 100
