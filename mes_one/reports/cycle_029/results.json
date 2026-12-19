@@ -1,0 +1,42 @@
+{
+ "rule": [
+  10,
+  5,
+  1.5,
+  false
+ ],
+ "margin_assumed_per_contract": 100.0,
+ "months": {
+  "realistic_2.88": {
+   "months": 55,
+   "trades_per_day": 14.93,
+   "win_pct": 56.8,
+   "median_end": 92.94,
+   "p10_end": 65.09,
+   "p90_end": 635.81,
+   "best_end": 973.48,
+   "worst_end": -87.04,
+   "pct_months_above_1000": 0.0,
+   "pct_months_blown": 78.2,
+   "avg_day": -53.99,
+   "worst_day": -903.52,
+   "best_day": 411.0
+  },
+  "official_7": {
+   "months": 55,
+   "trades_per_day": 6.6,
+   "win_pct": 48.0,
+   "median_end": 86.5,
+   "p10_end": 62.8,
+   "p90_end": 97.0,
+   "best_end": 99.0,
+   "worst_end": 43.5,
+   "pct_months_above_1000": 0.0,
+   "pct_months_blown": 100.0,
+   "avg_day": -130.87,
+   "worst_day": -647.5,
+   "best_day": 309.5
+  }
+ },
+ "daily_main_rule_with_1000": "cannot trade: one micro contract's overnight margin (placeholder $2,500 MES) exceeds $1,000, and the median risk per contract ($493-$1,513 at 2.0x, cycle 025) is half or more of the account"
+}

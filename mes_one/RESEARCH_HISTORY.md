@@ -533,3 +533,10 @@ Registered (`research/PREREGISTRATION_cycle_027.md`, commit `78afd24`). Report: 
 Walk-forward 2010–2026, 572 RSI(2) trades on four markets. Registered logistic model: NO HELP (skipped the best
 trades). Secondary gradient boosting: kept 348 trades with all the profit (+47.9R vs +45.7R), drawdown 9.2R vs 20.5R,
 p 0.024. Lead only (best of two tries); to be tested forward on paper.
+
+## Cycles 028–029 — 2026-12-19 — 20 trades a day, and a month with $1,000
+
+Registered (`research/PREREGISTRATION_cycle_028.md`, `_029.md`, commit `9308c66`). Reports: `reports/cycle_028/`,
+`reports/cycle_029/`. 24 one-minute RSI(2) versions on NQ: all lost after costs in the search years (best gross
+$0.73 a trade vs $2.88 cost): NO VERSION. $1,000 a month at about 21 trades a day, 55 real months 2021–2025: 0 months
+ended above $1,000; blown in 78% (at $2.88) and 100% (at $7) of months; median end $93.

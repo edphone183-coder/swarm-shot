@@ -1,0 +1,61 @@
+rsi10_exit5_stop1.5x {'trades': 31278, 'trades_per_day': 20.89, 'win_pct_gross': 60.7, 'gross_per_trade_usd': 0.3, 'realistic_2.88': -80665.14, 'official_7': -209530.5}
+rsi10_exit5_stop1.5x_daily_trend {'trades': 16449, 'trades_per_day': 10.99, 'win_pct_gross': 61.3, 'gross_per_trade_usd': 0.36, 'realistic_2.88': -41434.62, 'official_7': -109204.5}
+rsi10_exit5_stop3.0x {'trades': 26464, 'trades_per_day': 17.68, 'win_pct_gross': 63.7, 'gross_per_trade_usd': 0.42, 'realistic_2.88': -65172.82, 'official_7': -174204.5}
+rsi10_exit5_stop3.0x_daily_trend {'trades': 13799, 'trades_per_day': 9.22, 'win_pct_gross': 65.0, 'gross_per_trade_usd': 0.49, 'realistic_2.88': -33033.62, 'official_7': -89885.5}
+rsi10_exit10_stop1.5x {'trades': 30167, 'trades_per_day': 20.15, 'win_pct_gross': 57.1, 'gross_per_trade_usd': 0.32, 'realistic_2.88': -77279.46, 'official_7': -201567.5}
+rsi10_exit10_stop1.5x_daily_trend {'trades': 15920, 'trades_per_day': 10.63, 'win_pct_gross': 57.4, 'gross_per_trade_usd': 0.36, 'realistic_2.88': -40056.1, 'official_7': -105646.5}
+rsi10_exit10_stop3.0x {'trades': 24517, 'trades_per_day': 16.38, 'win_pct_gross': 65.1, 'gross_per_trade_usd': 0.51, 'realistic_2.88': -58095.46, 'official_7': -159105.5}
+rsi10_exit10_stop3.0x_daily_trend {'trades': 12868, 'trades_per_day': 8.6, 'win_pct_gross': 66.4, 'gross_per_trade_usd': 0.55, 'realistic_2.88': -29920.84, 'official_7': -82937.0}
+rsi10_exit20_stop1.5x {'trades': 31625, 'trades_per_day': 21.13, 'win_pct_gross': 54.3, 'gross_per_trade_usd': 0.22, 'realistic_2.88': -84053.0, 'official_7': -214348.0}
+rsi10_exit20_stop1.5x_daily_trend {'trades': 16682, 'trades_per_day': 11.14, 'win_pct_gross': 54.3, 'gross_per_trade_usd': 0.33, 'realistic_2.88': -42587.66, 'official_7': -111317.5}
+rsi10_exit20_stop3.0x {'trades': 26017, 'trades_per_day': 17.38, 'win_pct_gross': 66.4, 'gross_per_trade_usd': 0.32, 'realistic_2.88': -66618.96, 'official_7': -173809.0}
+rsi10_exit20_stop3.0x_daily_trend {'trades': 13748, 'trades_per_day': 9.18, 'win_pct_gross': 67.3, 'gross_per_trade_usd': 0.44, 'realistic_2.88': -33489.24, 'official_7': -90131.0}
+rsi5_exit5_stop1.5x {'trades': 15818, 'trades_per_day': 10.57, 'win_pct_gross': 61.2, 'gross_per_trade_usd': 0.45, 'realistic_2.88': -38382.34, 'official_7': -103552.5}
+rsi5_exit5_stop1.5x_daily_trend {'trades': 8405, 'trades_per_day': 5.61, 'win_pct_gross': 61.5, 'gross_per_trade_usd': 0.54, 'realistic_2.88': -19701.4, 'official_7': -54330.0}
+rsi5_exit5_stop3.0x {'trades': 13715, 'trades_per_day': 9.16, 'win_pct_gross': 64.3, 'gross_per_trade_usd': 0.59, 'realistic_2.88': -31404.2, 'official_7': -87910.0}
+rsi5_exit5_stop3.0x_daily_trend {'trades': 7230, 'trades_per_day': 4.83, 'win_pct_gross': 65.2, 'gross_per_trade_usd': 0.67, 'realistic_2.88': -15990.9, 'official_7': -45778.5}
+rsi5_exit10_stop1.5x {'trades': 15591, 'trades_per_day': 10.41, 'win_pct_gross': 55.9, 'gross_per_trade_usd': 0.43, 'realistic_2.88': -38263.58, 'official_7': -102498.5}
+rsi5_exit10_stop1.5x_daily_trend {'trades': 8298, 'trades_per_day': 5.54, 'win_pct_gross': 56.0, 'gross_per_trade_usd': 0.51, 'realistic_2.88': -19653.24, 'official_7': -53841.0}
+rsi5_exit10_stop3.0x {'trades': 13164, 'trades_per_day': 8.79, 'win_pct_gross': 64.3, 'gross_per_trade_usd': 0.6, 'realistic_2.88': -30047.32, 'official_7': -84283.0}
+rsi5_exit10_stop3.0x_daily_trend {'trades': 6964, 'trades_per_day': 4.65, 'win_pct_gross': 65.6, 'gross_per_trade_usd': 0.73, 'realistic_2.88': -15004.32, 'official_7': -43696.0}
+rsi5_exit20_stop1.5x {'trades': 15788, 'trades_per_day': 10.55, 'win_pct_gross': 51.9, 'gross_per_trade_usd': 0.32, 'realistic_2.88': -40472.44, 'official_7': -105519.0}
+rsi5_exit20_stop1.5x_daily_trend {'trades': 8394, 'trades_per_day': 5.61, 'win_pct_gross': 51.8, 'gross_per_trade_usd': 0.45, 'realistic_2.88': -20377.22, 'official_7': -54960.5}
+rsi5_exit20_stop3.0x {'trades': 13253, 'trades_per_day': 8.85, 'win_pct_gross': 65.6, 'gross_per_trade_usd': 0.46, 'realistic_2.88': -32124.64, 'official_7': -86727.0}
+rsi5_exit20_stop3.0x_daily_trend {'trades': 7029, 'trades_per_day': 4.7, 'win_pct_gross': 66.5, 'gross_per_trade_usd': 0.54, 'realistic_2.88': -16414.02, 'official_7': -45373.5}
+CHOSEN None NO VERSION best gross {'version': 'rsi5_exit10_stop3.0x_daily_trend', 'trades': 6964, 'trades_per_day': 4.65, 'win_pct_gross': 65.6, 'gross_per_trade_usd': 0.73, 'realistic_2.88': -15004.32, 'official_7': -43696.0}
+{
+ "realistic_2.88": {
+  "months": 55,
+  "trades_per_day": 14.93,
+  "win_pct": 56.8,
+  "median_end": 92.94,
+  "p10_end": 65.09,
+  "p90_end": 635.81,
+  "best_end": 973.48,
+  "worst_end": -87.04,
+  "pct_months_above_1000": 0.0,
+  "pct_months_blown": 78.2,
+  "avg_day": -53.99,
+  "worst_day": -903.52,
+  "best_day": 411.0
+ },
+ "official_7": {
+  "months": 55,
+  "trades_per_day": 6.6,
+  "win_pct": 48.0,
+  "median_end": 86.5,
+  "p10_end": 62.8,
+  "p90_end": 97.0,
+  "best_end": 99.0,
+  "worst_end": 43.5,
+  "pct_months_above_1000": 0.0,
+  "pct_months_blown": 100.0,
+  "avg_day": -130.87,
+  "worst_day": -647.5,
+  "best_day": 309.5
+ }
+}
+
+real	1m28.708s
+user	1m28.043s
+sys	0m0.795s

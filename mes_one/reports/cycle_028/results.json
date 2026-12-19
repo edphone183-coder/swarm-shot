@@ -1,0 +1,616 @@
+{
+ "versions": [
+  {
+   "version": "rsi10_exit5_stop1.5x",
+   "params": [
+    10,
+    5,
+    1.5,
+    false
+   ],
+   "search": {
+    "trades": 31278,
+    "trades_per_day": 20.89,
+    "win_pct_gross": 60.7,
+    "gross_per_trade_usd": 0.3,
+    "realistic_2.88": -80665.14,
+    "official_7": -209530.5
+   },
+   "check": {
+    "trades": 23803,
+    "trades_per_day": 20.99,
+    "win_pct_gross": 60.1,
+    "gross_per_trade_usd": 0.12,
+    "realistic_2.88": -65780.64,
+    "official_7": -163849.0
+   }
+  },
+  {
+   "version": "rsi10_exit5_stop1.5x_daily_trend",
+   "params": [
+    10,
+    5,
+    1.5,
+    true
+   ],
+   "search": {
+    "trades": 16449,
+    "trades_per_day": 10.99,
+    "win_pct_gross": 61.3,
+    "gross_per_trade_usd": 0.36,
+    "realistic_2.88": -41434.62,
+    "official_7": -109204.5
+   },
+   "check": {
+    "trades": 13103,
+    "trades_per_day": 11.55,
+    "win_pct_gross": 60.4,
+    "gross_per_trade_usd": 0.11,
+    "realistic_2.88": -36234.14,
+    "official_7": -90218.5
+   }
+  },
+  {
+   "version": "rsi10_exit5_stop3.0x",
+   "params": [
+    10,
+    5,
+    3.0,
+    false
+   ],
+   "search": {
+    "trades": 26464,
+    "trades_per_day": 17.68,
+    "win_pct_gross": 63.7,
+    "gross_per_trade_usd": 0.42,
+    "realistic_2.88": -65172.82,
+    "official_7": -174204.5
+   },
+   "check": {
+    "trades": 20017,
+    "trades_per_day": 17.65,
+    "win_pct_gross": 63.7,
+    "gross_per_trade_usd": 0.31,
+    "realistic_2.88": -51475.96,
+    "official_7": -133946.0
+   }
+  },
+  {
+   "version": "rsi10_exit5_stop3.0x_daily_trend",
+   "params": [
+    10,
+    5,
+    3.0,
+    true
+   ],
+   "search": {
+    "trades": 13799,
+    "trades_per_day": 9.22,
+    "win_pct_gross": 65.0,
+    "gross_per_trade_usd": 0.49,
+    "realistic_2.88": -33033.62,
+    "official_7": -89885.5
+   },
+   "check": {
+    "trades": 10960,
+    "trades_per_day": 9.66,
+    "win_pct_gross": 64.6,
+    "gross_per_trade_usd": 0.25,
+    "realistic_2.88": -28803.3,
+    "official_7": -73958.5
+   }
+  },
+  {
+   "version": "rsi10_exit10_stop1.5x",
+   "params": [
+    10,
+    10,
+    1.5,
+    false
+   ],
+   "search": {
+    "trades": 30167,
+    "trades_per_day": 20.15,
+    "win_pct_gross": 57.1,
+    "gross_per_trade_usd": 0.32,
+    "realistic_2.88": -77279.46,
+    "official_7": -201567.5
+   },
+   "check": {
+    "trades": 23010,
+    "trades_per_day": 20.29,
+    "win_pct_gross": 55.9,
+    "gross_per_trade_usd": -0.15,
+    "realistic_2.88": -69723.3,
+    "official_7": -164524.5
+   }
+  },
+  {
+   "version": "rsi10_exit10_stop1.5x_daily_trend",
+   "params": [
+    10,
+    10,
+    1.5,
+    true
+   ],
+   "search": {
+    "trades": 15920,
+    "trades_per_day": 10.63,
+    "win_pct_gross": 57.4,
+    "gross_per_trade_usd": 0.36,
+    "realistic_2.88": -40056.1,
+    "official_7": -105646.5
+   },
+   "check": {
+    "trades": 12720,
+    "trades_per_day": 11.22,
+    "win_pct_gross": 56.2,
+    "gross_per_trade_usd": 0.0,
+    "realistic_2.88": -36613.1,
+    "official_7": -89019.5
+   }
+  },
+  {
+   "version": "rsi10_exit10_stop3.0x",
+   "params": [
+    10,
+    10,
+    3.0,
+    false
+   ],
+   "search": {
+    "trades": 24517,
+    "trades_per_day": 16.38,
+    "win_pct_gross": 65.1,
+    "gross_per_trade_usd": 0.51,
+    "realistic_2.88": -58095.46,
+    "official_7": -159105.5
+   },
+   "check": {
+    "trades": 18550,
+    "trades_per_day": 16.36,
+    "win_pct_gross": 64.7,
+    "gross_per_trade_usd": -0.02,
+    "realistic_2.88": -53738.0,
+    "official_7": -130164.0
+   }
+  },
+  {
+   "version": "rsi10_exit10_stop3.0x_daily_trend",
+   "params": [
+    10,
+    10,
+    3.0,
+    true
+   ],
+   "search": {
+    "trades": 12868,
+    "trades_per_day": 8.6,
+    "win_pct_gross": 66.4,
+    "gross_per_trade_usd": 0.55,
+    "realistic_2.88": -29920.84,
+    "official_7": -82937.0
+   },
+   "check": {
+    "trades": 10238,
+    "trades_per_day": 9.03,
+    "win_pct_gross": 66.0,
+    "gross_per_trade_usd": 0.04,
+    "realistic_2.88": -29092.44,
+    "official_7": -71273.0
+   }
+  },
+  {
+   "version": "rsi10_exit20_stop1.5x",
+   "params": [
+    10,
+    20,
+    1.5,
+    false
+   ],
+   "search": {
+    "trades": 31625,
+    "trades_per_day": 21.13,
+    "win_pct_gross": 54.3,
+    "gross_per_trade_usd": 0.22,
+    "realistic_2.88": -84053.0,
+    "official_7": -214348.0
+   },
+   "check": {
+    "trades": 23892,
+    "trades_per_day": 21.07,
+    "win_pct_gross": 53.8,
+    "gross_per_trade_usd": -0.28,
+    "realistic_2.88": -75482.46,
+    "official_7": -173917.5
+   }
+  },
+  {
+   "version": "rsi10_exit20_stop1.5x_daily_trend",
+   "params": [
+    10,
+    20,
+    1.5,
+    true
+   ],
+   "search": {
+    "trades": 16682,
+    "trades_per_day": 11.14,
+    "win_pct_gross": 54.3,
+    "gross_per_trade_usd": 0.33,
+    "realistic_2.88": -42587.66,
+    "official_7": -111317.5
+   },
+   "check": {
+    "trades": 13202,
+    "trades_per_day": 11.64,
+    "win_pct_gross": 53.9,
+    "gross_per_trade_usd": -0.15,
+    "realistic_2.88": -40021.26,
+    "official_7": -94413.5
+   }
+  },
+  {
+   "version": "rsi10_exit20_stop3.0x",
+   "params": [
+    10,
+    20,
+    3.0,
+    false
+   ],
+   "search": {
+    "trades": 26017,
+    "trades_per_day": 17.38,
+    "win_pct_gross": 66.4,
+    "gross_per_trade_usd": 0.32,
+    "realistic_2.88": -66618.96,
+    "official_7": -173809.0
+   },
+   "check": {
+    "trades": 19463,
+    "trades_per_day": 17.16,
+    "win_pct_gross": 67.0,
+    "gross_per_trade_usd": -0.19,
+    "realistic_2.88": -59655.94,
+    "official_7": -139843.5
+   }
+  },
+  {
+   "version": "rsi10_exit20_stop3.0x_daily_trend",
+   "params": [
+    10,
+    20,
+    3.0,
+    true
+   ],
+   "search": {
+    "trades": 13748,
+    "trades_per_day": 9.18,
+    "win_pct_gross": 67.3,
+    "gross_per_trade_usd": 0.44,
+    "realistic_2.88": -33489.24,
+    "official_7": -90131.0
+   },
+   "check": {
+    "trades": 10792,
+    "trades_per_day": 9.52,
+    "win_pct_gross": 67.7,
+    "gross_per_trade_usd": -0.22,
+    "realistic_2.88": -33457.96,
+    "official_7": -77921.0
+   }
+  },
+  {
+   "version": "rsi5_exit5_stop1.5x",
+   "params": [
+    5,
+    5,
+    1.5,
+    false
+   ],
+   "search": {
+    "trades": 15818,
+    "trades_per_day": 10.57,
+    "win_pct_gross": 61.2,
+    "gross_per_trade_usd": 0.45,
+    "realistic_2.88": -38382.34,
+    "official_7": -103552.5
+   },
+   "check": {
+    "trades": 12193,
+    "trades_per_day": 10.75,
+    "win_pct_gross": 59.8,
+    "gross_per_trade_usd": 0.11,
+    "realistic_2.88": -33803.84,
+    "official_7": -84039.0
+   }
+  },
+  {
+   "version": "rsi5_exit5_stop1.5x_daily_trend",
+   "params": [
+    5,
+    5,
+    1.5,
+    true
+   ],
+   "search": {
+    "trades": 8405,
+    "trades_per_day": 5.61,
+    "win_pct_gross": 61.5,
+    "gross_per_trade_usd": 0.54,
+    "realistic_2.88": -19701.4,
+    "official_7": -54330.0
+   },
+   "check": {
+    "trades": 6687,
+    "trades_per_day": 5.9,
+    "win_pct_gross": 59.8,
+    "gross_per_trade_usd": 0.1,
+    "realistic_2.88": -18621.56,
+    "official_7": -46172.0
+   }
+  },
+  {
+   "version": "rsi5_exit5_stop3.0x",
+   "params": [
+    5,
+    5,
+    3.0,
+    false
+   ],
+   "search": {
+    "trades": 13715,
+    "trades_per_day": 9.16,
+    "win_pct_gross": 64.3,
+    "gross_per_trade_usd": 0.59,
+    "realistic_2.88": -31404.2,
+    "official_7": -87910.0
+   },
+   "check": {
+    "trades": 10453,
+    "trades_per_day": 9.22,
+    "win_pct_gross": 63.7,
+    "gross_per_trade_usd": 0.33,
+    "realistic_2.88": -26643.14,
+    "official_7": -69709.5
+   }
+  },
+  {
+   "version": "rsi5_exit5_stop3.0x_daily_trend",
+   "params": [
+    5,
+    5,
+    3.0,
+    true
+   ],
+   "search": {
+    "trades": 7230,
+    "trades_per_day": 4.83,
+    "win_pct_gross": 65.2,
+    "gross_per_trade_usd": 0.67,
+    "realistic_2.88": -15990.9,
+    "official_7": -45778.5
+   },
+   "check": {
+    "trades": 5691,
+    "trades_per_day": 5.02,
+    "win_pct_gross": 64.7,
+    "gross_per_trade_usd": 0.33,
+    "realistic_2.88": -14539.58,
+    "official_7": -37986.5
+   }
+  },
+  {
+   "version": "rsi5_exit10_stop1.5x",
+   "params": [
+    5,
+    10,
+    1.5,
+    false
+   ],
+   "search": {
+    "trades": 15591,
+    "trades_per_day": 10.41,
+    "win_pct_gross": 55.9,
+    "gross_per_trade_usd": 0.43,
+    "realistic_2.88": -38263.58,
+    "official_7": -102498.5
+   },
+   "check": {
+    "trades": 12041,
+    "trades_per_day": 10.62,
+    "win_pct_gross": 53.7,
+    "gross_per_trade_usd": -0.17,
+    "realistic_2.88": -36686.08,
+    "official_7": -86295.0
+   }
+  },
+  {
+   "version": "rsi5_exit10_stop1.5x_daily_trend",
+   "params": [
+    5,
+    10,
+    1.5,
+    true
+   ],
+   "search": {
+    "trades": 8298,
+    "trades_per_day": 5.54,
+    "win_pct_gross": 56.0,
+    "gross_per_trade_usd": 0.51,
+    "realistic_2.88": -19653.24,
+    "official_7": -53841.0
+   },
+   "check": {
+    "trades": 6622,
+    "trades_per_day": 5.84,
+    "win_pct_gross": 53.7,
+    "gross_per_trade_usd": 0.17,
+    "realistic_2.88": -17977.86,
+    "official_7": -45260.5
+   }
+  },
+  {
+   "version": "rsi5_exit10_stop3.0x",
+   "params": [
+    5,
+    10,
+    3.0,
+    false
+   ],
+   "search": {
+    "trades": 13164,
+    "trades_per_day": 8.79,
+    "win_pct_gross": 64.3,
+    "gross_per_trade_usd": 0.6,
+    "realistic_2.88": -30047.32,
+    "official_7": -84283.0
+   },
+   "check": {
+    "trades": 10044,
+    "trades_per_day": 8.86,
+    "win_pct_gross": 62.7,
+    "gross_per_trade_usd": 0.18,
+    "realistic_2.88": -27072.22,
+    "official_7": -68453.5
+   }
+  },
+  {
+   "version": "rsi5_exit10_stop3.0x_daily_trend",
+   "params": [
+    5,
+    10,
+    3.0,
+    true
+   ],
+   "search": {
+    "trades": 6964,
+    "trades_per_day": 4.65,
+    "win_pct_gross": 65.6,
+    "gross_per_trade_usd": 0.73,
+    "realistic_2.88": -15004.32,
+    "official_7": -43696.0
+   },
+   "check": {
+    "trades": 5502,
+    "trades_per_day": 4.85,
+    "win_pct_gross": 64.2,
+    "gross_per_trade_usd": 0.55,
+    "realistic_2.88": -12833.26,
+    "official_7": -35501.5
+   }
+  },
+  {
+   "version": "rsi5_exit20_stop1.5x",
+   "params": [
+    5,
+    20,
+    1.5,
+    false
+   ],
+   "search": {
+    "trades": 15788,
+    "trades_per_day": 10.55,
+    "win_pct_gross": 51.9,
+    "gross_per_trade_usd": 0.32,
+    "realistic_2.88": -40472.44,
+    "official_7": -105519.0
+   },
+   "check": {
+    "trades": 12091,
+    "trades_per_day": 10.66,
+    "win_pct_gross": 50.1,
+    "gross_per_trade_usd": -0.22,
+    "realistic_2.88": -37488.58,
+    "official_7": -87303.5
+   }
+  },
+  {
+   "version": "rsi5_exit20_stop1.5x_daily_trend",
+   "params": [
+    5,
+    20,
+    1.5,
+    true
+   ],
+   "search": {
+    "trades": 8394,
+    "trades_per_day": 5.61,
+    "win_pct_gross": 51.8,
+    "gross_per_trade_usd": 0.45,
+    "realistic_2.88": -20377.22,
+    "official_7": -54960.5
+   },
+   "check": {
+    "trades": 6632,
+    "trades_per_day": 5.85,
+    "win_pct_gross": 50.0,
+    "gross_per_trade_usd": 0.0,
+    "realistic_2.88": -19070.16,
+    "official_7": -46394.0
+   }
+  },
+  {
+   "version": "rsi5_exit20_stop3.0x",
+   "params": [
+    5,
+    20,
+    3.0,
+    false
+   ],
+   "search": {
+    "trades": 13253,
+    "trades_per_day": 8.85,
+    "win_pct_gross": 65.6,
+    "gross_per_trade_usd": 0.46,
+    "realistic_2.88": -32124.64,
+    "official_7": -86727.0
+   },
+   "check": {
+    "trades": 10005,
+    "trades_per_day": 8.82,
+    "win_pct_gross": 65.3,
+    "gross_per_trade_usd": -0.05,
+    "realistic_2.88": -29344.4,
+    "official_7": -70565.0
+   }
+  },
+  {
+   "version": "rsi5_exit20_stop3.0x_daily_trend",
+   "params": [
+    5,
+    20,
+    3.0,
+    true
+   ],
+   "search": {
+    "trades": 7029,
+    "trades_per_day": 4.7,
+    "win_pct_gross": 66.5,
+    "gross_per_trade_usd": 0.54,
+    "realistic_2.88": -16414.02,
+    "official_7": -45373.5
+   },
+   "check": {
+    "trades": 5495,
+    "trades_per_day": 4.85,
+    "win_pct_gross": 66.3,
+    "gross_per_trade_usd": 0.2,
+    "realistic_2.88": -14743.6,
+    "official_7": -37383.0
+   }
+  }
+ ],
+ "chosen": null,
+ "verdict": "NO VERSION",
+ "best_gross_per_trade_search": {
+  "version": "rsi5_exit10_stop3.0x_daily_trend",
+  "trades": 6964,
+  "trades_per_day": 4.65,
+  "win_pct_gross": 65.6,
+  "gross_per_trade_usd": 0.73,
+  "realistic_2.88": -15004.32,
+  "official_7": -43696.0
+ },
+ "seconds": 75.6
+}
