@@ -613,3 +613,12 @@ market); `paper/meta_training.csv` rebuilt byte-identical in 4.7s. No trading re
 Registered (`research/PREREGISTRATION_cycle_039.md`). Report: `reports/cycle_039/REPORT.md`. WEAK: 1,035 trades on the four
 index micros 2000–2026, +0.032R a trade (+$22.5k at one contract), positive in all four markets and both halves, but
 p 0.13; a third of trades stopped out; it did not cut losing years when added to RSI(2). Nothing added to paper.
+
+## Cycle 040 — 2026-12-19 — Deep search proven on 1962–1999 history never used before
+
+Registered (`research/PREREGISTRATION_cycle_040.md`). Report: `reports/cycle_040/REPORT.md`. New rule lab reproduces the
+paper engine exactly. (1) The main rule lost on S&P 500 1962–1987 (−0.084R, 247 trades) and was flat 1988–1999; its
+edge is a post-2000 effect (added to KNOWN_WEAKNESSES). (2) V2 (RSI<5, RSI>70 exit, 3x stop, 100-day trend): 78% wins
+and half the drawdown on futures but a third of the profit: NO UPGRADE. (3) Turn-of-month with a 3x stop: TOM
+CONFIRMED (unseen 1988–1999 +0.27R, p < 0.0001; futures +0.040R, p 0.006, all four markets positive) → `tom_3x`
+paper shadow on the four micros. A verdict bug (p = 0.0 read as missing) was caught and fixed before reporting.

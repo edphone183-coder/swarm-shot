@@ -16,7 +16,7 @@ from mesone.daily.swing import PAPER_VARIANTS as VARIANTS
 from mesone.paper.engine import RULE, new_state, step, summary
 from mesone.paper.fetch import ET, fetch_daily
 from mesone.paper.learn import load_main, review
-from mesone.paper import meta, pullback_engine as rsi2
+from mesone.paper import meta, pullback_engine as rsi2, tom_engine as tom
 
 ROOT = Path(__file__).resolve().parents[2]
 DIR = ROOT / "paper"
@@ -139,6 +139,16 @@ def main() -> int:
             ledger_path(m, CAP).write_text(json.dumps(states[m], indent=1))
     else:
         lines.append("capped ledgers unchanged today (they need all four price feeds)")
+    info = {**MARKETS, **EXTRA_MARKETS}
+    for m in CAP_ORDER:                    # cycle 040: turn-of-month second engine, paper shadow (not part of the learning rule)
+        if m not in H:
+            continue
+        path = ledger_path(m, tom.NAME)
+        state = json.loads(path.read_text()) if path.exists() else tom.new_state(m, *info[m], START_DATE)
+        for e in tom.step(state, H[m]):
+            if e["actions"]:
+                lines.append(f"{m} {e['date']} [turn of month]: " + "; ".join(e["actions"]) + f" (close {e['c']})")
+        path.write_text(json.dumps(state, indent=1))
     if not failed:
         note = review(DIR, MARKETS, tuple(VARIANTS) + tuple(RSI2_VERSIONS) + (CAP,))
         if note:
@@ -157,7 +167,8 @@ def now_text(s: dict) -> str:
     pos = s["open_position"]
     txt = "PAUSED by the circuit breaker (owner review needed); " if s["paused"] else ""
     if pos:
-        tgt = f", target {pos['target']}" if "target" in pos else ", exit on the first close above the 5-day average"
+        tgt = (f", target {pos['target']}" if "target" in pos else f", sell at the close of trading day 3 of {pos['exit_month']}"
+               if "exit_month" in pos else ", exit on the first close above the 5-day average")
         return txt + f"long since {pos['entry_date']} at {pos['entry']}, stop {pos['stop']}{tgt}"
     return txt + ("buying at next open" if s["pending_entry"] else "flat")
 
@@ -228,6 +239,16 @@ def write_status() -> None:
             "| Market | Trades | Wins | Net at $7 | Drawdown | Now |", "|---|---|---|---|---|---|"]
     for m in CAP_ORDER:
         p = ledger_path(m, CAP)
+        if p.exists():
+            st = json.loads(p.read_text()); s = summary(st)
+            out.append(f"| {m} | {s['trades']} | {s['wins']} | ${s['net_usd']:,.2f} | ${s['max_drawdown_usd']:,.2f} | {now_text(s)} |")
+    out += ["", "## Turn-of-month engine (cycle 040): a second, separate engine, paper shadow", "",
+            "Buys at the open two trading days before month end, protective stop 3x the usual daily range, sells at the close",
+            "of the 3rd trading day of the next month. Confirmed on 1988-1999 cash-index history nobody had used and positive",
+            "on 2000-2026 futures (+0.04R a trade, 1,035 trades, all four markets positive). Small edge: watched, not traded.", "",
+            "| Market | Trades | Wins | Net at $7 | Drawdown | Now |", "|---|---|---|---|---|---|"]
+    for m in CAP_ORDER:
+        p = ledger_path(m, tom.NAME)
         if p.exists():
             st = json.loads(p.read_text()); s = summary(st)
             out.append(f"| {m} | {s['trades']} | {s['wins']} | ${s['net_usd']:,.2f} | ${s['max_drawdown_usd']:,.2f} | {now_text(s)} |")

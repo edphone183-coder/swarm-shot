@@ -163,3 +163,12 @@ Changes to the ranking above:
 High trade counts are not available: the RSI(2) rule on 1-minute bars trades 21 times a day at 60% wins but makes
 $0.22 a trade before costs, so it loses $2.66–$6.78 a trade after costs. No intraday rule in this project has beaten
 its costs.
+
+## Cycle 040 update (2026-12-19): the main rule's edge is a recent-era effect
+
+- On S&P 500 history 1962–1987 (never used before) the main RSI(2) rule LOST: 247 trades, −0.084R a trade. On
+  1988–1999 it was about flat (+0.027R, not significant). Its positive record is 2000–2026 only. If markets return to
+  the older behaviour (dips that keep falling), the main rule would lose; the paper record and the circuit breaker
+  are the guard.
+- The turn-of-month engine's unseen-history result (+0.27R) is probably inflated by stale cash-index prices; plan with
+  the futures figure (+0.04R).

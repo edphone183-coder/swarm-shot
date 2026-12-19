@@ -1,0 +1,735 @@
+{
+ "label": "Cash-index history 1962-1999 never used before; futures 2000-2026 as in earlier cycles",
+ "data": {
+  "SPX": {
+   "first": "1962-01-02",
+   "last": "2026-12-18",
+   "rows": 16351,
+   "sha256": "51e85704ebde331d422f00e4ea69c3a58ac3bc26865f3ec122c973c72c1ca7a3"
+  },
+  "NDX": {
+   "first": "1985-10-01",
+   "last": "2026-12-18",
+   "rows": 10385,
+   "sha256": "2e753688e3084d6237a2ac6283293332a61ad424b3b0f885a0f54022fe93c07c"
+  },
+  "RUT": {
+   "first": "1987-09-10",
+   "last": "2026-12-18",
+   "rows": 9894,
+   "sha256": "e9b4d9eec0a42d89e6fbcfd179a883af2bfba191fe5eefcc6bef0358ca1880e4"
+  },
+  "DJI": {
+   "first": "1992-01-02",
+   "last": "2026-12-18",
+   "rows": 8804,
+   "sha256": "e27e48966d21cc00adaf6651da96a84b0087bc6cc7cfb4b509554290bf996359"
+  }
+ },
+ "search_spx_1962_1987": {
+  "BASE": {
+   "trades": 247,
+   "win_pct": 59.5,
+   "mean_r": -0.0844,
+   "sum_r": -20.85,
+   "t": -1.798,
+   "max_dd_r": 32.35
+  },
+  "E1": {
+   "trades": 143,
+   "win_pct": 61.5,
+   "mean_r": -0.0486,
+   "sum_r": -6.94,
+   "t": -0.794,
+   "max_dd_r": 18.3
+  },
+  "E2": {
+   "trades": 307,
+   "win_pct": 57.3,
+   "mean_r": -0.1157,
+   "sum_r": -35.52,
+   "t": -2.727,
+   "max_dd_r": 46.05
+  },
+  "E3": {
+   "trades": 250,
+   "win_pct": 62.8,
+   "mean_r": -0.0482,
+   "sum_r": -12.06,
+   "t": -1.032,
+   "max_dd_r": 25.57
+  },
+  "X1": {
+   "trades": 238,
+   "win_pct": 57.6,
+   "mean_r": -0.0747,
+   "sum_r": -17.77,
+   "t": -1.342,
+   "max_dd_r": 36.87
+  },
+  "X2": {
+   "trades": 229,
+   "win_pct": 57.2,
+   "mean_r": -0.1012,
+   "sum_r": -23.17,
+   "t": -1.831,
+   "max_dd_r": 37.62
+  },
+  "X3": {
+   "trades": 248,
+   "win_pct": 59.7,
+   "mean_r": -0.0793,
+   "sum_r": -19.65,
+   "t": -1.696,
+   "max_dd_r": 31.16
+  },
+  "S1": {
+   "trades": 304,
+   "win_pct": 53.3,
+   "mean_r": -0.1142,
+   "sum_r": -34.72,
+   "t": -2.08,
+   "max_dd_r": 57.33
+  },
+  "S2": {
+   "trades": 232,
+   "win_pct": 62.9,
+   "mean_r": -0.0518,
+   "sum_r": -12.01,
+   "t": -1.324,
+   "max_dd_r": 21.27
+  },
+  "S3": {
+   "trades": 212,
+   "win_pct": 63.7,
+   "mean_r": -0.0302,
+   "sum_r": -6.41,
+   "t": -1.026,
+   "max_dd_r": 14.18
+  },
+  "T1": {
+   "trades": 202,
+   "win_pct": 59.4,
+   "mean_r": -0.0888,
+   "sum_r": -17.94,
+   "t": -1.693,
+   "max_dd_r": 26.55
+  },
+  "T2": {
+   "trades": 172,
+   "win_pct": 58.7,
+   "mean_r": -0.1153,
+   "sum_r": -19.84,
+   "t": -2.114,
+   "max_dd_r": 22.27
+  },
+  "T3": {
+   "trades": 510,
+   "win_pct": 55.5,
+   "mean_r": -0.1534,
+   "sum_r": -78.24,
+   "t": -4.534,
+   "max_dd_r": 85.55
+  },
+  "F1": {
+   "trades": 247,
+   "win_pct": 59.5,
+   "mean_r": -0.0844,
+   "sum_r": -20.85,
+   "t": -1.798,
+   "max_dd_r": 32.35
+  },
+  "F2": {
+   "trades": 247,
+   "win_pct": 59.5,
+   "mean_r": -0.0844,
+   "sum_r": -20.85,
+   "t": -1.798,
+   "max_dd_r": 32.35
+  }
+ },
+ "chosen": {
+  "entry": "E1",
+  "exit": "X1",
+  "stop": "S3",
+  "trend": "T1",
+  "filter": "BASE"
+ },
+ "V2": {
+  "entry": "rsi<5",
+  "exit": "rsi>70",
+  "stop_k": 3.0,
+  "trend": 100,
+  "filt": "none"
+ },
+ "V2_differs": true,
+ "check_cash_1988_1999": {
+  "BASE": {
+   "trades": 583,
+   "win_pct": 56.3,
+   "mean_r": 0.0272,
+   "sum_r": 15.87,
+   "t": 0.637,
+   "max_dd_r": 20.61,
+   "p_one_sided": 0.2623,
+   "per_market": {
+    "SPX": {
+     "trades": 162,
+     "win_pct": 66.0,
+     "mean_r": 0.1735,
+     "sum_r": 28.1,
+     "t": 2.288,
+     "max_dd_r": 8.72
+    },
+    "NDX": {
+     "trades": 151,
+     "win_pct": 56.3,
+     "mean_r": 0.0009,
+     "sum_r": 0.14,
+     "t": 0.012,
+     "max_dd_r": 8.78
+    },
+    "RUT": {
+     "trades": 174,
+     "win_pct": 46.6,
+     "mean_r": -0.0783,
+     "sum_r": -13.62,
+     "t": -0.86,
+     "max_dd_r": 15.55
+    },
+    "DJI": {
+     "trades": 96,
+     "win_pct": 57.3,
+     "mean_r": 0.013,
+     "sum_r": 1.25,
+     "t": 0.142,
+     "max_dd_r": 5.56
+    }
+   }
+  },
+  "V2": {
+   "trades": 180,
+   "win_pct": 74.4,
+   "mean_r": 0.0867,
+   "sum_r": 15.6,
+   "t": 1.772,
+   "max_dd_r": 12.66,
+   "p_one_sided": 0.039,
+   "per_market": {
+    "SPX": {
+     "trades": 50,
+     "win_pct": 84.0,
+     "mean_r": 0.2446,
+     "sum_r": 12.23,
+     "t": 3.08,
+     "max_dd_r": 2.62
+    },
+    "NDX": {
+     "trades": 44,
+     "win_pct": 84.1,
+     "mean_r": 0.1298,
+     "sum_r": 5.71,
+     "t": 1.624,
+     "max_dd_r": 3.25
+    },
+    "RUT": {
+     "trades": 57,
+     "win_pct": 52.6,
+     "mean_r": -0.1644,
+     "sum_r": -9.37,
+     "t": -1.508,
+     "max_dd_r": 11.51
+    },
+    "DJI": {
+     "trades": 29,
+     "win_pct": 86.2,
+     "mean_r": 0.2422,
+     "sum_r": 7.02,
+     "t": 2.829,
+     "max_dd_r": 2.2
+    }
+   }
+  }
+ },
+ "check_futures_2000_2026": {
+  "BASE": {
+   "trades": 725,
+   "win_pct": 62.8,
+   "mean_r": 0.0914,
+   "sum_r": 66.3,
+   "t": 2.974,
+   "max_dd_r": 20.48,
+   "p_one_sided": 0.0015,
+   "per_market": {
+    "MES": {
+     "trades": 212,
+     "win_pct": 62.3,
+     "mean_r": 0.1059,
+     "sum_r": 22.45,
+     "t": 1.894,
+     "max_dd_r": 6.19
+    },
+    "MNQ": {
+     "trades": 231,
+     "win_pct": 59.3,
+     "mean_r": 0.0681,
+     "sum_r": 15.72,
+     "t": 1.219,
+     "max_dd_r": 6.29
+    },
+    "MYM": {
+     "trades": 215,
+     "win_pct": 66.0,
+     "mean_r": 0.1264,
+     "sum_r": 27.17,
+     "t": 2.22,
+     "max_dd_r": 7.94
+    },
+    "M2K": {
+     "trades": 67,
+     "win_pct": 65.7,
+     "mean_r": 0.0143,
+     "sum_r": 0.96,
+     "t": 0.149,
+     "max_dd_r": 9.17
+    }
+   }
+  },
+  "V2": {
+   "trades": 228,
+   "win_pct": 78.1,
+   "mean_r": 0.0991,
+   "sum_r": 22.6,
+   "t": 2.813,
+   "max_dd_r": 9.96,
+   "p_one_sided": 0.0027,
+   "per_market": {
+    "MES": {
+     "trades": 59,
+     "win_pct": 79.7,
+     "mean_r": 0.1536,
+     "sum_r": 9.06,
+     "t": 2.164,
+     "max_dd_r": 3.1
+    },
+    "MNQ": {
+     "trades": 83,
+     "win_pct": 77.1,
+     "mean_r": 0.0861,
+     "sum_r": 7.15,
+     "t": 1.538,
+     "max_dd_r": 4.12
+    },
+    "MYM": {
+     "trades": 63,
+     "win_pct": 76.2,
+     "mean_r": 0.0624,
+     "sum_r": 3.93,
+     "t": 0.899,
+     "max_dd_r": 2.71
+    },
+    "M2K": {
+     "trades": 23,
+     "win_pct": 82.6,
+     "mean_r": 0.107,
+     "sum_r": 2.46,
+     "t": 0.938,
+     "max_dd_r": 1.88
+    }
+   }
+  }
+ },
+ "base_on_search_p": 0.9633,
+ "singles_descriptive": {
+  "E1": {
+   "cash_1988_1999": {
+    "trades": 284,
+    "win_pct": 60.2,
+    "mean_r": 0.0947,
+    "sum_r": 26.9,
+    "t": 1.518,
+    "max_dd_r": 19.01,
+    "p_one_sided": 0.0651
+   },
+   "futures_2000_2026": {
+    "trades": 353,
+    "win_pct": 63.2,
+    "mean_r": 0.1135,
+    "sum_r": 40.06,
+    "t": 2.473,
+    "max_dd_r": 10.49,
+    "p_one_sided": 0.0069
+   }
+  },
+  "E2": {
+   "cash_1988_1999": {
+    "trades": 806,
+    "win_pct": 56.9,
+    "mean_r": -0.0,
+    "sum_r": -0.03,
+    "t": -0.001,
+    "max_dd_r": 35.71,
+    "p_one_sided": 0.5004
+   },
+   "futures_2000_2026": {
+    "trades": 1046,
+    "win_pct": 61.9,
+    "mean_r": 0.0549,
+    "sum_r": 57.46,
+    "t": 2.211,
+    "max_dd_r": 31.87,
+    "p_one_sided": 0.0136
+   }
+  },
+  "E3": {
+   "cash_1988_1999": {
+    "trades": 606,
+    "win_pct": 60.7,
+    "mean_r": 0.0787,
+    "sum_r": 47.71,
+    "t": 1.946,
+    "max_dd_r": 18.23,
+    "p_one_sided": 0.026
+   },
+   "futures_2000_2026": {
+    "trades": 734,
+    "win_pct": 64.0,
+    "mean_r": 0.0939,
+    "sum_r": 68.92,
+    "t": 3.174,
+    "max_dd_r": 16.31,
+    "p_one_sided": 0.0008
+   }
+  },
+  "X1": {
+   "cash_1988_1999": {
+    "trades": 573,
+    "win_pct": 55.0,
+    "mean_r": 0.067,
+    "sum_r": 38.38,
+    "t": 1.419,
+    "max_dd_r": 18.56,
+    "p_one_sided": 0.0782
+   },
+   "futures_2000_2026": {
+    "trades": 715,
+    "win_pct": 61.3,
+    "mean_r": 0.1148,
+    "sum_r": 82.11,
+    "t": 3.338,
+    "max_dd_r": 25.36,
+    "p_one_sided": 0.0004
+   }
+  },
+  "X2": {
+   "cash_1988_1999": {
+    "trades": 587,
+    "win_pct": 58.8,
+    "mean_r": 0.0404,
+    "sum_r": 23.73,
+    "t": 0.978,
+    "max_dd_r": 19.17,
+    "p_one_sided": 0.1643
+   },
+   "futures_2000_2026": {
+    "trades": 713,
+    "win_pct": 62.0,
+    "mean_r": 0.0851,
+    "sum_r": 60.64,
+    "t": 2.573,
+    "max_dd_r": 20.1,
+    "p_one_sided": 0.0051
+   }
+  },
+  "X3": {
+   "cash_1988_1999": {
+    "trades": 583,
+    "win_pct": 56.3,
+    "mean_r": 0.0272,
+    "sum_r": 15.87,
+    "t": 0.637,
+    "max_dd_r": 20.61,
+    "p_one_sided": 0.2623
+   },
+   "futures_2000_2026": {
+    "trades": 725,
+    "win_pct": 62.8,
+    "mean_r": 0.0914,
+    "sum_r": 66.3,
+    "t": 2.974,
+    "max_dd_r": 20.48,
+    "p_one_sided": 0.0015
+   }
+  },
+  "S1": {
+   "cash_1988_1999": {
+    "trades": 661,
+    "win_pct": 48.6,
+    "mean_r": 0.0911,
+    "sum_r": 60.19,
+    "t": 1.758,
+    "max_dd_r": 28.96,
+    "p_one_sided": 0.0396
+   },
+   "futures_2000_2026": {
+    "trades": 826,
+    "win_pct": 53.0,
+    "mean_r": 0.0839,
+    "sum_r": 69.28,
+    "t": 2.255,
+    "max_dd_r": 32.12,
+    "p_one_sided": 0.0122
+   }
+  },
+  "S2": {
+   "cash_1988_1999": {
+    "trades": 530,
+    "win_pct": 62.3,
+    "mean_r": 0.044,
+    "sum_r": 23.33,
+    "t": 1.196,
+    "max_dd_r": 17.22,
+    "p_one_sided": 0.1162
+   },
+   "futures_2000_2026": {
+    "trades": 678,
+    "win_pct": 66.2,
+    "mean_r": 0.069,
+    "sum_r": 46.8,
+    "t": 2.619,
+    "max_dd_r": 15.4,
+    "p_one_sided": 0.0045
+   }
+  },
+  "S3": {
+   "cash_1988_1999": {
+    "trades": 475,
+    "win_pct": 66.5,
+    "mean_r": 0.0329,
+    "sum_r": 15.62,
+    "t": 1.124,
+    "max_dd_r": 13.07,
+    "p_one_sided": 0.1307
+   },
+   "futures_2000_2026": {
+    "trades": 621,
+    "win_pct": 70.2,
+    "mean_r": 0.0684,
+    "sum_r": 42.47,
+    "t": 3.562,
+    "max_dd_r": 12.07,
+    "p_one_sided": 0.0002
+   }
+  },
+  "T1": {
+   "cash_1988_1999": {
+    "trades": 462,
+    "win_pct": 58.7,
+    "mean_r": 0.0701,
+    "sum_r": 32.39,
+    "t": 1.523,
+    "max_dd_r": 15.44,
+    "p_one_sided": 0.0643
+   },
+   "futures_2000_2026": {
+    "trades": 564,
+    "win_pct": 63.1,
+    "mean_r": 0.0882,
+    "sum_r": 49.75,
+    "t": 2.609,
+    "max_dd_r": 21.92,
+    "p_one_sided": 0.0047
+   }
+  },
+  "T2": {
+   "cash_1988_1999": {
+    "trades": 322,
+    "win_pct": 62.1,
+    "mean_r": 0.1417,
+    "sum_r": 45.63,
+    "t": 2.599,
+    "max_dd_r": 8.18,
+    "p_one_sided": 0.0049
+   },
+   "futures_2000_2026": {
+    "trades": 433,
+    "win_pct": 64.7,
+    "mean_r": 0.1101,
+    "sum_r": 47.66,
+    "t": 2.962,
+    "max_dd_r": 18.88,
+    "p_one_sided": 0.0016
+   }
+  },
+  "T3": {
+   "cash_1988_1999": {
+    "trades": 860,
+    "win_pct": 54.2,
+    "mean_r": -0.0153,
+    "sum_r": -13.15,
+    "t": -0.434,
+    "max_dd_r": 49.39,
+    "p_one_sided": 0.6677
+   },
+   "futures_2000_2026": {
+    "trades": 1225,
+    "win_pct": 61.5,
+    "mean_r": 0.08,
+    "sum_r": 98.06,
+    "t": 3.292,
+    "max_dd_r": 18.75,
+    "p_one_sided": 0.0005
+   }
+  },
+  "F1": {
+   "cash_1988_1999": {
+    "trades": 581,
+    "win_pct": 56.3,
+    "mean_r": 0.0272,
+    "sum_r": 15.79,
+    "t": 0.635,
+    "max_dd_r": 20.61,
+    "p_one_sided": 0.2629
+   },
+   "futures_2000_2026": {
+    "trades": 714,
+    "win_pct": 62.7,
+    "mean_r": 0.0918,
+    "sum_r": 65.51,
+    "t": 2.955,
+    "max_dd_r": 22.27,
+    "p_one_sided": 0.0016
+   }
+  },
+  "F2": {
+   "cash_1988_1999": {
+    "trades": 581,
+    "win_pct": 56.3,
+    "mean_r": 0.0269,
+    "sum_r": 15.6,
+    "t": 0.627,
+    "max_dd_r": 20.61,
+    "p_one_sided": 0.2653
+   },
+   "futures_2000_2026": {
+    "trades": 724,
+    "win_pct": 62.7,
+    "mean_r": 0.0895,
+    "sum_r": 64.78,
+    "t": 2.912,
+    "max_dd_r": 20.48,
+    "p_one_sided": 0.0019
+   }
+  }
+ },
+ "verdict": "NO UPGRADE",
+ "tom": {
+  "search": {
+   "1.5": {
+    "trades": 312,
+    "win_pct": 58.3,
+    "mean_r": 0.1092,
+    "sum_r": 34.06,
+    "t": 2.03,
+    "max_dd_r": 11.64
+   },
+   "3.0": {
+    "trades": 312,
+    "win_pct": 60.6,
+    "mean_r": 0.0753,
+    "sum_r": 23.5,
+    "t": 2.749,
+    "max_dd_r": 4.18
+   }
+  },
+  "chosen_stop": 3.0,
+  "check_cash_1988_1999": {
+   "trades": 528,
+   "win_pct": 67.8,
+   "mean_r": 0.2682,
+   "sum_r": 141.61,
+   "t": 8.343,
+   "max_dd_r": 12.48,
+   "p_one_sided": 0.0,
+   "per_market": {
+    "SPX": {
+     "trades": 144,
+     "win_pct": 65.3,
+     "mean_r": 0.1922,
+     "sum_r": 27.68,
+     "t": 3.584,
+     "max_dd_r": 3.18
+    },
+    "NDX": {
+     "trades": 144,
+     "win_pct": 63.9,
+     "mean_r": 0.1832,
+     "sum_r": 26.38,
+     "t": 3.48,
+     "max_dd_r": 3.73
+    },
+    "RUT": {
+     "trades": 144,
+     "win_pct": 77.8,
+     "mean_r": 0.5501,
+     "sum_r": 79.22,
+     "t": 7.273,
+     "max_dd_r": 3.3
+    },
+    "DJI": {
+     "trades": 96,
+     "win_pct": 62.5,
+     "mean_r": 0.0867,
+     "sum_r": 8.32,
+     "t": 1.363,
+     "max_dd_r": 3.59
+    }
+   }
+  },
+  "futures_2000_2026": {
+   "trades": 1035,
+   "win_pct": 58.5,
+   "mean_r": 0.0401,
+   "sum_r": 41.48,
+   "t": 2.524,
+   "max_dd_r": 15.35,
+   "p_one_sided": 0.0059,
+   "per_market": {
+    "MES": {
+     "trades": 314,
+     "win_pct": 59.9,
+     "mean_r": 0.0428,
+     "sum_r": 13.44,
+     "t": 1.458,
+     "max_dd_r": 5.57
+    },
+    "MNQ": {
+     "trades": 314,
+     "win_pct": 58.9,
+     "mean_r": 0.0472,
+     "sum_r": 14.83,
+     "t": 1.631,
+     "max_dd_r": 3.68
+    },
+    "MYM": {
+     "trades": 295,
+     "win_pct": 57.3,
+     "mean_r": 0.0342,
+     "sum_r": 10.08,
+     "t": 1.177,
+     "max_dd_r": 5.41
+    },
+    "M2K": {
+     "trades": 112,
+     "win_pct": 56.2,
+     "mean_r": 0.028,
+     "sum_r": 3.13,
+     "t": 0.572,
+     "max_dd_r": 4.31
+    }
+   }
+  },
+  "verdict": "TOM CONFIRMED"
+ },
+ "seconds": 1.9
+}
