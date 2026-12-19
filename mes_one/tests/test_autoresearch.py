@@ -102,3 +102,39 @@ def test_failure_memory_lowers_the_weight_of_failing_indicators():
         m.record((1, frozenset({("bad", 0, 0)})), False)
         m.record((1, frozenset({("good", 0, 0)})), True)
     assert m.weight("bad") < 0.1 < 0.9 < m.weight("good")
+
+
+def test_patterns_and_conditions_use_only_past_bars():
+    from mesone.autoresearch import patterns as PT
+    s = rand_series(n=700, seed=8)
+    a, b = cut(s, 500), s
+    for fn in (PT.candles, PT.chart_patterns):
+        fa, fb = fn(a), fn(b)
+        for k in fa:
+            assert np.array_equal(fa[k][0], fb[k][0][:500]), k
+    ca, cb = PT.conditions(a, I.compute(a)), PT.conditions(b, I.compute(b))
+    for k in ca:
+        assert np.array_equal(ca[k], cb[k][:500]), k
+
+
+def test_candle_definitions():
+    from mesone.autoresearch import patterns as PT
+    o = np.array([10.0] * 22 + [12.0, 10.5]); c = np.array([10.0] * 22 + [11.0, 12.5])
+    h = np.maximum(o, c) + 0.1; l = np.minimum(o, c) - 0.1
+    t = pd.date_range("2020-01-01", periods=len(c), freq="B").to_numpy("datetime64[D]")
+    s = Series("T_1d", t, o, h, l, c, np.ones(len(c)), 50.0, 0.01, max_hold=10)
+    p = PT.candles(s)
+    assert p["bull_engulfing"][0][-1] and not p["bear_engulfing"][0][-1]
+    assert p["outside_bar"][0][-1] and p["breakout_20"][0][-1]
+
+
+def test_stop_placements():
+    s = rand_series(n=400, seed=9)
+    rng_d = E.stop_distances(s, "range")
+    st = E.stop_distances(s, "structure")
+    i = 100
+    assert abs(st[1][i] - (s.c[i] - s.l[i - 2:i + 1].min() + s.tick)) < 1e-12
+    assert abs(st[-1][i] - (s.h[i - 2:i + 1].max() - s.c[i] + s.tick)) < 1e-12
+    assert np.allclose(E.outcomes(s).net[1], E.outcomes(s, stop="range").net[1], equal_nan=True)
+    w = E.stop_distances(s, "wide")[1]
+    assert np.nanmedian(w) > np.nanmedian(rng_d[1])

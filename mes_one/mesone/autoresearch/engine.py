@@ -67,12 +67,29 @@ def bracket(s: Series, i: int, side: int, dist: float, cost: float = COST_USD):
     return None
 
 
-def outcomes(s: Series, cost: float = COST_USD) -> Outcomes:
+def stop_distances(s: Series, how: str) -> dict[int, np.ndarray]:
+    """Distance from the decision close to the stop, per side. Placements registered in cycle 016."""
+    if how == "range":
+        d = usual_range(s); return {1: d, -1: d}
+    if how == "wide":
+        h, l, c = (pd.Series(x) for x in (s.h, s.l, s.c))
+        tr = pd.concat([h - l, (h - c.shift()).abs(), (l - c.shift()).abs()], axis=1).max(axis=1)
+        d = np.maximum(2 * tr.ewm(alpha=1 / 14, adjust=False, min_periods=14).mean().to_numpy(), s.min_stop)
+        return {1: d, -1: d}
+    if how == "structure":
+        lo3 = pd.Series(s.l).rolling(3, min_periods=3).min().to_numpy()
+        hi3 = pd.Series(s.h).rolling(3, min_periods=3).max().to_numpy()
+        return {1: np.maximum(s.c - lo3 + s.tick, s.min_stop), -1: np.maximum(hi3 - s.c + s.tick, s.min_stop)}
+    raise ValueError(how)
+
+
+def outcomes(s: Series, cost: float = COST_USD, stop: str = "range") -> Outcomes:
     n = len(s)
-    dist = usual_range(s)
+    dists = stop_distances(s, stop)
     a, b = part_bounds(n)
     ex, net, risk = {}, {}, {}
     for side in (1, -1):
+        dist = dists[side]
         ex[side] = np.full(n, -1, dtype=np.int64)
         net[side] = np.full(n, np.nan)
         risk[side] = np.full(n, np.nan)
