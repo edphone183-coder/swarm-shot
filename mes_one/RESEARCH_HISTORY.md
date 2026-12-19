@@ -554,3 +554,9 @@ Registered (`research/PREREGISTRATION_cycle_031.md`). Report: `reports/cycle_031
 2003–2026): annual Sharpe 0.44 in R; deflated Sharpe probability 0.98 (N=1), 0.70 (N=10), 0.35 (N=100), 0.04
 (N=13,000). Fair N ≈ 10–100: roughly 35–70% chance the edge is real. No registered test since cycle 020 is
 significant after Holm correction (best 0.023 → 0.16).
+
+## Cycle 032 — 2026-12-19 — Position cap
+
+Registered (`research/PREREGISTRATION_cycle_032.md`). Report: `reports/cycle_032/REPORT.md`. Joint four-market run:
+cap 2 halves the drawdown (20.5R → 10.5R) and the worst year (−12.5R → −6.5R) but cuts profit (+66.3R → +39.2R) and
+the Sharpe ratio (0.44 → 0.34): NO IMPROVEMENT by the mark; a steadier-but-smaller option for the owner.

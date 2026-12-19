@@ -1,0 +1,76 @@
+{
+ "no_cap_reproduces_independent_runs": true,
+ "no_cap": {
+  "2003_2026": {
+   "trades": 725,
+   "win_pct": 62.8,
+   "sum_r": 66.3,
+   "sharpe_monthly": 0.1266,
+   "sharpe_annual": 0.439,
+   "max_dd_r": 20.48,
+   "worst_month_r": -8.0,
+   "worst_year_r": -12.48,
+   "net_usd": 18857.5
+  },
+  "from_2017_07": {
+   "trades": 356,
+   "win_pct": 60.7,
+   "sum_r": 33.74,
+   "sharpe_monthly": 0.1246,
+   "sharpe_annual": 0.432,
+   "max_dd_r": 20.48,
+   "worst_month_r": -8.0,
+   "worst_year_r": -12.48,
+   "net_usd": 15390.5
+  }
+ },
+ "cap_2": {
+  "2003_2026": {
+   "trades": 572,
+   "win_pct": 61.2,
+   "sum_r": 39.23,
+   "sharpe_monthly": 0.0966,
+   "sharpe_annual": 0.335,
+   "max_dd_r": 10.49,
+   "worst_month_r": -5.5,
+   "worst_year_r": -6.5,
+   "net_usd": 8848.75
+  },
+  "from_2017_07": {
+   "trades": 267,
+   "win_pct": 58.8,
+   "sum_r": 16.44,
+   "sharpe_monthly": 0.0814,
+   "sharpe_annual": 0.282,
+   "max_dd_r": 10.49,
+   "worst_month_r": -5.5,
+   "worst_year_r": -6.5,
+   "net_usd": 6581.5
+  }
+ },
+ "cap_1": {
+  "2003_2026": {
+   "trades": 345,
+   "win_pct": 61.2,
+   "sum_r": 24.61,
+   "sharpe_monthly": 0.0977,
+   "sharpe_annual": 0.339,
+   "max_dd_r": 7.17,
+   "worst_month_r": -3.0,
+   "worst_year_r": -3.0,
+   "net_usd": 9176.75
+  },
+  "from_2017_07": {
+   "trades": 155,
+   "win_pct": 60.0,
+   "sum_r": 11.46,
+   "sharpe_monthly": 0.0934,
+   "sharpe_annual": 0.324,
+   "max_dd_r": 6.23,
+   "worst_month_r": -3.0,
+   "worst_year_r": -2.83,
+   "net_usd": 8187.75
+  }
+ },
+ "verdict": "NO IMPROVEMENT"
+}
