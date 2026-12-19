@@ -16,6 +16,7 @@ import pandas as pd
 
 URL = "https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=2y&interval=1d"
 URL_SINCE_2000 = "https://query1.finance.yahoo.com/v8/finance/chart/{sym}?period1=946684800&period2={now}&interval=1d"
+URL_SINCE_1950 = "https://query1.finance.yahoo.com/v8/finance/chart/{sym}?period1=-631152000&period2={now}&interval=1d"
 ET = ZoneInfo("America/New_York")
 
 
@@ -56,8 +57,10 @@ def fetch_daily(symbol: str, tick: float, retries: int = 4, rng: str = "2y", dro
         url = URL.format(sym=urllib.request.quote(symbol))
     elif rng == "since2000":                       # research only: daily bars from 2000 (range=max returns monthly bars)
         url = URL_SINCE_2000.format(sym=urllib.request.quote(symbol), now=int(time.time()))
+    elif rng == "since1950":                       # research only: long daily history of cash indexes
+        url = URL_SINCE_1950.format(sym=urllib.request.quote(symbol), now=int(time.time()))
     else:
-        raise ValueError("range must be 2y or since2000")
+        raise ValueError("range must be 2y, since2000 or since1950")
     last = None
     for k in range(retries):
         try:
