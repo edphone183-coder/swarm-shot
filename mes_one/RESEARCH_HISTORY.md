@@ -504,3 +504,11 @@ commit `e4f40fe`). Report: `reports/cycle_023/REPORT.md`. Stops of 0.5–2.0× t
 risk cap, on real futures. DOES NOT FIT: at today's prices nearly every trade risks more than $200; the only stop
 that fits (0.5×) breaks the rule (28–37% wins). Lead: a 1.5× stop beat 2.0× on the check years (seen after the fact).
 The current rule needs about $38,000 to trade one MES contract at 2% risk.
+
+## Cycle 024 — 2026-12-19 — New markets and a news filter
+
+Registered (`research/PREREGISTRATION_cycle_024.md`, commit `c81ab7f`). Report: `reports/cycle_024/REPORT.md`.
+Frozen RSI(2) on never-used markets: Dow (MYM) 203 trades 68.5% +$4,614; Russell (M2K) 62 trades 66.1% +$1,974;
+pooled p 0.023, registered verdict EVIDENCE OF AN EDGE. Robustness (after the verdict): in risk units p ≈ 0.08–0.10,
+Russell's profit all in 2026, markets correlated with ES/NQ. Gold and oil (exploratory) lost in risk units. News
+filter (skip FOMC/CPI/jobs-day dips): NO HELP; news-day dips made more per trade.

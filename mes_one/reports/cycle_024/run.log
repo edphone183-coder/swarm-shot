@@ -1,0 +1,12 @@
+MYM 2002-04-05 {'trades': 203, 'win_pct': 68.5, 'avg_win': 123.27, 'avg_loss': -195.63, 'profit_factor': 1.37, 'net_usd': 4614.0, 'net_per_trade': 22.73, 'max_drawdown_usd': 1037.5, 'p_one_sided_mean_gt_0': 0.0501}
+M2K 2017-07-10 {'trades': 62, 'win_pct': 66.1, 'avg_win': 164.38, 'avg_loss': -226.95, 'profit_factor': 1.41, 'net_usd': 1973.5, 'net_per_trade': 31.83, 'max_drawdown_usd': 1526.0, 'p_one_sided_mean_gt_0': 0.1288}
+MGC 2000-08-30 {'trades': 215, 'win_pct': 56.3, 'avg_win': 197.19, 'avg_loss': -219.59, 'profit_factor': 1.16, 'net_usd': 3219.0, 'net_per_trade': 14.97, 'max_drawdown_usd': 5158.0, 'p_one_sided_mean_gt_0': 0.2972}
+MCL 2000-08-23 {'trades': 157, 'win_pct': 61.1, 'avg_win': 177.62, 'avg_loss': -304.59, 'profit_factor': 0.92, 'net_usd': -1528.0, 'net_per_trade': -9.73, 'max_drawdown_usd': 4381.0, 'p_one_sided_mean_gt_0': 0.66}
+A: EVIDENCE OF AN EDGE 0.0228
+MES news {'trades': 16, 'win_pct': 43.8, 'net_usd': 638.0, 'net_per_trade': 39.88} other {'trades': 139, 'win_pct': 66.9, 'net_usd': 1915.75, 'net_per_trade': 13.78}
+MNQ news {'trades': 25, 'win_pct': 64.0, 'net_usd': 1275.0, 'net_per_trade': 51.0} other {'trades': 133, 'win_pct': 62.4, 'net_usd': 1881.5, 'net_per_trade': 14.15}
+B: NO HELP 0.158
+
+real	1m8.388s
+user	2m51.753s
+sys	0m0.457s

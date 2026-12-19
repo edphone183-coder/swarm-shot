@@ -150,3 +150,10 @@ Changes to the ranking above:
 2. RSI(2) held up (99 unseen trades, both markets positive) but is not statistically significant (p 0.19), its average
    loss exceeds its average win, and it lost on MNQ since 2025-07 (−$1,962).
 3. Cycle 021's recent-futures C_calm figures used a two-year feed with a short warm-up; corrected figures in cycle 022.
+
+## Cycle 024 update (2026-12-19)
+
+1. RSI(2)'s pass on Dow and Russell rests on dollar figures that grow with the index level; in risk units the
+   evidence is weaker (p ≈ 0.08–0.10) and Russell's profit comes from 2026 alone.
+2. The project has no live, verified economic calendar after 2025-04-07; news inputs cannot be used on paper yet
+   (and the cycle 024 news filter did not help).
