@@ -1,0 +1,136 @@
+{
+ "trades": 725,
+ "months": 284,
+ "first": "2003-03-31",
+ "last": "2026-11-19",
+ "mean_monthly_r": 0.2335,
+ "skew": -0.735,
+ "kurtosis": 7.398,
+ "deflated_sharpe": [
+  {
+   "n_trials": 1,
+   "sr_monthly": 0.1266,
+   "sr_annual": 0.439,
+   "sr0_monthly": 0.0,
+   "dsr_probability": 0.978,
+   "trusted": true
+  },
+  {
+   "n_trials": 10,
+   "sr_monthly": 0.1266,
+   "sr_annual": 0.439,
+   "sr0_monthly": 0.0936,
+   "dsr_probability": 0.7002,
+   "trusted": false
+  },
+  {
+   "n_trials": 100,
+   "sr_monthly": 0.1266,
+   "sr_annual": 0.439,
+   "sr0_monthly": 0.1504,
+   "dsr_probability": 0.3524,
+   "trusted": false
+  },
+  {
+   "n_trials": 1000,
+   "sr_monthly": 0.1266,
+   "sr_annual": 0.439,
+   "sr0_monthly": 0.1935,
+   "dsr_probability": 0.1437,
+   "trusted": false
+  },
+  {
+   "n_trials": 13000,
+   "sr_monthly": 0.1266,
+   "sr_annual": 0.439,
+   "sr0_monthly": 0.2333,
+   "dsr_probability": 0.0449,
+   "trusted": false
+  }
+ ],
+ "bootstrap_p_mean_le_0": 0.0183,
+ "holm": {
+  "c024_A_new_markets": {
+   "p": 0.0228,
+   "holm_adjusted": 0.1596
+  },
+  "c024_B_news": {
+   "p": 0.158,
+   "holm_adjusted": 0.948
+  },
+  "c020_walkforward_SPY": {
+   "p": 0.18,
+   "holm_adjusted": 0.948
+  },
+  "c022_rsi2": {
+   "p": 0.19,
+   "holm_adjusted": 0.948
+  },
+  "c020_walkforward_QQQ": {
+   "p": 0.23,
+   "holm_adjusted": 0.948
+  },
+  "c022_c_calm": {
+   "p": 0.37,
+   "holm_adjusted": 0.948
+  },
+  "c027_logistic": {
+   "p": 0.9826,
+   "holm_adjusted": 0.9826
+  }
+ },
+ "years": {
+  "sum_r_by_year": {
+   "2003": 9.87,
+   "2004": 3.29,
+   "2005": -0.15,
+   "2006": 4.23,
+   "2007": -4.18,
+   "2008": -1.0,
+   "2009": 7.08,
+   "2010": 0.63,
+   "2011": 1.5,
+   "2012": 2.75,
+   "2013": 2.57,
+   "2014": -1.92,
+   "2015": 3.79,
+   "2016": -1.42,
+   "2017": 10.79,
+   "2018": -12.48,
+   "2019": 0.98,
+   "2020": -0.15,
+   "2021": 14.75,
+   "2022": -5.48,
+   "2023": -0.27,
+   "2024": 7.9,
+   "2025": 6.24,
+   "2026": 16.99
+  },
+  "positive_years_pct": 62.5,
+  "sum_r": 66.3,
+  "sum_r_without_best_year": 49.31,
+  "best_year": "2026"
+ },
+ "by_market": {
+  "M2K": {
+   "trades": 67,
+   "sum_r": 0.96,
+   "win_pct": 65.7
+  },
+  "MES": {
+   "trades": 212,
+   "sum_r": 22.45,
+   "win_pct": 62.3
+  },
+  "MNQ": {
+   "trades": 231,
+   "sum_r": 15.72,
+   "win_pct": 59.3
+  },
+  "MYM": {
+   "trades": 215,
+   "sum_r": 27.17,
+   "win_pct": 66.0
+  }
+ }
+}

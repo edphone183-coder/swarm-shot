@@ -547,3 +547,10 @@ Registered (`research/PREREGISTRATION_cycle_030.md`, commit `fc5c72f`). Report: 
 gradient-boosting layer runs as paper shadow `rsi2_pullback_meta` on four markets, refitted each January on history
 plus the main rule's own closed paper trades; it can only skip entries and fails closed. Reproduces cycle 027
 exactly; sensitive to tiny feature changes (six-decimal rounding moved 4.5R).
+
+## Cycle 031 — 2026-12-19 — Trust audit
+
+Registered (`research/PREREGISTRATION_cycle_031.md`). Report: `reports/cycle_031/REPORT.md`. Main rule (725 trades,
+2003–2026): annual Sharpe 0.44 in R; deflated Sharpe probability 0.98 (N=1), 0.70 (N=10), 0.35 (N=100), 0.04
+(N=13,000). Fair N ≈ 10–100: roughly 35–70% chance the edge is real. No registered test since cycle 020 is
+significant after Holm correction (best 0.023 → 0.16).
