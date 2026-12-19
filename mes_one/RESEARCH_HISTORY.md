@@ -470,3 +470,10 @@ Registered (`research/PREREGISTRATION_cycle_019.md`, commit `8ebe3cc`). Report: 
 cycle 015 loop with a win-often shape (target a third of the stop) and a 75% win-rate requirement. 3,883 rules; on
 NQ 15m/60m and QQQ daily nothing had ≥ 75% wins and profit even in the search years; SPY daily found 95–96% win-rate
 rules (2000–2011) that lost in the check years. NO RULE FOUND.
+
+## Cycle 020 — 2026-12-19 — "Do better on the unseen ones"
+
+Registered (`research/PREREGISTRATION_cycle_020.md`, commit `d3aaec9`). Report: `reports/cycle_020/REPORT.md`. Robust
+rule ensemble (28 rules positive in every era on both markets) FAILED (QQQ −$4,968 on later years). Walk-forward
+gradient boosting on 35 indicators + 28 patterns, refitted yearly from 2008, made money on both markets out of sample
+(QQQ +$824, SPY +$5,658) but FAILED the p < 0.025 bar (0.23, 0.18). Lead only.

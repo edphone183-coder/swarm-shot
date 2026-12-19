@@ -119,3 +119,14 @@ Changes to the ranking above:
    only in rising markets. It should not be traded on the strength of 2015–2025.
 2. The daily-bar test is an approximation: ETF prices with a fixed futures ratio, no rolls, and every day that
    touches both stop and target counted as a stop.
+
+## Answering common doubts about autonomous trading AI (2026-12-19)
+
+| Doubt | What MES One does | What remains true |
+|---|---|---|
+| Leverage magnifies errors; a glitch can wipe an account | Simulation only; one contract; every trade has a stop; 17R circuit breaker pauses a version after an abnormal losing run | With a real small account one micro contract is already large (cycle 013: $1,000 accounts were wiped out in most paths) |
+| Black swans: history breaks down | No averaging down, no martingale; trend and calm filters kept the main rule out of the 10 worst days of 1999–2024 | Gaps can jump stops: worst trade −3R (2011-03-15); a new kind of crisis can be worse |
+| Overfitting and regime changes | Pre-registration, held-back years, Bonferroni, walk-forward models; 20 cycles, ~12,000 rules tested, nearly all rejected | The main rule itself lost money 2011–2016 (−39R); a regime change can do that again |
+| Latency and slippage vs HFT | Decides once a day on daily bars, so milliseconds do not matter; $7 per round trip includes slippage | Gap slippage at the open is real and modelled; fast intraday rules all failed after costs |
+| Liquidity traps, flash crashes, stop hunts | Only liquid index micros; nothing held into roll weeks; fills at the stop or worse, never better | Overnight and news gaps remain |
+| Regulation, accountability | Never connected to a broker; no orders; nothing like spoofing is possible | Any live use needs the owner's own decision and broker rules |

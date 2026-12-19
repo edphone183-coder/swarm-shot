@@ -1,0 +1,287 @@
+built in 1s
+robust rules: 28 (11s)
+walk-forward done (17s)
+{
+ "QQQ_1d": {
+  "ensemble": {
+   "from": "2014-05-09",
+   "trades": 246,
+   "longs": 162,
+   "win_pct": 26.0,
+   "net_usd": -4968.0,
+   "sum_r": -15.71,
+   "dd_r": 29.26,
+   "dd_usd": 13880.1,
+   "p": 0.72024,
+   "r_per_dd": -0.537,
+   "main_rule_same_years": {
+    "trades": 181,
+    "net_usd": 14687.9,
+    "sum_r": 50.72,
+    "dd_r": 14.91,
+    "r_per_dd": 3.402
+   }
+  },
+  "walkforward_gbm": {
+   "from": "2008-01-02",
+   "trades": 349,
+   "longs": 252,
+   "win_pct": 30.9,
+   "net_usd": 824.3,
+   "sum_r": 23.38,
+   "dd_r": 31.93,
+   "dd_usd": 17837.6,
+   "p": 0.23286,
+   "r_per_dd": 0.732,
+   "main_rule_same_years": {
+    "trades": 316,
+    "net_usd": 14645.94,
+    "sum_r": 40.24,
+    "dd_r": 39.45,
+    "r_per_dd": 1.02
+   }
+  }
+ },
+ "SPY_1d": {
+  "ensemble": {
+   "from": "2011-12-05",
+   "trades": 176,
+   "longs": 99,
+   "win_pct": 27.3,
+   "net_usd": 359.75,
+   "sum_r": -18.61,
+   "dd_r": 31.17,
+   "dd_usd": 2801.75,
+   "p": 0.80641,
+   "r_per_dd": -0.597,
+   "main_rule_same_years": {
+    "trades": 152,
+    "net_usd": 1467.5,
+    "sum_r": 3.23,
+    "dd_r": 33.33,
+    "r_per_dd": 0.097
+   }
+  },
+  "walkforward_gbm": {
+   "from": "2008-01-02",
+   "trades": 219,
+   "longs": 168,
+   "win_pct": 32.4,
+   "net_usd": 5658.0,
+   "sum_r": 22.83,
+   "dd_r": 19.48,
+   "dd_usd": 2670.5,
+   "p": 0.18186,
+   "r_per_dd": 1.172,
+   "main_rule_same_years": {
+    "trades": 219,
+    "net_usd": 2006.0,
+    "sum_r": 9.7,
+    "dd_r": 39.16,
+    "r_per_dd": 0.248
+   }
+  }
+ },
+ "verdict": {
+  "ensemble": "FAILED",
+  "walkforward_gbm": "FAILED"
+ }
+}
+robust rules: [
+{
+"side": "BUY",
+"conditions": [
+"adx14 in quintiles 3-3",
+"donchian_pos20 in quintiles 3-3"
+]
+},
+{
+"side": "BUY",
+"conditions": [
+"adx14 in quintiles 3-3",
+"stoch_k14 in quintiles 4-5"
+]
+},
+{
+"side": "BUY",
+"conditions": [
+"adx14 in quintiles 4-4",
+"gap in quintiles 3-3"
+]
+},
+{
+"side": "BUY",
+"conditions": [
+"adx14 in quintiles 4-5",
+"wk_dist_sma40 in quintiles 4-5"
+]
+},
+{
+"side": "BUY",
+"conditions": [
+"atr5_over_atr50 in quintiles 2-2",
+"dist_sma20 in quintiles 4-4"
+]
+},
+{
+"side": "BUY",
+"conditions": [
+"bb_pctb in quintiles 3-3",
+"wk_rsi14 in quintiles 2-2"
+]
+},
+{
+"side": "BUY",
+"conditions": [
+"bb_width in quintiles 2-2",
+"wk_rsi14 in quintiles 4-4"
+]
+},
+{
+"side": "BUY",
+"conditions": [
+"cci20 in quintiles 2-2",
+"rsi14 in quintiles 3-3"
+]
+},
+{
+"side": "BUY",
+"conditions": [
+"cci20 in quintiles 4-4",
+"dist_sma200 in quintiles 4-5"
+]
+},
+{
+"side": "BUY",
+"conditions": [
+"cci20 in quintiles 4-4",
+"macd in quintiles 5-5"
+]
+},
+{
+"side": "BUY",
+"conditions": [
+"dist_high252 in quintiles 4-5",
+"wk_rsi14 in quintiles 4-4"
+]
+},
+{
+"side": "BUY",
+"conditions": [
+"dist_sma20 in quintiles 3-3",
+"wk_rsi14 in quintiles 2-2"
+]
+},
+{
+"side": "BUY",
+"conditions": [
+"macd in quintiles 5-5",
+"rsi2 in quintiles 2-2"
+]
+},
+{
+"side": "SELL",
+"conditions": [
+"adx14 in quintiles 1-1",
+"gap in quintiles 2-2"
+]
+},
+{
+"side": "SELL",
+"conditions": [
+"adx14 in quintiles 1-1",
+"gap in quintiles 1-2"
+]
+},
+{
+"side": "SELL",
+"conditions": [
+"adx14 in quintiles 1-1",
+"ichimoku_conv_base in quintiles 1-2"
+]
+},
+{
+"side": "SELL",
+"conditions": [
+"adx14 in quintiles 1-1",
+"rsi2 in quintiles 4-5"
+]
+},
+{
+"side": "SELL",
+"conditions": [
+"adx14 in quintiles 1-1",
+"stoch_k14 in quintiles 5-5"
+]
+},
+{
+"side": "SELL",
+"conditions": [
+"adx14 in quintiles 1-1",
+"volume_z20 in quintiles 5-5"
+]
+},
+{
+"side": "SELL",
+"conditions": [
+"adx14 in quintiles 2-2",
+"di_diff in quintiles 3-3"
+]
+},
+{
+"side": "SELL",
+"conditions": [
+"adx14 in quintiles 2-2",
+"range_vs_atr in quintiles 3-3"
+]
+},
+{
+"side": "SELL",
+"conditions": [
+"atr5_over_atr50 in quintiles 4-5",
+"dist_sma50 in quintiles 4-4"
+]
+},
+{
+"side": "SELL",
+"conditions": [
+"close_location in quintiles 3-3",
+"gap in quintiles 1-1"
+]
+},
+{
+"side": "SELL",
+"conditions": [
+"close_location in quintiles 3-3",
+"sma20_slope in quintiles 2-2"
+]
+},
+{
+"side": "SELL",
+"conditions": [
+"day_of_week in quintiles 4-4",
+"dist_sma50 in quintiles 4-4"
+]
+},
+{
+"side": "SELL",
+"conditions": [
+"dist_sma50 in quintiles 4-4",
+"range_vs_atr in quintiles 3-3"
+]
+},
+{
+"side": "SELL",
+"conditions": [
+"donchian_pos20 in quintiles 3-3",
+"stoch_k14 in quintiles 4-5"
+]
+},
+{
+"side": "SELL",
+"conditions": [
+"ichimoku_conv_base in quintiles 3-3",
+"obv_slope20 in quintiles 5-5"
+]
+}
+]
