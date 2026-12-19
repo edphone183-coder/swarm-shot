@@ -1,0 +1,14 @@
+{
+ "market": "MNQ",
+ "feed_symbol": "NQ=F",
+ "usd_per_point": 2.0,
+ "tick": 0.25,
+ "fee_usd": 7.0,
+ "rule": "cycle 006 swing_long on daily bars + cycle 009 calm filter (C_calm), 3:1 after costs, one contract",
+ "start_date": "2026-12-21",
+ "last_processed_date": null,
+ "pending_entry": null,
+ "position": null,
+ "trades": [],
+ "log": []
+}

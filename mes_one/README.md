@@ -23,6 +23,8 @@ Six rule-based strategies lost money after costs on 58 days of 2026 data and aga
 **Latest result:** `reports/cycle_006/REPORT.md` — a multi-day long rule is the first to make money after
 costs (+$25,241 on seen data, +$8,270 on 33 unseen trades). It is not proven and the champion is still NO-TRADE.
 
+**Paper trading:** `paper/STATUS.md` (simulated, updated each weekday after the close).
+
 ## Run it
 
 ```bash

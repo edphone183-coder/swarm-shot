@@ -26,6 +26,12 @@
       "seq": 4,
       "ts": 1797630588.8395507,
       "version_id": "16f0b094ed4c5da828d68c733b749e98f287c3e7502fc711e8fda363f8e3bcc8"
+    },
+    {
+      "event": "register",
+      "seq": 5,
+      "ts": 1797658706.2428071,
+      "version_id": "6cdf56da218288a41a7b91ee5d04e8bfb518b49e9975621c0546de36b358bbaf"
     }
   ],
   "pareto_frontier": [],
@@ -49,6 +55,25 @@
       "rejections": [],
       "status": "challenger",
       "version_id": "16f0b094ed4c5da828d68c733b749e98f287c3e7502fc711e8fda363f8e3bcc8"
+    },
+    "6cdf56da218288a41a7b91ee5d04e8bfb518b49e9975621c0546de36b358bbaf": {
+      "code_version": "cycle-010",
+      "config": {
+        "calm_filter_lookback_days": 250,
+        "flat_in_roll_weeks": true,
+        "min_rr": 3.0,
+        "profile": "c700_daily_next_open",
+        "stop_daily_ranges": 1.0,
+        "strategy": "swing_long_calm_daily",
+        "trend_lookback_days": 200
+      },
+      "dataset_hash": "paper-forward-from-2026-12-21",
+      "notes": "paper trading forward from the 2026-12-21 close (paper/); cycle 009 C_calm; not promoted",
+      "promotion": null,
+      "provisional": false,
+      "rejections": [],
+      "status": "challenger",
+      "version_id": "6cdf56da218288a41a7b91ee5d04e8bfb518b49e9975621c0546de36b358bbaf"
     },
     "968ded4fb6b728e9b4f0faaae2cf5102b4d95587f523ac5df5fff34051ffd2bf": {
       "code_version": "cycle-001",

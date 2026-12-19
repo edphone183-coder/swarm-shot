@@ -1,6 +1,6 @@
 # PROJECT STATE — MES One
 
-Last updated: 2026-12-19, end of cycle 009.
+Last updated: 2026-12-19, cycle 010 (paper trading started).
 
 ## Current project status
 
@@ -41,6 +41,12 @@ qualified in either cycle. Not trading is the correct output of a system that ha
 None.
 
 ## Experimental challengers
+
+**Paper trading (cycle 010):** the 3:1 swing rule with the turbulent-market filter is tracked forward on daily
+end-of-day prices for MNQ and MES from the close of 2026-12-21 (`paper/STATUS.md`, `paper/ledger_*.json`,
+`python -m mesone.paper.run`, run each weekday after the close by a scheduled task). Simulation only. At the start
+both markets were below their 200-day average and turbulent, so the rule was flat; one MNQ contract's planned
+risk was about $1,640.
 
 **Cycle 009 warning: on daily Nasdaq data from 2000 to 2014, never seen before, this rule won 23.3% and lost
 $2,388.66; on SPY it made +$1,753.25.** **`swing_long` (cycle-006), registered as a challenger, not eligible for promotion.** Rule: buy at the evening
@@ -265,6 +271,7 @@ python -m mesone.pipeline.run_sessions                                  # cycle 
 python -m mesone.pipeline.run_noise_ny develop                          # cycle 005 run 1 (seen data)
 python -m mesone.pipeline.run_night                                     # cycle 006 run 1: overnight rule (FAILED after costs)
 python -m mesone.pipeline.run_swing run3_seen                           # cycle 006: swing rule on seen NQ and ES, corrected learner, $10,000 account
+python -m mesone.paper.run                                             # cycle 010: daily paper-trading step (simulation only)
 python -m mesone.pipeline.run_daily_swing                               # cycle 009: swing rule and variants on daily QQQ/SPY 1999-2024
 python -m mesone.pipeline.run_winrate                                   # cycle 008: swing entries, 75% vs 3:1 shapes (opened the ES sealed period once)
 python -m mesone.pipeline.run_daytrade develop                         # cycle 007: same-day rules on seen data (none qualified)

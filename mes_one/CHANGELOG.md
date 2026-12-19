@@ -1,5 +1,13 @@
 # Changelog
 
+## cycle-010 — 2026-12-19
+
+Forward paper trading of the 3:1 swing rule with the turbulent-market filter, MNQ and MES. Simulation only.
+
+### Added
+- `mesone/paper/` (end-of-day price fetch with schema checks, a day-by-day engine identical to the daily backtest
+  plus a roll-week rule, the daily run and status page), `paper/` ledgers, `tests/test_paper.py`.
+
 ## cycle-009 — 2026-12-19
 
 The 3:1 swing rule on daily data back to 1999. It failed on Nasdaq 2000–2014; a calm-market filter cut losses.
