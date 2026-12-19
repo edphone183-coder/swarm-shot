@@ -29,7 +29,7 @@ ES 2022-06-16 to 2024-02-12 (199 days, MES economics): `last30` 191 trades, −$
 −$872.50; `day_trend_long` 104 trades, 47.1% wins, **+$357.00** (+$1,085.00 before costs). Only one dataset was
 positive for any rule, so none qualified.
 
-Independent audit: 5,742 trades, 0 failures, 0 mismatches. No trade held past 15:55.
+Independent audit: 6,042 trades, 0 failures, 0 mismatches. No trade held past 15:55.
 
 ## What it means
 
@@ -43,7 +43,7 @@ the move a trade is open for, not cleverness.
 1 previous version `cycle-006`; 2 new `cycle-007` (no candidate); 3 code: `mesone/sessions/daytrade.py`,
 `mesone/pipeline/run_daytrade.py`, `tests/test_daytrade.py`; 4–5 three same-day rules, registered in
 `research/PREREGISTRATION_cycle_007.md` (commit `fac7c4b`); 6 NQ 2015–2025 and unsealed ES, both seen; 7 no new
-dates; 8 5,742 simulated trades; 9 no learner; 10 six scenarios; 11–22 in the table above; 23 one-bar delay
+dates; 8 6,042 simulated trades; 9 no learner; 10 six scenarios; 11–22 in the table above; 23 one-bar delay
 throughout; 24 losing at every fee from $2.50 to $12.00 on NQ; 25 not applicable to losing rules; 26 `last30`
 and `last30_trend` daily intervals are below zero; 27 736 tests passed, 1 expected failure; 28 the cost
 assumption is unverified (real MNQ costs are probably $2–4 including slippage; the rules lose at $2.50 too);
