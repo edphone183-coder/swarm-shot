@@ -600,3 +600,10 @@ Registered (`research/PREREGISTRATION_cycle_037.md`). Report: `reports/cycle_037
 Registered (`research/PREREGISTRATION_cycle_038.md`). Report: `reports/cycle_038/REPORT.md`. Both challengers NOT
 BETTER than the v1 learning layer (+47.9R kept, drawdown 9.2R): ensemble +45.5R / 11.0R; more context +41.2R / 8.1R;
 Holm p 0.16 each. Risk desk added to the daily STATUS (read-only).
+
+## Engineering — 2026-12-19 — Paper engine about 15x faster, results unchanged
+
+`mesone/paper/pullback_engine.py` now computes the indicators once per call instead of once per day (all are trailing
+windows or recursive averages from the first row). The old path stays as `step(..., fast=False)`. Checks: tests
+`tests/test_pullback_fast.py`; full 2000–2026 backtests identical trade for trade on MES, MNQ, MYM, M2K (34s → 2s per
+market); `paper/meta_training.csv` rebuilt byte-identical in 4.7s. No trading result changes.

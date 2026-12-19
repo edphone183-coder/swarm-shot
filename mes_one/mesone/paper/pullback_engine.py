@@ -28,17 +28,30 @@ def new_state(market: str, symbol: str, usd_per_point: float, tick: float, start
             "trades": [], "log": []}
 
 
-def step(state: dict, hist: pd.DataFrame, use_rolls: bool = True, entry_filter=None) -> list[dict]:
+def _features_all(hist: pd.DataFrame, state: dict) -> pd.DataFrame:
+    """Features for every row of `hist` in one pass. Every input is a trailing window or a recursive average that
+    starts at the first row, so row j equals what features() gives on hist rows 0..j (checked in
+    tests/test_pullback_fast.py and by comparing whole backtests trade by trade)."""
+    b = DailyBars(state["market"], hist["date"].to_numpy("datetime64[D]"), *(hist[k].to_numpy(float) for k in "ohlc"),
+                  state["usd_per_point"], state["tick"])
+    return features(b).set_axis(hist.index)
+
+
+def step(state: dict, hist: pd.DataFrame, use_rolls: bool = True, entry_filter=None, fast: bool = True) -> list[dict]:
     """entry_filter (optional, cycle 030): callable(market, hist_up_to_today, date) -> (keep, info). It can only skip an
     entry; it never changes a stop, the contract count or a risk limit. Every signal it sees is logged in state["signals"]."""
     events = []
     last = state["last_processed_date"]
     todo = hist[hist["date"] > last] if last else hist[hist["date"] >= state["start_date"]]
     M, tick = state["usd_per_point"], state["tick"]
+    fa = _features_all(hist, state) if fast and len(todo) else None
     for j in todo.index:
-        upto = hist.loc[:j]
-        b = DailyBars(state["market"], upto["date"].to_numpy("datetime64[D]"), *(upto[k].to_numpy(float) for k in "ohlc"), M, tick)
-        f = features(b)
+        if fa is not None:
+            f = fa.loc[[j]]                                             # one row; .iat[-1] / .iloc[-1] below read row j
+        else:                                                           # reference path: recompute on rows 0..j
+            upto = hist.loc[:j]
+            b = DailyBars(state["market"], upto["date"].to_numpy("datetime64[D]"), *(upto[k].to_numpy(float) for k in "ohlc"), M, tick)
+            f = features(b)
         row = hist.loc[j]; d = row["date"]
         ev = {"date": d, "o": row.o, "h": row.h, "l": row.l, "c": row.c, "actions": []}
         pos = state["position"]
@@ -76,7 +89,7 @@ def step(state: dict, hist: pd.DataFrame, use_rolls: bool = True, entry_filter=N
             if (bool(f["entry"].iat[-1]) and not blocked and cap is not None
                     and state.get("stop_ranges", STOP_RANGES) * float(lr.usual_range) * M + COST_USD > cap):
                 ev["actions"].append(f"skip: risk above the ${cap:.0f} cap")
-            elif bool(f["entry"].iat[-1]) and not blocked and entry_filter is not None and not _ask(state, entry_filter, upto, d, ev):
+            elif bool(f["entry"].iat[-1]) and not blocked and entry_filter is not None and not _ask(state, entry_filter, hist.loc[:j], d, ev):
                 pass
             elif bool(f["entry"].iat[-1]) and not blocked:
                 state["pending_entry"] = {"decided": d, "usual_range": float(lr.usual_range), "journal": {
