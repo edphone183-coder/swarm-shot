@@ -25,6 +25,9 @@ CALM_LOOKBACK = 250
 COST_USD = 7.0
 MIN_RR = 3.0
 VARIANTS = ("A_baseline", "B_pullback", "C_calm", "D_pullback_calm")
+# Paper-only version added in cycle 017: C_calm entries with a wide stop (2x ATR(14)), still 3:1 after costs.
+PAPER_VARIANTS = VARIANTS + ("C_calm_wide",)
+WIDE_ATR_MULT, ATR_LOOKBACK = 2.0, 14
 
 
 def features(b: DailyBars) -> pd.DataFrame:
@@ -37,14 +40,25 @@ def features(b: DailyBars) -> pd.DataFrame:
     f["rel_range_typical"] = f["rel_range"].rolling(CALM_LOOKBACK, min_periods=CALM_LOOKBACK // 2).median()
     f["short_avg"] = c.rolling(PULLBACK_AVG, min_periods=PULLBACK_AVG).mean()
     f["up"] = c > f["trend_avg"]
+    hi, lo = pd.Series(b.h), pd.Series(b.l)
+    tr = pd.concat([hi - lo, (hi - c.shift()).abs(), (lo - c.shift()).abs()], axis=1).max(axis=1)
+    f["atr14"] = tr.ewm(alpha=1 / ATR_LOOKBACK, adjust=False, min_periods=ATR_LOOKBACK).mean()
     return f
+
+
+def stop_distance(f: pd.DataFrame, i: int, variant: str) -> float:
+    """Points from the decision close to the stop."""
+    if variant == "C_calm_wide":
+        return WIDE_ATR_MULT * float(f["atr14"].iat[i])
+    return STOP_RANGES * float(f["usual_range"].iat[i])
 
 
 def entry_ok(f: pd.DataFrame, variant: str) -> np.ndarray:
     base = f["up"].to_numpy() & f["usual_range"].notna().to_numpy()
     pull = (f["close"] < f["short_avg"]).to_numpy()
     calm = (f["rel_range"] <= f["rel_range_typical"]).to_numpy()
-    return {"A_baseline": base, "B_pullback": base & pull, "C_calm": base & calm, "D_pullback_calm": base & pull & calm}[variant]
+    return {"A_baseline": base, "B_pullback": base & pull, "C_calm": base & calm, "D_pullback_calm": base & pull & calm,
+            "C_calm_wide": base & calm & f["atr14"].notna().to_numpy()}[variant]
 
 
 @dataclass
@@ -76,7 +90,7 @@ def simulate(b: DailyBars, variant: str, start: int = 0, end: int | None = None)
     while i < n - 1:
         if not ok[i]:
             i += 1; continue
-        dist = STOP_RANGES * float(f["usual_range"].iat[i])
+        dist = stop_distance(f, i, variant)
         stop = math.floor((b.c[i] - dist) / b.tick) * b.tick
         e = i + 1
         fill = b.o[e]

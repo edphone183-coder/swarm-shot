@@ -449,3 +449,9 @@ Registered before running (`research/PREREGISTRATION_cycle_016.md`, commit `9cae
 `reports/cycle_016/REPORT.md`. 3,534 combinations of 28 patterns × direction × 5 charts × market condition × 3 stop
 placements at 3:1. 345 made money in the search years; the 20 best were checked on later years; none survived. NO
 PATTERN FOUND. Stop lesson: a wide stop (2× ATR) lost the least on 4 of 5 charts; stops behind the pattern were no better.
+
+## Cycle 017 — 2026-12-19 — wide-stop paper version
+
+Registered (`research/PREREGISTRATION_cycle_017.md`): `C_calm_wide`, the main paper rule's entries with a 2× ATR(14)
+stop, still 3:1 after costs, added as a paper shadow version under the unchanged monthly learning rule. No new
+backtest evidence; history shown for context only.

@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 
 from mesone.daily.data import DailyBars
-from mesone.daily.swing import COST_USD, MIN_RR, STOP_RANGES, entry_ok, features
+from mesone.daily.swing import COST_USD, MIN_RR, entry_ok, features, stop_distance
 from mesone.sessions.swing import in_roll_week
 
 RULE = "C_calm"          # the main paper rule at the start; shadow versions run beside it
@@ -91,7 +91,7 @@ def step(state: dict, hist: pd.DataFrame, use_rolls: bool = True) -> list[dict]:
         if pos is None and state["pending_entry"] is None and d >= state["start_date"]:
             blocked = use_rolls and (roll_week(d) or roll_week(next_weekday(d)))
             if bool(entry_ok(f, state.get("variant", RULE))[-1]) and not blocked:
-                dist = STOP_RANGES * float(f["usual_range"].iat[-1])
+                dist = stop_distance(f, len(f) - 1, state.get("variant", RULE))
                 stop = math.floor((float(row.c) - dist) / tick) * tick
                 last = f.iloc[-1]
                 state["pending_entry"] = {"decided": d, "stop": stop, "journal": {   # conditions at the decision, for review

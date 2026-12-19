@@ -12,7 +12,7 @@ import json
 import sys
 from pathlib import Path
 
-from mesone.daily.swing import VARIANTS
+from mesone.daily.swing import PAPER_VARIANTS as VARIANTS
 from mesone.paper.engine import RULE, new_state, step, summary
 from mesone.paper.fetch import ET, fetch_daily
 from mesone.paper.learn import load_main, review
@@ -93,7 +93,7 @@ def write_status() -> None:
         real = s["net_usd"] + s["trades"] * (7.0 - REAL_COST[m])
         out.append(f"| {m} | {s['days_processed']} | {s['trades']} | {s['wins']} | {wr} | ${s['net_usd']:,.2f} | ${real:,.2f} (${REAL_COST[m]:.2f}) | "
                    f"{'$%.2f' % s['worst_trade_usd'] if s['worst_trade_usd'] is not None else '—'} | ${s['max_drawdown_usd']:,.2f} | {now_txt} |")
-    out += ["", "## Shadow versions (same days, same fees, same rule apart from the entry filter)", "",
+    out += ["", "## Shadow versions (same days, same fees; they differ in the entry filter, and C_calm_wide in the stop: 2x ATR)", "",
             "| Version | Trades | Wins | Win rate | Net | Drawdown |", "|---|---|---|---|---|---|"]
     from mesone.paper.learn import pooled
     for v in VARIANTS:

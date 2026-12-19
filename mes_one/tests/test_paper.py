@@ -1,5 +1,6 @@
 """Paper trader: same trades as the backtest, one day at a time; feed parsing; incomplete bars."""
 import datetime as dt
+import math
 import json
 
 import numpy as np
@@ -51,7 +52,7 @@ def test_feed_parsing_and_forming_bar():
 
 
 def test_every_version_matches_its_backtest():
-    from mesone.daily.swing import VARIANTS
+    from mesone.daily.swing import PAPER_VARIANTS as VARIANTS
     b = bars(n=700, seed=14, drift=0.0006)
     hist = pd.DataFrame({"date": [str(d) for d in b.date], "o": b.o, "h": b.h, "l": b.l, "c": b.c})
     for v in VARIANTS:
@@ -93,3 +94,19 @@ def test_rsi2_paper_engine_matches_its_backtest():
     assert len(ref) > 5
     assert [(str(b.date[r.entered]), str(b.date[r.exited]), round(r.net_usd, 2), r.reason) for r in ref] == \
            [(t["entry_date"], t["exit_date"], t["net_usd"], t["reason"]) for t in st["trades"]]
+
+
+def test_wide_version_uses_a_2x_atr_stop_and_3_to_1():
+    from mesone.daily.swing import features
+    b = bars(n=700, seed=14, drift=0.0006)
+    hist = pd.DataFrame({"date": [str(d) for d in b.date], "o": b.o, "h": b.h, "l": b.l, "c": b.c})
+    st = new_state("T", "T", 80.0, 0.01, hist["date"].iat[0], "C_calm_wide")
+    step(st, hist, use_rolls=False)
+    f = features(b)
+    dates = [str(d) for d in b.date]
+    assert len(st["trades"]) > 3
+    for t in st["trades"]:
+        i = dates.index(t["decided"])
+        expect = math.floor((b.c[i] - 2.0 * f["atr14"].iat[i]) / 0.01) * 0.01
+        assert abs(t["stop"] - expect) < 1e-9
+        assert (t["target"] - t["entry"]) * 80 - 7 >= 3 * t["risk_usd"] - 1e-6
