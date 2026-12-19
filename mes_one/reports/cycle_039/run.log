@@ -1,0 +1,7 @@
+MES {'trades': 314, 'win_pct': 53.2, 'mean_r': 0.0395, 'sum_r': 12.39, 'net_usd': 5459.5, 'p': 0.2234, 'exits': {'month_exit': 210, 'stop': 103, 'stop_gap': 1}, 'first': '2000-10-27', 'last': '2026-12-03'}
+MNQ {'trades': 314, 'win_pct': 52.9, 'mean_r': 0.0384, 'sum_r': 12.05, 'net_usd': 12025.0, 'p': 0.2323, 'exits': {'month_exit': 210, 'stop': 102, 'stop_gap': 2}, 'first': '2000-10-27', 'last': '2026-12-03'}
+MYM {'trades': 295, 'win_pct': 50.8, 'mean_r': 0.0055, 'sum_r': 1.64, 'net_usd': 2448.0, 'p': 0.4573, 'exits': {'month_exit': 200, 'stop': 93, 'stop_gap': 2}, 'first': '2002-05-29', 'last': '2026-12-03'}
+M2K {'trades': 112, 'win_pct': 52.7, 'mean_r': 0.0641, 'sum_r': 7.18, 'net_usd': 2605.0, 'p': 0.2271, 'exits': {'month_exit': 79, 'stop': 32, 'stop_gap': 1}, 'first': '2017-08-29', 'last': '2026-12-03'}
+POOLED {'trades': 1035, 'win_pct': 52.4, 'mean_r': 0.0321, 'sum_r': 33.25, 'net_usd': 22537.5, 'p_one_sided': 0.1281, 'mean_r_2000_2012': 0.0216, 'n_2000_2012': 422, 'mean_r_2013_2026': 0.0394, 'n_2013_2026': 613}
+MARKS {'p_lt_0_05': False, 'three_of_four_positive': True, 'both_halves_positive': np.True_} VERDICT WEAK
+COMBINED {'corr_yearly_r': -0.186, 'losing_years_rsi2': 9, 'losing_years_tom': 9, 'losing_years_both': 10, 'of': 22, 'sum_r_rsi2': 39.44, 'sum_r_tom': 18.48}

@@ -607,3 +607,9 @@ Holm p 0.16 each. Risk desk added to the daily STATUS (read-only).
 windows or recursive averages from the first row). The old path stays as `step(..., fast=False)`. Checks: tests
 `tests/test_pullback_fast.py`; full 2000–2026 backtests identical trade for trade on MES, MNQ, MYM, M2K (34s → 2s per
 market); `paper/meta_training.csv` rebuilt byte-identical in 4.7s. No trading result changes.
+
+## Cycle 039 — 2026-12-19 — Turn-of-the-month second engine
+
+Registered (`research/PREREGISTRATION_cycle_039.md`). Report: `reports/cycle_039/REPORT.md`. WEAK: 1,035 trades on the four
+index micros 2000–2026, +0.032R a trade (+$22.5k at one contract), positive in all four markets and both halves, but
+p 0.13; a third of trades stopped out; it did not cut losing years when added to RSI(2). Nothing added to paper.
