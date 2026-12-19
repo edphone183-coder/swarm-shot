@@ -24,7 +24,7 @@ days the result is −$1.00.
 | NQ 2026 | 46 / 82.6% / +$3,823.00 | 11 / 45.5% / +$6,483.00 |
 | ES 2026 | 49 / 77.6% / +$870.75 | 13 / 23.1% / −$21.00 |
 | RTY 2026 | 45 / 80.0% / +$909.50 | 9 / 55.6% / +$1,808.00 |
-| **All** | **1,524 / 77.4% / +$9,752.75** | 379 / 36.4% / +$35,235.75 |
+| **All** | **1,524 / 77.4% / +$9,752.75** | 379 / 37.2% / +$35,235.75 |
 
 The 2026 entries were seen in cycle 006; this shape was not. The secondary shape (stop three daily ranges,
 target one) also won about 75% on NQ 2015–2025 (+$21,988.50) but risked $946 per trade on average and up to $3,128
