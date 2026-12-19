@@ -9,3 +9,5 @@ checkpoints/*.pkl
 data/raw/**/*.parquet
 data/raw/hf_econ_calendar/*.csv
 data/raw/hf_lynx_sample/README.md
+data/raw/hf_qqq_daily/*.csv
+data/raw/hf_spy_daily/*.jsonl
