@@ -12,7 +12,7 @@ import pandas as pd
 
 from mesone.daily.data import DailyBars
 from mesone.daily.pullback import STOP_RANGES, features
-from mesone.paper.engine import next_weekday, roll_week
+from mesone.paper.engine import check_breaker, next_weekday, roll_week
 
 NAME = "rsi2_pullback"
 COST_USD = 7.0
@@ -61,7 +61,10 @@ def step(state: dict, hist: pd.DataFrame, use_rolls: bool = True) -> list[dict]:
                 state["trades"].append({**pos, "exit_date": d, "exit": x[0], "reason": x[1], "net_usd": round(net, 2)})
                 state["position"] = pos = None
                 ev["actions"].append(f"SELL 1 at {x[0]} ({x[1]}), net ${net:.2f}")
-        if pos is None and state["pending_entry"] is None and d >= state["start_date"]:
+                note = check_breaker(state, d)
+                if note:
+                    ev["actions"].append(note)
+        if pos is None and state["pending_entry"] is None and d >= state["start_date"] and not state.get("paused"):
             blocked = use_rolls and (roll_week(d) or roll_week(next_weekday(d)))
             if bool(f["entry"].iat[-1]) and not blocked:
                 lr = f.iloc[-1]

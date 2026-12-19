@@ -5,14 +5,14 @@
 
 **Main version now: `C_calm`.** Shadow versions run beside it on the same days; see the learning rule below.
 
-Updated 2026-12-19 03:17 EST. Rule: the 3:1 swing rule with the turbulent-market filter (cycle 009 `C_calm`), on daily
+Updated 2026-12-19 03:27 EST. Rule: the 3:1 swing rule with the turbulent-market filter (cycle 009 `C_calm`), on daily
 end-of-day futures prices from Yahoo Finance (third-party, delayed, unverified). One micro contract per
 market, $7 per round trip. Decisions counted from the close of 2026-12-21; nothing before that is counted.
 
-| Market | Days | Trades | Wins | Win rate | Net at $7 | Net at real cost | Worst trade | Drawdown | Now |
-|---|---|---|---|---|---|---|---|---|---|
-| MNQ | 0 | 0 | 0 | — | $0.00 | $0.00 ($2.88) | — | $0.00 | flat |
-| MES | 0 | 0 | 0 | — | $0.00 | $0.00 ($4.38) | — | $0.00 | flat |
+| Market | Days | Trades | Wins | Win rate | Net at $7 | Net at real cost | Worst trade | Drawdown | Drawdown in risk units (breaker at 17) | Now |
+|---|---|---|---|---|---|---|---|---|---|---|
+| MNQ | 0 | 0 | 0 | — | $0.00 | $0.00 ($2.88) | — | $0.00 | 0.0R | flat |
+| MES | 0 | 0 | 0 | — | $0.00 | $0.00 ($4.38) | — | $0.00 | 0.0R | flat |
 
 ## Shadow versions (same days, same fees; they differ in the entry filter, and C_calm_wide in the stop: 2x ATR)
 
@@ -43,3 +43,6 @@ Switches so far: none.
 Every decision and fill is in `ledger_<market>.json` (append-only log). Expect long flat spells: the rule
 only buys in calm uptrends and stays out of contract-roll weeks. One micro Nasdaq contract risks several
 hundred dollars per trade at current prices, more than the project's 0.5% limit on a $10,000 account.
+
+Circuit breaker (research/PREREGISTRATION_cycle_018.md): a version stops taking new entries in a market once its
+drawdown there reaches 17 times the risk of one trade (its worst since 2015). Only the owner can lift it.

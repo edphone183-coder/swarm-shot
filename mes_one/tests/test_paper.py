@@ -110,3 +110,17 @@ def test_wide_version_uses_a_2x_atr_stop_and_3_to_1():
         expect = math.floor((b.c[i] - 2.0 * f["atr14"].iat[i]) / 0.01) * 0.01
         assert abs(t["stop"] - expect) < 1e-9
         assert (t["target"] - t["entry"]) * 80 - 7 >= 3 * t["risk_usd"] - 1e-6
+
+
+def test_circuit_breaker_pauses_new_entries_only():
+    from mesone.paper.engine import BREAKER_R, check_breaker
+    st = new_state("T", "T", 80.0, 0.01, "2027-01-01")
+    st["trades"] = [{"net_usd": -100.0, "risk_usd": 100.0}] * int(BREAKER_R - 1)
+    assert check_breaker(st) is None and not st.get("paused")
+    st["trades"] = st["trades"] + [{"net_usd": -100.0, "risk_usd": 100.0}]
+    assert check_breaker(st, "2027-05-01") and st["paused"]["since"] == "2027-05-01"
+    b = bars(n=700, seed=11, drift=0.0006)
+    hist = pd.DataFrame({"date": [str(d) for d in b.date], "o": b.o, "h": b.h, "l": b.l, "c": b.c})
+    st2 = new_state("T", "T", 80.0, 0.01, hist["date"].iat[0]); st2["paused"] = {"since": "x"}
+    step(st2, hist, use_rolls=False)
+    assert st2["trades"] == [] and st2["pending_entry"] is None

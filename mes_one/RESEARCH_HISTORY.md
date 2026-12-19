@@ -455,3 +455,11 @@ PATTERN FOUND. Stop lesson: a wide stop (2× ATR) lost the least on 4 of 5 chart
 Registered (`research/PREREGISTRATION_cycle_017.md`): `C_calm_wide`, the main paper rule's entries with a 2× ATR(14)
 stop, still 3:1 after costs, added as a paper shadow version under the unchanged monthly learning rule. No new
 backtest evidence; history shown for context only.
+
+## Cycle 018 — 2026-12-19 — "Barely lose"
+
+Registered before running (`research/PREREGISTRATION_cycle_018.md`, commit `066b130`). Report:
+`reports/cycle_018/REPORT.md`. Breakeven stop FAILED (fewer full losses but worse drawdown; SPY +$2,857 → +$298).
+Walk-forward "looks like a loser" filter FAILED (SPY better, QQQ +$13,220 → −$611). A 17R circuit breaker was added to
+all paper ledgers. Correction: cycle 012's dollar drawdowns were at historical prices; in risk units the main rule's
+worst drawdown was 39R (2011–2016).

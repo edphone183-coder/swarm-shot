@@ -88,7 +88,10 @@ def step(state: dict, hist: pd.DataFrame, use_rolls: bool = True) -> list[dict]:
                 state["trades"].append({**pos, "exit_date": d, "exit": x[0], "reason": x[1], "net_usd": round(net, 2)})
                 state["position"] = pos = None
                 ev["actions"].append(f"SELL 1 at {x[0]} ({x[1]}), net ${net:.2f}")
-        if pos is None and state["pending_entry"] is None and d >= state["start_date"]:
+                note = check_breaker(state, d)
+                if note:
+                    ev["actions"].append(note)
+        if pos is None and state["pending_entry"] is None and d >= state["start_date"] and not state.get("paused"):
             blocked = use_rolls and (roll_week(d) or roll_week(next_weekday(d)))
             if bool(entry_ok(f, state.get("variant", RULE))[-1]) and not blocked:
                 dist = stop_distance(f, len(f) - 1, state.get("variant", RULE))
@@ -107,6 +110,27 @@ def step(state: dict, hist: pd.DataFrame, use_rolls: bool = True) -> list[dict]:
     return events
 
 
+BREAKER_R = 17.0        # research/PREREGISTRATION_cycle_018.md: worst drawdown since 2015, in units of risk
+
+
+def drawdown_r(trades: list[dict]) -> float:
+    r = np.array([t["net_usd"] / t["risk_usd"] for t in trades if t.get("risk_usd")]) if trades else np.zeros(0)
+    eq = np.concatenate([[0.0], np.cumsum(r)])
+    return float(np.max(np.maximum.accumulate(eq) - eq))
+
+
+def check_breaker(state: dict, today: str | None = None) -> str | None:
+    """Pause new entries once the ledger's drawdown reaches BREAKER_R. Only the owner lifts it (edit the ledger)."""
+    if state.get("paused"):
+        return None
+    dd = drawdown_r(state["trades"])
+    if dd >= BREAKER_R:
+        state["paused"] = {"since": today or state.get("last_processed_date"), "drawdown_r": round(dd, 2),
+                           "note": "PAUSED - needs the owner's review; open trades still exit by their rules"}
+        return f"{state['market']} {state.get('variant')}: circuit breaker - drawdown {dd:.1f}R reached {BREAKER_R:.0f}R, new entries paused"
+    return None
+
+
 def summary(state: dict) -> dict:
     tr = state["trades"]
     net = np.array([t["net_usd"] for t in tr]) if tr else np.zeros(0)
@@ -114,5 +138,6 @@ def summary(state: dict) -> dict:
     return {"trades": len(tr), "wins": int((net > 0).sum()), "win_rate": round(float((net > 0).mean()), 4) if len(net) else None,
             "net_usd": round(float(net.sum()), 2), "worst_trade_usd": round(float(net.min()), 2) if len(net) else None,
             "max_drawdown_usd": round(float(np.max(np.maximum.accumulate(eq) - eq)), 2),
-            "open_position": state["position"], "pending_entry": state["pending_entry"],
+            "open_position": state["position"], "pending_entry": state["pending_entry"], "paused": state.get("paused"),
+            "drawdown_r": round(drawdown_r(tr), 2),
             "days_processed": sum(1 for e in state["log"] if e["date"] >= state["start_date"])}

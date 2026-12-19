@@ -78,7 +78,7 @@ def write_status() -> None:
            f"Updated {now}. Rule: the 3:1 swing rule with the turbulent-market filter (cycle 009 `C_calm`), on daily",
            "end-of-day futures prices from Yahoo Finance (third-party, delayed, unverified). One micro contract per",
            f"market, $7 per round trip. Decisions counted from the close of {START_DATE}; nothing before that is counted.", "",
-           "| Market | Days | Trades | Wins | Win rate | Net at $7 | Net at real cost | Worst trade | Drawdown | Now |", "|---|---|---|---|---|---|---|---|---|---|"]
+           "| Market | Days | Trades | Wins | Win rate | Net at $7 | Net at real cost | Worst trade | Drawdown | Drawdown in risk units (breaker at 17) | Now |", "|---|---|---|---|---|---|---|---|---|---|---|"]
     main = load_main(DIR)["main"]
     out.insert(5, f"**Main version now: `{main}`.** Shadow versions run beside it on the same days; see the learning rule below.\n")
     for m in MARKETS:
@@ -86,13 +86,13 @@ def write_status() -> None:
         if not p.exists():
             continue
         st = json.loads(p.read_text()); s = summary(st)
-        now_txt = ("long since " + s["open_position"]["entry_date"] + f" at {s['open_position']['entry']}, stop {s['open_position']['stop']}, "
+        now_txt = ("PAUSED by the circuit breaker (owner review needed); " if s["paused"] else "") + ("long since " + s["open_position"]["entry_date"] + f" at {s['open_position']['entry']}, stop {s['open_position']['stop']}, "
                    f"target {s['open_position']['target']}") if s["open_position"] else (
                    "buying at next open" if s["pending_entry"] else "flat")
         wr = f"{s['win_rate']:.1%}" if s["win_rate"] is not None else "—"
         real = s["net_usd"] + s["trades"] * (7.0 - REAL_COST[m])
         out.append(f"| {m} | {s['days_processed']} | {s['trades']} | {s['wins']} | {wr} | ${s['net_usd']:,.2f} | ${real:,.2f} (${REAL_COST[m]:.2f}) | "
-                   f"{'$%.2f' % s['worst_trade_usd'] if s['worst_trade_usd'] is not None else '—'} | ${s['max_drawdown_usd']:,.2f} | {now_txt} |")
+                   f"{'$%.2f' % s['worst_trade_usd'] if s['worst_trade_usd'] is not None else '—'} | ${s['max_drawdown_usd']:,.2f} | {s['drawdown_r']:.1f}R | {now_txt} |")
     out += ["", "## Shadow versions (same days, same fees; they differ in the entry filter, and C_calm_wide in the stop: 2x ATR)", "",
             "| Version | Trades | Wins | Win rate | Net | Drawdown |", "|---|---|---|---|---|---|"]
     from mesone.paper.learn import pooled
@@ -122,7 +122,9 @@ def write_status() -> None:
             "", "Switches so far: " + ("; ".join(f"{h['date']}: {h['from']} -> {h['to']}" for h in hist) if hist else "none.")]
     out += ["", "Every decision and fill is in `ledger_<market>.json` (append-only log). Expect long flat spells: the rule",
             "only buys in calm uptrends and stays out of contract-roll weeks. One micro Nasdaq contract risks several",
-            "hundred dollars per trade at current prices, more than the project's 0.5% limit on a $10,000 account."]
+            "hundred dollars per trade at current prices, more than the project's 0.5% limit on a $10,000 account.",
+            "", "Circuit breaker (research/PREREGISTRATION_cycle_018.md): a version stops taking new entries in a market once its",
+            "drawdown there reaches 17 times the risk of one trade (its worst since 2015). Only the owner can lift it."]
     (DIR / "STATUS.md").write_text("\n".join(out) + "\n")
 
 
