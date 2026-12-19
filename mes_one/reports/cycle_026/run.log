@@ -1,0 +1,7 @@
+1m: 55081 trades, 20.94/day, gross win 60.4%, gross 0.111 pts ($0.22), net/trade $2.88: -2.66, $7: -6.78; halves $7: -173763.0, -199616.5; halves $2.88: -67203.32, -79242.46 -> FAILS
+5m: 11102 trades, 4.22/day, gross win 59.8%, gross 0.552 pts ($1.1), net/trade $2.88: -1.78, $7: -5.9; halves $7: -34239.0, -31215.5; halves $2.88: -12617.24, -7097.02 -> FAILS
+15m: 3702 trades, 1.41/day, gross win 56.2%, gross -0.631 pts ($-1.26), net/trade $2.88: -4.14, $7: -8.26; halves $7: -13067.5, -17517.0; halves $2.88: -5886.34, -9445.92 -> FAILS
+
+real	0m8.731s
+user	0m9.123s
+sys	0m0.833s

@@ -157,3 +157,9 @@ Changes to the ranking above:
    evidence is weaker (p ≈ 0.08–0.10) and Russell's profit comes from 2026 alone.
 2. The project has no live, verified economic calendar after 2025-04-07; news inputs cannot be used on paper yet
    (and the cycle 024 news filter did not help).
+
+## Cycle 026 update (2026-12-19)
+
+High trade counts are not available: the RSI(2) rule on 1-minute bars trades 21 times a day at 60% wins but makes
+$0.22 a trade before costs, so it loses $2.66–$6.78 a trade after costs. No intraday rule in this project has beaten
+its costs.

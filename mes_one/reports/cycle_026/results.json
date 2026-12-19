@@ -1,0 +1,282 @@
+{
+ "1m": {
+  "all": {
+   "trades": 55081,
+   "trades_per_day": 20.94,
+   "win_pct_gross": 60.4,
+   "avg_gross_pts": 0.111,
+   "avg_gross_usd": 0.22,
+   "median_risk_usd": 16.5,
+   "realistic_2.88": {
+    "win_pct": 47.1,
+    "net_per_trade": -2.66,
+    "net": -146445.78
+   },
+   "official_7": {
+    "win_pct": 29.6,
+    "net_per_trade": -6.78,
+    "net": -373379.5
+   }
+  },
+  "2015_2019": {
+   "trades": 25864,
+   "trades_per_day": 20.74,
+   "win_pct_gross": 60.9,
+   "avg_gross_pts": 0.141,
+   "avg_gross_usd": 0.28,
+   "median_risk_usd": 7.0,
+   "realistic_2.88": {
+    "win_pct": 37.2,
+    "net_per_trade": -2.6,
+    "net": -67203.32
+   },
+   "official_7": {
+    "win_pct": 12.0,
+    "net_per_trade": -6.72,
+    "net": -173763.0
+   }
+  },
+  "2020_2025": {
+   "trades": 29217,
+   "trades_per_day": 21.11,
+   "win_pct_gross": 60.1,
+   "avg_gross_pts": 0.084,
+   "avg_gross_usd": 0.17,
+   "median_risk_usd": 27.0,
+   "realistic_2.88": {
+    "win_pct": 55.9,
+    "net_per_trade": -2.71,
+    "net": -79242.46
+   },
+   "official_7": {
+    "win_pct": 45.2,
+    "net_per_trade": -6.83,
+    "net": -199616.5
+   }
+  },
+  "longs": {
+   "trades": 31460,
+   "trades_per_day": 11.96,
+   "win_pct_gross": 61.0,
+   "avg_gross_pts": 0.127,
+   "avg_gross_usd": 0.25,
+   "median_risk_usd": 14.5,
+   "realistic_2.88": {
+    "win_pct": 46.5,
+    "net_per_trade": -2.63,
+    "net": -82593.3
+   },
+   "official_7": {
+    "win_pct": 28.2,
+    "net_per_trade": -6.75,
+    "net": -212208.5
+   }
+  },
+  "shorts": {
+   "trades": 23621,
+   "trades_per_day": 8.98,
+   "win_pct_gross": 59.7,
+   "avg_gross_pts": 0.088,
+   "avg_gross_usd": 0.18,
+   "median_risk_usd": 20.0,
+   "realistic_2.88": {
+    "win_pct": 48.0,
+    "net_per_trade": -2.7,
+    "net": -63852.48
+   },
+   "official_7": {
+    "win_pct": 31.5,
+    "net_per_trade": -6.82,
+    "net": -161171.0
+   }
+  },
+  "verdict": "FAILS"
+ },
+ "5m": {
+  "all": {
+   "trades": 11102,
+   "trades_per_day": 4.22,
+   "win_pct_gross": 59.8,
+   "avg_gross_pts": 0.552,
+   "avg_gross_usd": 1.1,
+   "median_risk_usd": 36.5,
+   "realistic_2.88": {
+    "win_pct": 55.5,
+    "net_per_trade": -1.78,
+    "net": -19714.26
+   },
+   "official_7": {
+    "win_pct": 44.7,
+    "net_per_trade": -5.9,
+    "net": -65454.5
+   }
+  },
+  "2015_2019": {
+   "trades": 5248,
+   "trades_per_day": 4.21,
+   "win_pct_gross": 59.7,
+   "avg_gross_pts": 0.238,
+   "avg_gross_usd": 0.48,
+   "median_risk_usd": 16.0,
+   "realistic_2.88": {
+    "win_pct": 52.1,
+    "net_per_trade": -2.4,
+    "net": -12617.24
+   },
+   "official_7": {
+    "win_pct": 32.6,
+    "net_per_trade": -6.52,
+    "net": -34239.0
+   }
+  },
+  "2020_2025": {
+   "trades": 5854,
+   "trades_per_day": 4.23,
+   "win_pct_gross": 60.0,
+   "avg_gross_pts": 0.834,
+   "avg_gross_usd": 1.67,
+   "median_risk_usd": 61.0,
+   "realistic_2.88": {
+    "win_pct": 58.5,
+    "net_per_trade": -1.21,
+    "net": -7097.02
+   },
+   "official_7": {
+    "win_pct": 55.5,
+    "net_per_trade": -5.33,
+    "net": -31215.5
+   }
+  },
+  "longs": {
+   "trades": 6598,
+   "trades_per_day": 2.51,
+   "win_pct_gross": 59.9,
+   "avg_gross_pts": 0.353,
+   "avg_gross_usd": 0.71,
+   "median_risk_usd": 30.0,
+   "realistic_2.88": {
+    "win_pct": 55.2,
+    "net_per_trade": -2.17,
+    "net": -14346.24
+   },
+   "official_7": {
+    "win_pct": 43.3,
+    "net_per_trade": -6.29,
+    "net": -41530.0
+   }
+  },
+  "shorts": {
+   "trades": 4504,
+   "trades_per_day": 1.71,
+   "win_pct_gross": 59.8,
+   "avg_gross_pts": 0.844,
+   "avg_gross_usd": 1.69,
+   "median_risk_usd": 49.5,
+   "realistic_2.88": {
+    "win_pct": 55.9,
+    "net_per_trade": -1.19,
+    "net": -5368.02
+   },
+   "official_7": {
+    "win_pct": 46.7,
+    "net_per_trade": -5.31,
+    "net": -23924.5
+   }
+  },
+  "verdict": "FAILS"
+ },
+ "15m": {
+  "all": {
+   "trades": 3702,
+   "trades_per_day": 1.41,
+   "win_pct_gross": 56.2,
+   "avg_gross_pts": -0.631,
+   "avg_gross_usd": -1.26,
+   "median_risk_usd": 67.5,
+   "realistic_2.88": {
+    "win_pct": 54.6,
+    "net_per_trade": -4.14,
+    "net": -15332.26
+   },
+   "official_7": {
+    "win_pct": 49.9,
+    "net_per_trade": -8.26,
+    "net": -30584.5
+   }
+  },
+  "2015_2019": {
+   "trades": 1743,
+   "trades_per_day": 1.4,
+   "win_pct_gross": 56.1,
+   "avg_gross_pts": -0.249,
+   "avg_gross_usd": -0.5,
+   "median_risk_usd": 28.0,
+   "realistic_2.88": {
+    "win_pct": 53.2,
+    "net_per_trade": -3.38,
+    "net": -5886.34
+   },
+   "official_7": {
+    "win_pct": 44.8,
+    "net_per_trade": -7.5,
+    "net": -13067.5
+   }
+  },
+  "2020_2025": {
+   "trades": 1959,
+   "trades_per_day": 1.42,
+   "win_pct_gross": 56.4,
+   "avg_gross_pts": -0.971,
+   "avg_gross_usd": -1.94,
+   "median_risk_usd": 106.5,
+   "realistic_2.88": {
+    "win_pct": 55.9,
+    "net_per_trade": -4.82,
+    "net": -9445.92
+   },
+   "official_7": {
+    "win_pct": 54.5,
+    "net_per_trade": -8.94,
+    "net": -17517.0
+   }
+  },
+  "longs": {
+   "trades": 2293,
+   "trades_per_day": 0.87,
+   "win_pct_gross": 56.6,
+   "avg_gross_pts": -0.207,
+   "avg_gross_usd": -0.41,
+   "median_risk_usd": 50.0,
+   "realistic_2.88": {
+    "win_pct": 54.9,
+    "net_per_trade": -3.29,
+    "net": -7551.84
+   },
+   "official_7": {
+    "win_pct": 49.8,
+    "net_per_trade": -7.41,
+    "net": -16999.0
+   }
+  },
+  "shorts": {
+   "trades": 1409,
+   "trades_per_day": 0.54,
+   "win_pct_gross": 55.6,
+   "avg_gross_pts": -1.321,
+   "avg_gross_usd": -2.64,
+   "median_risk_usd": 97.5,
+   "realistic_2.88": {
+    "win_pct": 54.2,
+    "net_per_trade": -5.52,
+    "net": -7780.42
+   },
+   "official_7": {
+    "win_pct": 50.2,
+    "net_per_trade": -9.64,
+    "net": -13585.5
+   }
+  },
+  "verdict": "FAILS"
+ },
+ "seconds": 8.4
+}

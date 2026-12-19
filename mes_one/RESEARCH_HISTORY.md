@@ -519,3 +519,10 @@ Registered (`research/PREREGISTRATION_cycle_025.md`, commit `5c06cbf`). Report: 
 A 1.5x stop beat the current 2.0x on fresh Dow and Russell data, in dollars and in R (Dow +27.2R vs +14.1R): BETTER;
 switching is the owner's decision. Four-index portfolio 2017–2026: 329 trades, 64.1% wins, +$10,409 (+0.07R a trade),
 drawdown $5,602, three losing years. Dow (MYM) and Russell (M2K) added to paper trading (RSI(2) only).
+
+## Cycle 026 — 2026-12-19 — 20 trades a day?
+
+Paper: RSI(2) main now uses a 1.5x stop on all four markets (owner's go-ahead), with a 2.0x shadow. Registered
+(`research/PREREGISTRATION_cycle_026.md`, commit `cf3a733`). Report: `reports/cycle_026/REPORT.md`. The RSI(2) rule on
+NQ 1/5/15-minute bars, longs and shorts: 1-minute gives 20.9 trades a day and 60.4% wins before costs, but +$0.22 a
+trade gross; −$2.66 a trade at realistic cost, −$6.78 at $7. FAILS on every bar size, in both halves.
