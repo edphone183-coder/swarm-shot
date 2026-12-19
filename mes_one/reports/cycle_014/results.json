@@ -1,0 +1,260 @@
+{
+ "QQQ": {
+  "C_calm_3to1": {
+   "trades": 427,
+   "win_pct": 26.9,
+   "win95": [
+    22.9,
+    31.3
+   ],
+   "net_usd": 13220.14,
+   "max_dd": 3011.9,
+   "net_per_dd": 4.389
+  },
+  "chart_patterns": {
+   "trades": 217,
+   "win_pct": 25.3,
+   "win95": [
+    20.0,
+    31.5
+   ],
+   "net_usd": -1732.4,
+   "max_dd": 3000.8,
+   "net_per_dd": -0.577,
+   "net_real_cost": -838.36,
+   "longs": 102,
+   "shorts": 115,
+   "by_signal": {
+    "double_bottom": {
+     "size": 75,
+     "sum": -3904.72
+    },
+    "double_top": {
+     "size": 87,
+     "sum": -2538.94
+    },
+    "head_shoulders": {
+     "size": 28,
+     "sum": -1117.6
+    },
+    "inverse_head_shoulders": {
+     "size": 27,
+     "sum": 5828.86
+    }
+   },
+   "by_side": {
+    "long": {
+     "trades": 102,
+     "win_pct": 30.4,
+     "win95": [
+      22.3,
+      39.9
+     ],
+     "net_usd": 1924.14,
+     "max_dd": 2798.1,
+     "net_per_dd": 0.688
+    },
+    "short": {
+     "trades": 115,
+     "win_pct": 20.9,
+     "win95": [
+      14.4,
+      29.2
+     ],
+     "net_usd": -3656.54,
+     "max_dd": 3659.44,
+     "net_per_dd": -0.999
+    }
+   },
+   "ended_at": {
+    "stop": 145,
+    "target": 31,
+    "time_exit": 19,
+    "stop_gap": 16,
+    "target_gap": 6
+   }
+  },
+  "chart_lookalike": {
+   "trades": 212,
+   "win_pct": 29.2,
+   "win95": [
+    23.5,
+    35.7
+   ],
+   "net_usd": -757.0,
+   "max_dd": 3886.0,
+   "net_per_dd": -0.195,
+   "net_real_cost": 116.44,
+   "longs": 143,
+   "shorts": 69,
+   "by_signal": {
+    "lookalike": {
+     "size": 212,
+     "sum": -757.0
+    }
+   },
+   "by_side": {
+    "long": {
+     "trades": 143,
+     "win_pct": 29.4,
+     "win95": [
+      22.5,
+      37.3
+     ],
+     "net_usd": -580.0,
+     "max_dd": 3886.0,
+     "net_per_dd": -0.149
+    },
+    "short": {
+     "trades": 69,
+     "win_pct": 29.0,
+     "win95": [
+      19.6,
+      40.6
+     ],
+     "net_usd": -177.0,
+     "max_dd": 1513.1,
+     "net_per_dd": -0.117
+    }
+   },
+   "ended_at": {
+    "stop": 127,
+    "target": 31,
+    "time_exit": 23,
+    "stop_gap": 22,
+    "target_gap": 9
+   }
+  }
+ },
+ "SPY": {
+  "C_calm_3to1": {
+   "trades": 304,
+   "win_pct": 26.3,
+   "win95": [
+    21.7,
+    31.5
+   ],
+   "net_usd": 2856.5,
+   "max_dd": 2696.25,
+   "net_per_dd": 1.059
+  },
+  "chart_patterns": {
+   "trades": 241,
+   "win_pct": 29.0,
+   "win95": [
+    23.7,
+    35.1
+   ],
+   "net_usd": 3178.25,
+   "max_dd": 1616.5,
+   "net_per_dd": 1.966,
+   "net_real_cost": 3809.67,
+   "longs": 122,
+   "shorts": 119,
+   "by_signal": {
+    "double_bottom": {
+     "size": 84,
+     "sum": 906.0
+    },
+    "double_top": {
+     "size": 85,
+     "sum": 1654.5
+    },
+    "head_shoulders": {
+     "size": 34,
+     "sum": -613.0
+    },
+    "inverse_head_shoulders": {
+     "size": 38,
+     "sum": 1230.75
+    }
+   },
+   "by_side": {
+    "long": {
+     "trades": 122,
+     "win_pct": 32.8,
+     "win95": [
+      25.1,
+      41.5
+     ],
+     "net_usd": 2136.75,
+     "max_dd": 1358.75,
+     "net_per_dd": 1.573
+    },
+    "short": {
+     "trades": 119,
+     "win_pct": 25.2,
+     "win95": [
+      18.3,
+      33.7
+     ],
+     "net_usd": 1041.5,
+     "max_dd": 1107.75,
+     "net_per_dd": 0.94
+    }
+   },
+   "ended_at": {
+    "stop": 152,
+    "target": 41,
+    "time_exit": 25,
+    "stop_gap": 16,
+    "target_gap": 7
+   }
+  },
+  "chart_lookalike": {
+   "trades": 133,
+   "win_pct": 27.8,
+   "win95": [
+    20.9,
+    36.0
+   ],
+   "net_usd": 614.0,
+   "max_dd": 2557.5,
+   "net_per_dd": 0.24,
+   "net_real_cost": 962.46,
+   "longs": 79,
+   "shorts": 54,
+   "by_signal": {
+    "lookalike": {
+     "size": 133,
+     "sum": 614.0
+    }
+   },
+   "by_side": {
+    "long": {
+     "trades": 79,
+     "win_pct": 31.6,
+     "win95": [
+      22.4,
+      42.5
+     ],
+     "net_usd": 810.25,
+     "max_dd": 1238.75,
+     "net_per_dd": 0.654
+    },
+    "short": {
+     "trades": 54,
+     "win_pct": 22.2,
+     "win95": [
+      13.2,
+      34.9
+     ],
+     "net_usd": -196.25,
+     "max_dd": 1661.5,
+     "net_per_dd": -0.118
+    }
+   },
+   "ended_at": {
+    "stop": 80,
+    "target": 18,
+    "stop_gap": 16,
+    "time_exit": 11,
+    "target_gap": 8
+   }
+  }
+ },
+ "verdict": {
+  "chart_patterns": "FAILED (net not above $0 on both, net per drawdown below C_calm)",
+  "chart_lookalike": "FAILED (net not above $0 on both, net per drawdown below C_calm)"
+ }
+}

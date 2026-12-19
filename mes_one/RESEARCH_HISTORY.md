@@ -427,3 +427,11 @@ QQQ/SPY. After publication (2009 on): QQQ 156 trades, 64.1% wins, +$3,325; SPY 1
 PASSED its three marks, so it was added to paper trading as a comparison ledger (not 3:1, not eligible to become the
 main version). It made far less than C_calm 3:1 on the same years (QQQ +$14,939). A resampled 100,000-trade check
 (not new evidence) and a $1,000 account check are in the report: $1,000 is wiped out in most paths on either rule.
+
+## Cycle 014 — 2026-12-19 — "Can the bot read charts?"
+
+Registered before running (`research/PREREGISTRATION_cycle_014.md`, commit `35c6b36`). Report:
+`reports/cycle_014/REPORT.md`. Automatic chart patterns (Lo, Mamaysky & Wang 2000: head-and-shoulders, inverse,
+double top, double bottom) and a 50-nearest-neighbour chart look-alike rule, both 3:1 after costs, long and short,
+daily QQQ/SPY. Both FAILED: chart_patterns QQQ −$1,732 / SPY +$3,178; chart_lookalike QQQ −$757 / SPY +$614 (at $7).
+Lead only (post hoc): inverse head-and-shoulders positive on both (65 trades).
