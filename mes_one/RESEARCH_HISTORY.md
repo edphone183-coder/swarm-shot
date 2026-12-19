@@ -512,3 +512,10 @@ Frozen RSI(2) on never-used markets: Dow (MYM) 203 trades 68.5% +$4,614; Russell
 pooled p 0.023, registered verdict EVIDENCE OF AN EDGE. Robustness (after the verdict): in risk units p ≈ 0.08–0.10,
 Russell's profit all in 2026, markets correlated with ES/NQ. Gold and oil (exploratory) lost in risk units. News
 filter (skip FOMC/CPI/jobs-day dips): NO HELP; news-day dips made more per trade.
+
+## Cycle 025 — 2026-12-19 — 1.5x stop and the four-index portfolio
+
+Registered (`research/PREREGISTRATION_cycle_025.md`, commit `5c06cbf`). Report: `reports/cycle_025/REPORT.md`.
+A 1.5x stop beat the current 2.0x on fresh Dow and Russell data, in dollars and in R (Dow +27.2R vs +14.1R): BETTER;
+switching is the owner's decision. Four-index portfolio 2017–2026: 329 trades, 64.1% wins, +$10,409 (+0.07R a trade),
+drawdown $5,602, three losing years. Dow (MYM) and Russell (M2K) added to paper trading (RSI(2) only).

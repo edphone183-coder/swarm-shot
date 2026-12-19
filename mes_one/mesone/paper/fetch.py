@@ -32,7 +32,7 @@ def parse_chart(payload: bytes, tick: float, drop_bad: bool = False) -> pd.DataF
                        "o": cols["open"], "h": cols["high"], "l": cols["low"], "c": cols["close"]})
     df = df.dropna()
     for k in "ohlc":
-        df[k] = np.round(df[k] / tick) * tick
+        df[k] = np.round(np.round(df[k] / tick) * tick, 10)      # 10 places: no float noise such as 2651.1000000000004
     df = df.drop_duplicates("date", keep="last").sort_values("date").reset_index(drop=True)
     ok = (df[["o", "h", "l", "c"]] > 0).all(axis=1) & (df.h >= df[["o", "c"]].max(axis=1)) & (df.l <= df[["o", "c"]].min(axis=1))
     if drop_bad:

@@ -1,0 +1,127 @@
+A MYM stop_1.5x {'trades': 215, 'win_pct': 66.0, 'net_usd': 5960.0, 'sum_r': 27.17, 'max_drawdown_usd': 1003.5}
+A MYM stop_2.0x {'trades': 203, 'win_pct': 68.5, 'net_usd': 4614.0, 'sum_r': 14.05, 'max_drawdown_usd': 1037.5}
+A M2K stop_1.5x {'trades': 67, 'win_pct': 65.7, 'net_usd': 2139.0, 'sum_r': 0.96, 'max_drawdown_usd': 1410.5}
+A M2K stop_2.0x {'trades': 62, 'win_pct': 66.1, 'net_usd': 1973.5, 'sum_r': 0.61, 'max_drawdown_usd': 1526.0}
+A verdict: BETTER
+{
+ "from": "2017-07-10",
+ "years": 9.44,
+ "trades": 329,
+ "trades_per_year": 34.9,
+ "win_pct": 64.1,
+ "net_usd": 10409.25,
+ "net_per_year_usd": 1103.0,
+ "sum_r": 23.31,
+ "r_per_trade": 0.071,
+ "max_drawdown_usd": 5601.5,
+ "max_drawdown_r": 15.4,
+ "worst_month_usd": -4518.75,
+ "best_month_usd": 3322.0,
+ "profitable_months_pct": 49.1,
+ "months_with_trades_pct": 71.9,
+ "net_without_best_month": 7087.25,
+ "net_without_best_3_months": 1458.0,
+ "net_by_year": {
+  "2017": 822.0,
+  "2018": -2040.0,
+  "2019": 994.0,
+  "2020": -1671.0,
+  "2021": 5736.0,
+  "2022": -4216.0,
+  "2023": 52.0,
+  "2024": 4809.0,
+  "2025": 2523.0,
+  "2026": 3401.0
+ },
+ "sum_r_by_year": {
+  "2017": 5.0,
+  "2018": -9.29,
+  "2019": 2.26,
+  "2020": -1.76,
+  "2021": 11.48,
+  "2022": -5.85,
+  "2023": 0.18,
+  "2024": 5.54,
+  "2025": 4.74,
+  "2026": 11.01
+ },
+ "per_market": {
+  "MES": {
+   "trades": 93,
+   "win_pct": 62.4,
+   "net_usd": 3095.25,
+   "sum_r": 7.02,
+   "max_drawdown_usd": 2708.5
+  },
+  "MNQ": {
+   "trades": 86,
+   "win_pct": 58.1,
+   "net_usd": 900.0,
+   "sum_r": 3.78,
+   "max_drawdown_usd": 3816.5
+  },
+  "MYM": {
+   "trades": 88,
+   "win_pct": 70.5,
+   "net_usd": 4440.5,
+   "sum_r": 11.89,
+   "max_drawdown_usd": 799.0
+  },
+  "M2K": {
+   "trades": 62,
+   "win_pct": 66.1,
+   "net_usd": 1973.5,
+   "sum_r": 0.61,
+   "max_drawdown_usd": 1526.0
+  }
+ },
+ "monthly_r_correlation": {
+  "M2K": {
+   "M2K": 1.0,
+   "MES": 0.32,
+   "MNQ": 0.06,
+   "MYM": 0.24
+  },
+  "MES": {
+   "M2K": 0.32,
+   "MES": 1.0,
+   "MNQ": 0.71,
+   "MYM": 0.52
+  },
+  "MNQ": {
+   "M2K": 0.06,
+   "MES": 0.71,
+   "MNQ": 1.0,
+   "MYM": 0.37
+  },
+  "MYM": {
+   "M2K": 0.24,
+   "MES": 0.52,
+   "MNQ": 0.37,
+   "MYM": 1.0
+  }
+ },
+ "median_risk_last_2y": {
+  "MES": 759.5,
+  "MNQ": 1512.75,
+  "MYM": 555.5,
+  "M2K": 493.0
+ },
+ "sum_risk_one_each": 3320.75,
+ "account_for_2pct_each": {
+  "MES": 38000.0,
+  "MNQ": 75600.0,
+  "MYM": 27800.0,
+  "M2K": 24600.0
+ },
+ "account_for_1pct_each": {
+  "MES": 76000.0,
+  "MNQ": 151300.0,
+  "MYM": 55600.0,
+  "M2K": 49300.0
+ }
+}
+
+real	0m47.917s
+user	2m47.494s
+sys	0m0.447s

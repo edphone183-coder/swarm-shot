@@ -5,7 +5,7 @@
 
 **Main version now: `rsi2_pullback`.** Shadow versions run beside it on the same days; see the learning rule below.
 
-Updated 2026-12-19 05:31 EST. Main rule: the RSI(2) pullback rule (cycle 013: buys a dip in an uptrend, sells on the first bounce, protective stop at 2x the usual daily range; NOT 3:1), made main by the owner on 2026-12-19 after it held up on unseen real futures in cycle 022. On daily
+Updated 2026-12-19 06:32 EST. Main rule: the RSI(2) pullback rule (cycle 013: buys a dip in an uptrend, sells on the first bounce, protective stop at 2x the usual daily range; NOT 3:1), made main by the owner on 2026-12-19 after it held up on unseen real futures in cycle 022. On daily
 end-of-day futures prices from Yahoo Finance (third-party, delayed, unverified). One micro contract per
 market, $7 per round trip. Decisions counted from the close of 2026-12-21; nothing before that is counted.
 
@@ -26,7 +26,8 @@ market, $7 per round trip. Decisions counted from the close of 2026-12-21; nothi
 
 Buys a dip in an uptrend, sells on the first bounce, protective stop at 2x the usual daily range. It passed
 its registered test on data after its 2008 publication (62-64% wins) and held up on unseen real futures in
-cycle 022 (99 trades, 63.8-70% wins, profit on both markets; not statistically significant).
+cycle 022 (99 trades, 63.8-70% wins, profit on both markets; not statistically significant). Dow (MYM) and
+Russell (M2K) were added on 2026-12-19 after it carried over to them in cycle 024.
 
 | Market | Trades | Wins | Win rate | Net at $7 | Net at real cost | Drawdown | Now |
 |---|---|---|---|---|---|---|---|

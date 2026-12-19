@@ -1,6 +1,6 @@
 # PROJECT STATE — MES One
 
-Last updated: 2026-12-19, cycle 024. RSI(2) passed on never-used Dow and Russell futures (p 0.023 in dollars; weaker in risk units); the news filter did not help. Cycle 022: Real-futures unseen test: RSI(2) pullback held up (not significant), C_calm failed on MNQ; see reports/cycle_022/REPORT.md. A $10,000 account cannot take either rule at 0.5–2% risk. **Paper main rule since 2026-12-19 (owner's choice): `rsi2_pullback`** (`paper/main.json`); C_calm and its variants keep running as shadows. The protected research champion stays NO-TRADE.
+Last updated: 2026-12-19, cycle 025. 1.5x stop beat 2.0x on fresh Dow/Russell data (switch is the owner's decision); MYM and M2K added to paper trading. Cycle 024: RSI(2) passed on never-used Dow and Russell futures (p 0.023 in dollars; weaker in risk units); the news filter did not help. Cycle 022: Real-futures unseen test: RSI(2) pullback held up (not significant), C_calm failed on MNQ; see reports/cycle_022/REPORT.md. A $10,000 account cannot take either rule at 0.5–2% risk. **Paper main rule since 2026-12-19 (owner's choice): `rsi2_pullback`** (`paper/main.json`); C_calm and its variants keep running as shadows. The protected research champion stays NO-TRADE.
 
 ## Current project status
 

@@ -21,10 +21,13 @@ from mesone.paper import pullback_engine as rsi2
 ROOT = Path(__file__).resolve().parents[2]
 DIR = ROOT / "paper"
 MARKETS = {"MNQ": ("NQ=F", 2.0, 0.25), "MES": ("ES=F", 5.0, 0.25)}
+# Added 2026-12-19 at the owner's go-ahead after cycle 024: the RSI(2) rule only, on markets it was never shaped on.
+# They are not part of the monthly learning rule (which compares versions on MNQ and MES, as registered in cycle 010).
+EXTRA_MARKETS = {"MYM": ("YM=F", 0.5, 1.0), "M2K": ("RTY=F", 5.0, 0.10)}
 # Realistic cost per round trip, for reporting beside the official $7: NinjaTrader free-plan fees for a micro
 # contract ($1.88: commission, exchange/NFA and clearing, from its published schedule, Aug 2026, unverified)
 # plus one tick of slippage on entry and on exit. The trading rule itself still plans with $7.
-REAL_COST = {"MNQ": 1.88 + 2 * 0.50, "MES": 1.88 + 2 * 1.25}
+REAL_COST = {"MNQ": 1.88 + 2 * 0.50, "MES": 1.88 + 2 * 1.25, "MYM": 1.88 + 2 * 0.50, "M2K": 1.88 + 2 * 0.50}
 START_DATE = "2026-12-21"          # first close at which a paper decision may be made; fixed, never moved
 DESCRIBE = {
     RULE: "the 3:1 swing rule with the turbulent-market filter (cycle 009 `C_calm`)",
@@ -66,6 +69,19 @@ def main() -> int:
                              + ("; ".join(e["actions"]) or "no action") + f" (close {e['c']})")
         if is_main and not ev:
             lines.append(f"{m}: no new completed day")
+        path.write_text(json.dumps(state, indent=1))
+    for m, (sym, usd, tick) in EXTRA_MARKETS.items():
+        try:
+            hist = fetch_daily(sym, tick)
+        except Exception as e:
+            failed = True
+            lines.append(f"{m}: no data today ({e}); ledger unchanged")
+            continue
+        path = ledger_path(m, rsi2.NAME)
+        state = json.loads(path.read_text()) if path.exists() else rsi2.new_state(m, sym, usd, tick, START_DATE)
+        for e in rsi2.step(state, hist):
+            if e["actions"]:
+                lines.append(f"{m} {e['date']} [RSI(2), added market]: " + "; ".join(e["actions"]) + f" (close {e['c']})")
         path.write_text(json.dumps(state, indent=1))
     if not failed:
         note = review(DIR, MARKETS, tuple(VARIANTS) + (rsi2.NAME,))
@@ -121,9 +137,10 @@ def write_status() -> None:
     out += ["", "## RSI(2) pullback (cycle 013, not 3:1)" + (" — MAIN VERSION" if main == rsi2.NAME else " — comparison"), "",
             "Buys a dip in an uptrend, sells on the first bounce, protective stop at 2x the usual daily range. It passed",
             "its registered test on data after its 2008 publication (62-64% wins) and held up on unseen real futures in",
-            "cycle 022 (99 trades, 63.8-70% wins, profit on both markets; not statistically significant).", "",
+            "cycle 022 (99 trades, 63.8-70% wins, profit on both markets; not statistically significant). Dow (MYM) and",
+            "Russell (M2K) were added on 2026-12-19 after it carried over to them in cycle 024.", "",
             "| Market | Trades | Wins | Win rate | Net at $7 | Net at real cost | Drawdown | Now |", "|---|---|---|---|---|---|---|---|"]
-    for m in MARKETS:
+    for m in list(MARKETS) + list(EXTRA_MARKETS):
         p = ledger_path(m, rsi2.NAME)
         if not p.exists():
             continue
