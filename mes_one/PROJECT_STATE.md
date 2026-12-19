@@ -44,7 +44,9 @@ None.
 
 **Paper trading (cycle 010):** the 3:1 swing rule with the turbulent-market filter is tracked forward on daily
 end-of-day prices for MNQ and MES from the close of 2026-12-21 (`paper/STATUS.md`, `paper/ledger_*.json`,
-`python -m mesone.paper.run`, run each weekday after the close by a scheduled task). Simulation only. At the start
+`python -m mesone.paper.run`, run each weekday after the close by a scheduled task). Simulation only. Shadow versions A, B and D run on the same days;
+once a month the main version may switch, by the rule in `research/PREREGISTRATION_cycle_010.md` (at least 50 paper
+trades each, more profit, no lower win rate, no larger drawdown). At the start
 both markets were below their 200-day average and turbulent, so the rule was flat; one MNQ contract's planned
 risk was about $1,640.
 

@@ -7,6 +7,7 @@ Forward paper trading of the 3:1 swing rule with the turbulent-market filter, MN
 ### Added
 - `mesone/paper/` (end-of-day price fetch with schema checks, a day-by-day engine identical to the daily backtest
   plus a roll-week rule, the daily run and status page), `paper/` ledgers, `tests/test_paper.py`.
+- Shadow versions, a per-trade journal of entry conditions, and a monthly learning rule (`mesone/paper/learn.py`).
 
 ## cycle-009 — 2026-12-19
 

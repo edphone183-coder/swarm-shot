@@ -3,7 +3,9 @@
 **PAPER TRADING — SIMULATED. No broker, no real orders, no money at risk.**  
 **PRELIMINARY RESULTS — INSUFFICIENT SAMPLE SIZE.**
 
-Updated 2026-12-19 00:38 EST. Rule: the 3:1 swing rule with the turbulent-market filter (cycle 009 `C_calm`), on daily
+**Main version now: `C_calm`.** Shadow versions run beside it on the same days; see the learning rule below.
+
+Updated 2026-12-19 01:52 EST. Rule: the 3:1 swing rule with the turbulent-market filter (cycle 009 `C_calm`), on daily
 end-of-day futures prices from Yahoo Finance (third-party, delayed, unverified). One micro contract per
 market, $7 per round trip. Decisions counted from the close of 2026-12-21; nothing before that is counted.
 
@@ -11,6 +13,23 @@ market, $7 per round trip. Decisions counted from the close of 2026-12-21; nothi
 |---|---|---|---|---|---|---|---|---|
 | MNQ | 0 | 0 | 0 | — | $0.00 | — | $0.00 | flat |
 | MES | 0 | 0 | 0 | — | $0.00 | — | $0.00 | flat |
+
+## Shadow versions (same days, same fees, same rule apart from the entry filter)
+
+| Version | Trades | Wins | Win rate | Net | Drawdown |
+|---|---|---|---|---|---|
+| `A_baseline` | 0 | 0 | — | $0.00 | $0.00 |
+| `B_pullback` | 0 | 0 | — | $0.00 | $0.00 |
+| `C_calm` (main) | 0 | 0 | — | $0.00 | $0.00 |
+| `D_pullback_calm` | 0 | 0 | — | $0.00 | $0.00 |
+
+## Learning rule (fixed 2026-12-19, research/PREREGISTRATION_cycle_010.md)
+
+Once a month the versions are compared on paper trades only (both markets pooled). The main version is
+replaced by another only if that version has at least 50 closed paper trades, the main one too, and the
+other has more net profit, at least the same win rate, and no larger drawdown. Past results are never changed.
+
+Switches so far: none.
 
 Every decision and fill is in `ledger_<market>.json` (append-only log). Expect long flat spells: the rule
 only buys in calm uptrends and stays out of contract-roll weeks. One micro Nasdaq contract risks several

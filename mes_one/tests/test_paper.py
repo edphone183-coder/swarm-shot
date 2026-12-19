@@ -48,3 +48,33 @@ def test_feed_parsing_and_forming_bar():
     early = complete_only(df, dt.datetime(2026, 12, 17, 16, 0, tzinfo=ET))
     assert list(early["date"]) == ["2026-12-16"]
     assert list(complete_only(df, dt.datetime(2026, 12, 17, 17, 30, tzinfo=ET))["date"]) == ["2026-12-16", "2026-12-17"]
+
+
+def test_every_version_matches_its_backtest():
+    from mesone.daily.swing import VARIANTS
+    b = bars(n=700, seed=14, drift=0.0006)
+    hist = pd.DataFrame({"date": [str(d) for d in b.date], "o": b.o, "h": b.h, "l": b.l, "c": b.c})
+    for v in VARIANTS:
+        st = new_state("T", "T", 80.0, 0.01, hist["date"].iat[0], v)
+        step(st, hist, use_rolls=False)
+        ref = simulate(b, v)
+        assert [round(t.net_usd, 2) for t in ref] == [t["net_usd"] for t in st["trades"]]
+        assert all(t["journal"] is not None for t in st["trades"])
+
+
+def test_learning_rule_needs_enough_trades_and_runs_monthly(tmp_path):
+    from mesone.paper.learn import MIN_TRADES, load_main, review
+
+    def ledger(name, nets, last="2027-08-02"):
+        tr = [{"entry_date": f"2027-01-{k % 28 + 1:02d}", "exit_date": f"2027-02-{k % 28 + 1:02d}", "net_usd": x} for k, x in enumerate(nets)]
+        (tmp_path / name).write_text(json.dumps({"trades": tr, "last_processed_date": last}))
+
+    good, main = [100.0] * 30 + [-50.0] * 10, [100.0] * 25 + [-50.0] * 15
+    ledger("ledger_X.json", main); ledger("ledger_X_B_pullback.json", good)
+    assert review(tmp_path, ["X"], ["C_calm", "B_pullback"]) == "monthly review 2027-08: main stays C_calm"   # too few trades
+    good, main = [100.0] * 45 + [-50.0] * 15, [100.0] * 40 + [-50.0] * 20
+    ledger("ledger_X.json", main); ledger("ledger_X_B_pullback.json", good)
+    assert review(tmp_path, ["X"], ["C_calm", "B_pullback"]) is None                                         # once a month
+    ledger("ledger_X.json", main, last="2027-09-01")
+    assert "switched C_calm -> B_pullback" in review(tmp_path, ["X"], ["C_calm", "B_pullback"])
+    assert load_main(tmp_path)["main"] == "B_pullback" and len(good) >= MIN_TRADES

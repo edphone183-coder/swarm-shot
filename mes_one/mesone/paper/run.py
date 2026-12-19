@@ -12,8 +12,10 @@ import json
 import sys
 from pathlib import Path
 
-from mesone.paper.engine import new_state, step, summary
+from mesone.daily.swing import VARIANTS
+from mesone.paper.engine import RULE, new_state, step, summary
 from mesone.paper.fetch import ET, fetch_daily
+from mesone.paper.learn import load_main, review
 
 ROOT = Path(__file__).resolve().parents[2]
 DIR = ROOT / "paper"
@@ -26,23 +28,34 @@ def main() -> int:
     lines = []
     failed = False
     for m, (sym, usd, tick) in MARKETS.items():
-        path = DIR / f"ledger_{m}.json"
-        state = json.loads(path.read_text()) if path.exists() else new_state(m, sym, usd, tick, START_DATE)
         try:
             hist = fetch_daily(sym, tick)
         except Exception as e:
             failed = True
-            lines.append(f"{m}: no data today ({e}); ledger unchanged")
+            lines.append(f"{m}: no data today ({e}); ledgers unchanged")
             continue
-        ev = step(state, hist)
-        path.write_text(json.dumps(state, indent=1))
-        for e in ev:
-            lines.append(f"{m} {e['date']}: " + ("; ".join(e["actions"]) or "no action") + f" (close {e['c']})")
-        if not ev:
-            lines.append(f"{m}: no new completed day")
+        for v in VARIANTS:
+            path = ledger_path(m, v)
+            state = json.loads(path.read_text()) if path.exists() else new_state(m, sym, usd, tick, START_DATE, v)
+            ev = step(state, hist)
+            path.write_text(json.dumps(state, indent=1))
+            if v == load_main(DIR)["main"]:
+                for e in ev:
+                    lines.append(f"{m} {e['date']}: " + ("; ".join(e["actions"]) or "no action") + f" (close {e['c']})")
+                if not ev:
+                    lines.append(f"{m}: no new completed day")
+    if not failed:
+        note = review(DIR, MARKETS, VARIANTS)
+        if note:
+            lines.append(note)
     write_status()
     print("\n".join(lines))
     return 1 if failed else 0
+
+
+def ledger_path(m: str, v: str) -> Path:
+    # the main version's ledger keeps its original file name; shadow versions get their own
+    return DIR / (f"ledger_{m}.json" if v == RULE else f"ledger_{m}_{v}.json")
 
 
 def write_status() -> None:
@@ -54,8 +67,10 @@ def write_status() -> None:
            "end-of-day futures prices from Yahoo Finance (third-party, delayed, unverified). One micro contract per",
            f"market, $7 per round trip. Decisions counted from the close of {START_DATE}; nothing before that is counted.", "",
            "| Market | Days | Trades | Wins | Win rate | Net | Worst trade | Drawdown | Now |", "|---|---|---|---|---|---|---|---|---|"]
+    main = load_main(DIR)["main"]
+    out.insert(5, f"**Main version now: `{main}`.** Shadow versions run beside it on the same days; see the learning rule below.\n")
     for m in MARKETS:
-        p = DIR / f"ledger_{m}.json"
+        p = ledger_path(m, main)
         if not p.exists():
             continue
         st = json.loads(p.read_text()); s = summary(st)
@@ -65,6 +80,19 @@ def write_status() -> None:
         wr = f"{s['win_rate']:.1%}" if s["win_rate"] is not None else "—"
         out.append(f"| {m} | {s['days_processed']} | {s['trades']} | {s['wins']} | {wr} | ${s['net_usd']:,.2f} | "
                    f"{'$%.2f' % s['worst_trade_usd'] if s['worst_trade_usd'] is not None else '—'} | ${s['max_drawdown_usd']:,.2f} | {now_txt} |")
+    out += ["", "## Shadow versions (same days, same fees, same rule apart from the entry filter)", "",
+            "| Version | Trades | Wins | Win rate | Net | Drawdown |", "|---|---|---|---|---|---|"]
+    from mesone.paper.learn import pooled
+    for v in VARIANTS:
+        s = pooled(DIR, MARKETS, v)
+        wr = f"{s['win_rate']:.1%}" if s["win_rate"] is not None else "—"
+        out.append(f"| `{v}`{' (main)' if v == main else ''} | {s['trades']} | {s['wins']} | {wr} | ${s['net_usd']:,.2f} | ${s['max_drawdown_usd']:,.2f} |")
+    hist = load_main(DIR)["history"]
+    out += ["", "## Learning rule (fixed 2026-12-19, research/PREREGISTRATION_cycle_010.md)", "",
+            "Once a month the versions are compared on paper trades only (both markets pooled). The main version is",
+            "replaced by another only if that version has at least 50 closed paper trades, the main one too, and the",
+            "other has more net profit, at least the same win rate, and no larger drawdown. Past results are never changed.",
+            "", "Switches so far: " + ("; ".join(f"{h['date']}: {h['from']} -> {h['to']}" for h in hist) if hist else "none.")]
     out += ["", "Every decision and fill is in `ledger_<market>.json` (append-only log). Expect long flat spells: the rule",
             "only buys in calm uptrends and stays out of contract-roll weeks. One micro Nasdaq contract risks several",
             "hundred dollars per trade at current prices, more than the project's 0.5% limit on a $10,000 account."]

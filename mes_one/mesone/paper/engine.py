@@ -17,7 +17,7 @@ from mesone.daily.data import DailyBars
 from mesone.daily.swing import COST_USD, MIN_RR, STOP_RANGES, entry_ok, features
 from mesone.sessions.swing import in_roll_week
 
-RULE = "C_calm"
+RULE = "C_calm"          # the main paper rule at the start; shadow versions run beside it
 
 
 def _int_day(s: str) -> int:
@@ -35,8 +35,8 @@ def roll_week(s: str) -> bool:
     return bool(in_roll_week(np.array([_int_day(s)]))[0])
 
 
-def new_state(market: str, symbol: str, usd_per_point: float, tick: float, start_date: str) -> dict:
-    return {"market": market, "feed_symbol": symbol, "usd_per_point": usd_per_point, "tick": tick, "fee_usd": COST_USD,
+def new_state(market: str, symbol: str, usd_per_point: float, tick: float, start_date: str, variant: str = RULE) -> dict:
+    return {"market": market, "variant": variant, "feed_symbol": symbol, "usd_per_point": usd_per_point, "tick": tick, "fee_usd": COST_USD,
             "rule": "cycle 006 swing_long on daily bars + cycle 009 calm filter (C_calm), 3:1 after costs, one contract",
             "start_date": start_date, "last_processed_date": None, "pending_entry": None, "position": None,
             "trades": [], "log": []}
@@ -66,7 +66,7 @@ def step(state: dict, hist: pd.DataFrame, use_rolls: bool = True) -> list[dict]:
                 net_risk = risk_pts * M + COST_USD
                 tgt = math.ceil(((MIN_RR * net_risk + COST_USD) / M) / tick) * tick
                 pos = state["position"] = {"decided": pe["decided"], "entry_date": d, "entry": fill, "stop": pe["stop"],
-                                           "target": fill + tgt, "risk_usd": round(net_risk, 2)}
+                                           "target": fill + tgt, "risk_usd": round(net_risk, 2), "journal": pe.get("journal")}
                 entered_today = True
                 ev["actions"].append(f"BUY 1 at {fill} (stop {pe['stop']}, target {fill + tgt}, risk ${net_risk:.2f})")
         if pos is not None:
@@ -90,10 +90,15 @@ def step(state: dict, hist: pd.DataFrame, use_rolls: bool = True) -> list[dict]:
                 ev["actions"].append(f"SELL 1 at {x[0]} ({x[1]}), net ${net:.2f}")
         if pos is None and state["pending_entry"] is None and d >= state["start_date"]:
             blocked = use_rolls and (roll_week(d) or roll_week(next_weekday(d)))
-            if bool(entry_ok(f, RULE)[-1]) and not blocked:
+            if bool(entry_ok(f, state.get("variant", RULE))[-1]) and not blocked:
                 dist = STOP_RANGES * float(f["usual_range"].iat[-1])
                 stop = math.floor((float(row.c) - dist) / tick) * tick
-                state["pending_entry"] = {"decided": d, "stop": stop}
+                last = f.iloc[-1]
+                state["pending_entry"] = {"decided": d, "stop": stop, "journal": {   # conditions at the decision, for review
+                    "above_trend_pct": round(float(last.close / last.trend_avg - 1) * 100, 3),
+                    "turbulence_vs_usual": round(float(last.rel_range / last.rel_range_typical), 3),
+                    "vs_10day_avg_pct": round(float(last.close / last.short_avg - 1) * 100, 3),
+                    "usual_range_points": float(last.usual_range)}}
                 ev["actions"].append(f"decide: buy at next open, stop {stop}")
         ev["trend_up"] = up
         ev["calm"] = bool((f["rel_range"] <= f["rel_range_typical"]).iat[-1])
