@@ -435,3 +435,10 @@ Registered before running (`research/PREREGISTRATION_cycle_014.md`, commit `35c6
 double top, double bottom) and a 50-nearest-neighbour chart look-alike rule, both 3:1 after costs, long and short,
 daily QQQ/SPY. Both FAILED: chart_patterns QQQ −$1,732 / SPY +$3,178; chart_lookalike QQQ −$757 / SPY +$614 (at $7).
 Lead only (post hoc): inverse head-and-shoulders positive on both (65 trades).
+
+## Cycle 015 — 2026-12-19 — "Make it learn by itself until it's perfect"
+
+Registered before running (`research/PREREGISTRATION_cycle_015.md`, commit `95cf05b`). Report:
+`reports/cycle_015/REPORT.md`. An evolutionary search over 35 indicators on five charts (NQ 15m and 60m, QQQ daily and
+weekly, SPY daily) with a failure memory, 3:1 after costs. 5,662 rules tried. Top rules looked strong on the search
+years (t up to 3.2) but none survived the check years at the registered Bonferroni bar; NO RULE FOUND. Exam data unused.

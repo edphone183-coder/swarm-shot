@@ -1,0 +1,63 @@
+07:54:48 NQ_15m: 68405 bars 2015-01-02T09:30 .. 2025-07-24T15:45, 35 indicators
+07:54:49 NQ_15m gen 0: 490 rules, best t -inf
+07:54:49 NQ_15m gen 1: +0 rules, best t -inf
+07:54:49 NQ_15m gen 2: +0 rules, best t -inf
+07:54:49 NQ_15m gen 3: +0 rules, best t -inf
+07:54:49 NQ_15m gen 4: +0 rules, best t -inf
+07:54:49 NQ_15m gen 5: +0 rules, best t -inf
+07:54:49 NQ_15m gen 6: +0 rules, best t -inf
+07:54:49 NQ_15m gen 7: +0 rules, best t -inf
+07:54:49 NQ_15m gen 8: +0 rules, best t -inf
+07:54:49 NQ_15m gen 9: +0 rules, best t -inf
+07:54:49 NQ_15m gen 10: +0 rules, best t -inf
+07:54:49 NQ_15m gen 11: +0 rules, best t -inf
+07:54:49 NQ_15m gen 12: +0 rules, best t -inf
+07:54:49 NQ_15m gen 13: +0 rules, best t -inf
+07:54:49 NQ_15m gen 14: +0 rules, best t -inf
+07:54:49 NQ_15m gen 15: +0 rules, best t -inf
+07:54:49 NQ_15m gen 16: +0 rules, best t -inf
+07:54:49 NQ_15m gen 17: +0 rules, best t -inf
+07:54:49 NQ_15m gen 18: +0 rules, best t -inf
+07:54:49 NQ_15m gen 19: +0 rules, best t -inf
+07:54:49 NQ_15m gen 20: +0 rules, best t -inf
+07:54:49 NQ_15m: tried 490 rules; best search t n/a; survived check 0; passed exam 0
+07:54:51 NQ_60m: 18417 bars 2015-01-02T09:30 .. 2025-07-24T15:30, 35 indicators
+07:54:51 NQ_60m gen 0: 490 rules, best t -0.69
+07:54:51 NQ_60m gen 1: +42 rules, best t 0.99
+07:54:51 NQ_60m gen 2: +176 rules, best t 1.57
+07:54:51 NQ_60m gen 3: +145 rules, best t 2.32
+07:54:51 NQ_60m gen 4: +97 rules, best t 2.32
+07:54:51 NQ_60m gen 5: +47 rules, best t 2.42
+07:54:51 NQ_60m gen 6: +24 rules, best t 2.42
+07:54:51 NQ_60m gen 7: +20 rules, best t 2.42
+07:54:51 NQ_60m gen 8: +0 rules, best t 2.42
+07:54:51 NQ_60m gen 9: +0 rules, best t 2.42
+07:54:51 NQ_60m: tried 1041 rules; best search t 2.419; survived check 0; passed exam 0
+07:54:52 QQQ_1d: 6087 bars 1999-11-01 .. 2024-01-10, 35 indicators
+07:54:52 QQQ_1d gen 0: 490 rules, best t 1.57
+07:54:52 QQQ_1d gen 1: +164 rules, best t 1.89
+07:54:52 QQQ_1d gen 2: +178 rules, best t 2.26
+07:54:52 QQQ_1d gen 3: +165 rules, best t 3.05
+07:54:52 QQQ_1d gen 4: +160 rules, best t 3.05
+07:54:52 QQQ_1d gen 5: +131 rules, best t 3.05
+07:54:52 QQQ_1d gen 6: +91 rules, best t 3.05
+07:54:52 QQQ_1d gen 7: +80 rules, best t 3.05
+07:54:52 QQQ_1d: tried 1459 rules; best search t 3.046; survived check 0; passed exam 0
+07:54:52 SPY_1d: 5000 bars 2000-01-03 .. 2019-11-14, 35 indicators
+07:54:52 SPY_1d gen 0: 490 rules, best t 1.24
+07:54:52 SPY_1d gen 1: +164 rules, best t 2.39
+07:54:52 SPY_1d gen 2: +176 rules, best t 2.39
+07:54:52 SPY_1d gen 3: +163 rules, best t 2.39
+07:54:52 SPY_1d gen 4: +148 rules, best t 2.39
+07:54:52 SPY_1d gen 5: +112 rules, best t 2.39
+07:54:52 SPY_1d: tried 1253 rules; best search t 2.389; survived check 0; passed exam 0
+07:54:52 QQQ_1w: 1263 bars 1999-11-05 .. 2024-01-12, 32 indicators
+07:54:52 QQQ_1w gen 0: 448 rules, best t 1.76
+07:54:52 QQQ_1w gen 1: +164 rules, best t 2.42
+07:54:53 QQQ_1w gen 2: +174 rules, best t 3.24
+07:54:53 QQQ_1w gen 3: +168 rules, best t 3.24
+07:54:53 QQQ_1w gen 4: +160 rules, best t 3.24
+07:54:53 QQQ_1w gen 5: +157 rules, best t 3.24
+07:54:53 QQQ_1w gen 6: +148 rules, best t 3.24
+07:54:53 QQQ_1w: tried 1419 rules; best search t 3.243; survived check 0; passed exam 0
+07:54:53 TOTAL rules tried 5662; passed 0
