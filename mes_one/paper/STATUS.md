@@ -3,16 +3,14 @@
 **PAPER TRADING — SIMULATED. No broker, no real orders, no money at risk.**  
 **PRELIMINARY RESULTS — INSUFFICIENT SAMPLE SIZE.**
 
-**Main version now: `C_calm`.** Shadow versions run beside it on the same days; see the learning rule below.
+**Main version now: `rsi2_pullback`.** Shadow versions run beside it on the same days; see the learning rule below.
 
-Updated 2026-12-19 03:27 EST. Rule: the 3:1 swing rule with the turbulent-market filter (cycle 009 `C_calm`), on daily
+Updated 2026-12-19 05:31 EST. Main rule: the RSI(2) pullback rule (cycle 013: buys a dip in an uptrend, sells on the first bounce, protective stop at 2x the usual daily range; NOT 3:1), made main by the owner on 2026-12-19 after it held up on unseen real futures in cycle 022. On daily
 end-of-day futures prices from Yahoo Finance (third-party, delayed, unverified). One micro contract per
 market, $7 per round trip. Decisions counted from the close of 2026-12-21; nothing before that is counted.
 
 | Market | Days | Trades | Wins | Win rate | Net at $7 | Net at real cost | Worst trade | Drawdown | Drawdown in risk units (breaker at 17) | Now |
 |---|---|---|---|---|---|---|---|---|---|---|
-| MNQ | 0 | 0 | 0 | — | $0.00 | $0.00 ($2.88) | — | $0.00 | 0.0R | flat |
-| MES | 0 | 0 | 0 | — | $0.00 | $0.00 ($4.38) | — | $0.00 | 0.0R | flat |
 
 ## Shadow versions (same days, same fees; they differ in the entry filter, and C_calm_wide in the stop: 2x ATR)
 
@@ -20,14 +18,15 @@ market, $7 per round trip. Decisions counted from the close of 2026-12-21; nothi
 |---|---|---|---|---|---|
 | `A_baseline` | 0 | 0 | — | $0.00 | $0.00 |
 | `B_pullback` | 0 | 0 | — | $0.00 | $0.00 |
-| `C_calm` (main) | 0 | 0 | — | $0.00 | $0.00 |
+| `C_calm` | 0 | 0 | — | $0.00 | $0.00 |
 | `D_pullback_calm` | 0 | 0 | — | $0.00 | $0.00 |
 | `C_calm_wide` | 0 | 0 | — | $0.00 | $0.00 |
 
-## Win-often comparison: RSI(2) pullback (cycle 013, not 3:1, not eligible to become main)
+## RSI(2) pullback (cycle 013, not 3:1) — MAIN VERSION
 
 Buys a dip in an uptrend, sells on the first bounce, protective stop at 2x the usual daily range. It passed
-its registered test on data after its 2008 publication (62-64% wins) but made far less than the 3:1 rule.
+its registered test on data after its 2008 publication (62-64% wins) and held up on unseen real futures in
+cycle 022 (99 trades, 63.8-70% wins, profit on both markets; not statistically significant).
 
 | Market | Trades | Wins | Win rate | Net at $7 | Net at real cost | Drawdown | Now |
 |---|---|---|---|---|---|---|---|
@@ -37,12 +36,14 @@ its registered test on data after its 2008 publication (62-64% wins) but made fa
 Once a month the versions are compared on paper trades only (both markets pooled). The main version is
 replaced by another only if that version has at least 50 closed paper trades, the main one too, and the
 other has more net profit, at least the same win rate, and no larger drawdown. Past results are never changed.
+The RSI(2) rule is one of the compared versions. The owner can also choose the main version directly.
 
-Switches so far: none.
+Switches so far: 2026-12-19: C_calm -> rsi2_pullback (owner's choice)
 
-Every decision and fill is in `ledger_<market>.json` (append-only log). Expect long flat spells: the rule
-only buys in calm uptrends and stays out of contract-roll weeks. One micro Nasdaq contract risks several
-hundred dollars per trade at current prices, more than the project's 0.5% limit on a $10,000 account.
+Every decision and fill is in the `ledger_<market>*.json` files (append-only logs; `ledger_<market>.json` is
+C_calm's). Expect flat spells: both rules buy only in uptrends and stay out of contract-roll weeks. One micro
+contract risks several hundred dollars per trade at current prices (RSI(2): about $760 MES, $1,500 MNQ),
+more than 2% of a $10,000 account.
 
 Circuit breaker (research/PREREGISTRATION_cycle_018.md): a version stops taking new entries in a market once its
 drawdown there reaches 17 times the risk of one trade (its worst since 2015). Only the owner can lift it.

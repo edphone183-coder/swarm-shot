@@ -1,6 +1,6 @@
 # PROJECT STATE — MES One
 
-Last updated: 2026-12-19, cycle 022. Real-futures unseen test: RSI(2) pullback held up (not significant), C_calm failed on MNQ; see reports/cycle_022/REPORT.md. A $10,000 account cannot take either rule at 0.5–2% risk.
+Last updated: 2026-12-19, cycle 022. Real-futures unseen test: RSI(2) pullback held up (not significant), C_calm failed on MNQ; see reports/cycle_022/REPORT.md. A $10,000 account cannot take either rule at 0.5–2% risk. **Paper main rule since 2026-12-19 (owner's choice): `rsi2_pullback`** (`paper/main.json`); C_calm and its variants keep running as shadows. The protected research champion stays NO-TRADE.
 
 ## Current project status
 

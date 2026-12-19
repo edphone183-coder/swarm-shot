@@ -131,3 +131,11 @@ def test_fetch_rejects_unknown_range():
     from mesone.paper.fetch import fetch_daily
     with pytest.raises(ValueError):
         fetch_daily("ES=F", 0.25, rng="max")
+
+
+def test_status_text_without_target_for_rsi2_main():
+    from mesone.paper.run import now_text
+    s = {"paused": None, "pending_entry": None, "open_position": {"entry_date": "2027-01-04", "entry": 100.0, "stop": 90.0}}
+    assert "first close above the 5-day average" in now_text(s)
+    s["open_position"]["target"] = 130.0
+    assert "target 130.0" in now_text(s)

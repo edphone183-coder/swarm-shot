@@ -26,6 +26,12 @@ MARKETS = {"MNQ": ("NQ=F", 2.0, 0.25), "MES": ("ES=F", 5.0, 0.25)}
 # plus one tick of slippage on entry and on exit. The trading rule itself still plans with $7.
 REAL_COST = {"MNQ": 1.88 + 2 * 0.50, "MES": 1.88 + 2 * 1.25}
 START_DATE = "2026-12-21"          # first close at which a paper decision may be made; fixed, never moved
+DESCRIBE = {
+    RULE: "the 3:1 swing rule with the turbulent-market filter (cycle 009 `C_calm`)",
+    rsi2.NAME: ("the RSI(2) pullback rule (cycle 013: buys a dip in an uptrend, sells on the first bounce, protective stop "
+                "at 2x the usual daily range; NOT 3:1), made main by the owner on 2026-12-19 after it held up on unseen real "
+                "futures in cycle 022"),
+}
 
 
 def main() -> int:
@@ -49,15 +55,20 @@ def main() -> int:
                     lines.append(f"{m} {e['date']}: " + ("; ".join(e["actions"]) or "no action") + f" (close {e['c']})")
                 if not ev:
                     lines.append(f"{m}: no new completed day")
-        # cycle 013 win-often comparison: its own ledger, never eligible to become the main 3:1 version
+        # cycle 013 RSI(2) pullback: its own ledger; main version since the owner's choice of 2026-12-19
         path = ledger_path(m, rsi2.NAME)
         state = json.loads(path.read_text()) if path.exists() else rsi2.new_state(m, sym, usd, tick, START_DATE)
-        for e in rsi2.step(state, hist):
-            if e["actions"]:
-                lines.append(f"{m} {e['date']} [RSI(2) comparison]: " + "; ".join(e["actions"]))
+        is_main = load_main(DIR)["main"] == rsi2.NAME
+        ev = rsi2.step(state, hist)
+        for e in ev:
+            if e["actions"] or is_main:
+                lines.append(f"{m} {e['date']}" + ("" if is_main else " [RSI(2) comparison]") + ": "
+                             + ("; ".join(e["actions"]) or "no action") + f" (close {e['c']})")
+        if is_main and not ev:
+            lines.append(f"{m}: no new completed day")
         path.write_text(json.dumps(state, indent=1))
     if not failed:
-        note = review(DIR, MARKETS, VARIANTS)
+        note = review(DIR, MARKETS, tuple(VARIANTS) + (rsi2.NAME,))
         if note:
             lines.append(note)
     write_status()
@@ -70,25 +81,32 @@ def ledger_path(m: str, v: str) -> Path:
     return DIR / (f"ledger_{m}.json" if v == RULE else f"ledger_{m}_{v}.json")
 
 
+def now_text(s: dict) -> str:
+    pos = s["open_position"]
+    txt = "PAUSED by the circuit breaker (owner review needed); " if s["paused"] else ""
+    if pos:
+        tgt = f", target {pos['target']}" if "target" in pos else ", exit on the first close above the 5-day average"
+        return txt + f"long since {pos['entry_date']} at {pos['entry']}, stop {pos['stop']}{tgt}"
+    return txt + ("buying at next open" if s["pending_entry"] else "flat")
+
+
 def write_status() -> None:
     now = dt.datetime.now(ET).strftime("%Y-%m-%d %H:%M %Z")
+    main = load_main(DIR)["main"]
     out = ["# MES One — paper trading status", "",
            "**PAPER TRADING — SIMULATED. No broker, no real orders, no money at risk.**  ",
            "**PRELIMINARY RESULTS — INSUFFICIENT SAMPLE SIZE.**", "",
-           f"Updated {now}. Rule: the 3:1 swing rule with the turbulent-market filter (cycle 009 `C_calm`), on daily",
+           f"Updated {now}. Main rule: {DESCRIBE.get(main, main)}. On daily",
            "end-of-day futures prices from Yahoo Finance (third-party, delayed, unverified). One micro contract per",
            f"market, $7 per round trip. Decisions counted from the close of {START_DATE}; nothing before that is counted.", "",
            "| Market | Days | Trades | Wins | Win rate | Net at $7 | Net at real cost | Worst trade | Drawdown | Drawdown in risk units (breaker at 17) | Now |", "|---|---|---|---|---|---|---|---|---|---|---|"]
-    main = load_main(DIR)["main"]
     out.insert(5, f"**Main version now: `{main}`.** Shadow versions run beside it on the same days; see the learning rule below.\n")
     for m in MARKETS:
         p = ledger_path(m, main)
         if not p.exists():
             continue
         st = json.loads(p.read_text()); s = summary(st)
-        now_txt = ("PAUSED by the circuit breaker (owner review needed); " if s["paused"] else "") + ("long since " + s["open_position"]["entry_date"] + f" at {s['open_position']['entry']}, stop {s['open_position']['stop']}, "
-                   f"target {s['open_position']['target']}") if s["open_position"] else (
-                   "buying at next open" if s["pending_entry"] else "flat")
+        now_txt = now_text(s)
         wr = f"{s['win_rate']:.1%}" if s["win_rate"] is not None else "—"
         real = s["net_usd"] + s["trades"] * (7.0 - REAL_COST[m])
         out.append(f"| {m} | {s['days_processed']} | {s['trades']} | {s['wins']} | {wr} | ${s['net_usd']:,.2f} | ${real:,.2f} (${REAL_COST[m]:.2f}) | "
@@ -100,9 +118,10 @@ def write_status() -> None:
         s = pooled(DIR, MARKETS, v)
         wr = f"{s['win_rate']:.1%}" if s["win_rate"] is not None else "—"
         out.append(f"| `{v}`{' (main)' if v == main else ''} | {s['trades']} | {s['wins']} | {wr} | ${s['net_usd']:,.2f} | ${s['max_drawdown_usd']:,.2f} |")
-    out += ["", "## Win-often comparison: RSI(2) pullback (cycle 013, not 3:1, not eligible to become main)", "",
+    out += ["", "## RSI(2) pullback (cycle 013, not 3:1)" + (" — MAIN VERSION" if main == rsi2.NAME else " — comparison"), "",
             "Buys a dip in an uptrend, sells on the first bounce, protective stop at 2x the usual daily range. It passed",
-            "its registered test on data after its 2008 publication (62-64% wins) but made far less than the 3:1 rule.", "",
+            "its registered test on data after its 2008 publication (62-64% wins) and held up on unseen real futures in",
+            "cycle 022 (99 trades, 63.8-70% wins, profit on both markets; not statistically significant).", "",
             "| Market | Trades | Wins | Win rate | Net at $7 | Net at real cost | Drawdown | Now |", "|---|---|---|---|---|---|---|---|"]
     for m in MARKETS:
         p = ledger_path(m, rsi2.NAME)
@@ -110,8 +129,7 @@ def write_status() -> None:
             continue
         st = json.loads(p.read_text()); s = summary(st)
         wr = f"{s['win_rate']:.1%}" if s["win_rate"] is not None else "—"
-        now_txt = (f"long since {s['open_position']['entry_date']} at {s['open_position']['entry']}, stop {s['open_position']['stop']}"
-                   if s["open_position"] else ("buying at next open" if s["pending_entry"] else "flat"))
+        now_txt = now_text(s)
         real = s["net_usd"] + s["trades"] * (7.0 - REAL_COST[m])
         out.append(f"| {m} | {s['trades']} | {s['wins']} | {wr} | ${s['net_usd']:,.2f} | ${real:,.2f} | ${s['max_drawdown_usd']:,.2f} | {now_txt} |")
     hist = load_main(DIR)["history"]
@@ -119,10 +137,13 @@ def write_status() -> None:
             "Once a month the versions are compared on paper trades only (both markets pooled). The main version is",
             "replaced by another only if that version has at least 50 closed paper trades, the main one too, and the",
             "other has more net profit, at least the same win rate, and no larger drawdown. Past results are never changed.",
-            "", "Switches so far: " + ("; ".join(f"{h['date']}: {h['from']} -> {h['to']}" for h in hist) if hist else "none.")]
-    out += ["", "Every decision and fill is in `ledger_<market>.json` (append-only log). Expect long flat spells: the rule",
-            "only buys in calm uptrends and stays out of contract-roll weeks. One micro Nasdaq contract risks several",
-            "hundred dollars per trade at current prices, more than the project's 0.5% limit on a $10,000 account.",
+            "The RSI(2) rule is one of the compared versions. The owner can also choose the main version directly.",
+            "", "Switches so far: " + ("; ".join(f"{h['date']}: {h['from']} -> {h['to']}" + (" (owner's choice)" if h.get("by") == "owner" else "")
+                                               for h in hist) if hist else "none.")]
+    out += ["", "Every decision and fill is in the `ledger_<market>*.json` files (append-only logs; `ledger_<market>.json` is",
+            "C_calm's). Expect flat spells: both rules buy only in uptrends and stay out of contract-roll weeks. One micro",
+            "contract risks several hundred dollars per trade at current prices (RSI(2): about $760 MES, $1,500 MNQ),",
+            "more than 2% of a $10,000 account.",
             "", "Circuit breaker (research/PREREGISTRATION_cycle_018.md): a version stops taking new entries in a market once its",
             "drawdown there reaches 17 times the risk of one trade (its worst since 2015). Only the owner can lift it."]
     (DIR / "STATUS.md").write_text("\n".join(out) + "\n")

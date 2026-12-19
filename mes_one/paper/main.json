@@ -1,0 +1,13 @@
+{
+ "main": "rsi2_pullback",
+ "history": [
+  {
+   "date": "2026-12-19",
+   "from": "C_calm",
+   "to": "rsi2_pullback",
+   "by": "owner",
+   "reason": "Owner's choice after cycle 022 (RSI(2) held up on unseen real futures, C_calm failed on MNQ). Made before any paper day was processed (first decision date 2026-12-21)."
+  }
+ ],
+ "last_review_month": null
+}
