@@ -1,0 +1,11 @@
+[nq] ict_silver_bullet: trades=1117 win=0.315129811996419 net=$-6011.0 before=$1808.0
+[nq] ict_judas: trades=1173 win=0.26854219948849106 net=$-2586.0 before=$5625.0
+[es] ict_silver_bullet: trades=120 win=0.25 net=$-1368.75 before=$-528.75
+[es] ict_judas: trades=148 win=0.22297297297297297 net=$-1063.5 before=$-27.5
+[nq_2026] ict_silver_bullet: trades=24 win=0.125 net=$-1666.5 before=$-1498.5
+[nq_2026] ict_judas: trades=48 win=0.3125 net=$938.0 before=$1274.0
+[es_2026] ict_silver_bullet: trades=37 win=0.2972972972972973 net=$-365.25 before=$-106.25
+[es_2026] ict_judas: trades=62 win=0.22580645161290322 net=$-539.0 before=$-105.0
+[rty_2026] ict_silver_bullet: trades=15 win=0.3333333333333333 net=$134.5 before=$239.5
+[rty_2026] ict_judas: trades=34 win=0.29411764705882354 net=$142.5 before=$380.5
+verdict: {'ict_silver_bullet': 'FAILED', 'ict_judas': 'FAILED'}

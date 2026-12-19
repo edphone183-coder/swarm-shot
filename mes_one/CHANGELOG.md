@@ -1,5 +1,12 @@
 # Changelog
 
+## cycle-011 — 2026-12-19
+
+ICT-style patterns (silver bullet, Judas swing) as exact rules at 3:1. Both failed.
+
+### Added
+- `mesone/sessions/ict.py`, `mesone/pipeline/run_ict.py`, `tests/test_ict.py`.
+
 ## cycle-010 — 2026-12-19
 
 Forward paper trading of the 3:1 swing rule with the turbulent-market filter, MNQ and MES. Simulation only.

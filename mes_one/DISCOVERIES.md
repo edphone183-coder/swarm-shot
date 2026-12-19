@@ -196,3 +196,7 @@ decade's rise.
 ## D35 — Skipping turbulent markets cuts losses but not losers (measured, unseen years)
 The calm filter cut the largest drawdown from $4,212.76 to $1,882.06 (QQQ) and from $1,721.00 to $1,350.25 (SPY),
 and the worst trade by 30–52%. Its win rate was 22.9% and 24.9%, slightly below the unfiltered rule.
+
+## D36 — ICT-style patterns, written as exact rules, are near chance at 3:1 (measured, NQ 2015–2025, ES, 2026)
+Silver bullet: 1,117 NQ trades, 31.5% wins, +$1.62 a trade before costs, −$6,011.00 after. Judas swing: 1,173
+trades, 26.9%, +$4.80 before costs (the best same-day figure so far), −$2,586.00 after; it lost before costs on ES.

@@ -400,3 +400,8 @@ Registered before running (`research/PREREGISTRATION_cycle_009.md`, commit `e4ee
 ### Experiment 34 — the swing rule and three variants on daily QQQ and SPY
 Chosen on QQQ 2015–2024: C_calm. Unseen years before 2015: NOT IMPROVED (win rate not higher). The base swing
 rule lost on QQQ 2000–2014 (−$2,388.66) and made +$1,753.25 on SPY. The challenger's evidence is weakened.
+
+## Cycle 011 — 2026-12-19 — "Do ICT patterns work?"
+
+Registered before running (`research/PREREGISTRATION_cycle_011.md`, commit `f88e1b4`). Report:
+`reports/cycle_011/REPORT.md`. Both rules FAILED as registered (NQ −$6,011.00 and −$2,586.00 after costs).

@@ -1,6 +1,6 @@
 # PROJECT STATE — MES One
 
-Last updated: 2026-12-19, cycle 010 (paper trading started).
+Last updated: 2026-12-19, cycle 011 (ICT patterns tested; paper trading running).
 
 ## Current project status
 
@@ -273,6 +273,7 @@ python -m mesone.pipeline.run_sessions                                  # cycle 
 python -m mesone.pipeline.run_noise_ny develop                          # cycle 005 run 1 (seen data)
 python -m mesone.pipeline.run_night                                     # cycle 006 run 1: overnight rule (FAILED after costs)
 python -m mesone.pipeline.run_swing run3_seen                           # cycle 006: swing rule on seen NQ and ES, corrected learner, $10,000 account
+python -m mesone.pipeline.run_ict                                      # cycle 011: ICT-style patterns at 3:1 (both failed)
 python -m mesone.paper.run                                             # cycle 010: daily paper-trading step (simulation only)
 python -m mesone.pipeline.run_daily_swing                               # cycle 009: swing rule and variants on daily QQQ/SPY 1999-2024
 python -m mesone.pipeline.run_winrate                                   # cycle 008: swing entries, 75% vs 3:1 shapes (opened the ES sealed period once)
