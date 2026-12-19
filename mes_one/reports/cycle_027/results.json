@@ -1,0 +1,222 @@
+{
+ "vix": {
+  "source": "Yahoo Finance ^VIX daily (third-party, unverified)",
+  "sha256": "54fa96957631e136e270ff394d3a38979a1da34cc27bad3d99d5931192807e39",
+  "first": "2000-01-03",
+  "last": "2026-12-18"
+ },
+ "trades_with_features": 725,
+ "by_model": {
+  "logistic": {
+   "tested_trades": 572,
+   "kept": 465,
+   "skipped": 107,
+   "all": {
+    "sum_r": 45.71,
+    "mean_r": 0.0799,
+    "win_pct": 60.8,
+    "max_dd_r": 20.48,
+    "net_usd": 16869.5
+   },
+   "kept_stats": {
+    "sum_r": 18.62,
+    "mean_r": 0.04,
+    "win_pct": 59.6,
+    "max_dd_r": 27.73,
+    "net_usd": 4959.5
+   },
+   "skipped_stats": {
+    "sum_r": 27.09,
+    "mean_r": 0.2532,
+    "win_pct": 66.4,
+    "net_usd": 11910.0
+   },
+   "p_kept_better": 0.9826,
+   "per_market": {
+    "MES": {
+     "all": {
+      "trades": 163,
+      "sum_r": 13.76,
+      "net_usd": 4026.5,
+      "win_pct": 59.5
+     },
+     "kept": {
+      "trades": 135,
+      "sum_r": 9.06,
+      "net_usd": 3337.5,
+      "win_pct": 57.8
+     },
+     "skipped": {
+      "trades": 28,
+      "sum_r": 4.7,
+      "net_usd": 689.0
+     }
+    },
+    "MNQ": {
+     "all": {
+      "trades": 174,
+      "sum_r": 11.76,
+      "net_usd": 5441.5,
+      "win_pct": 56.9
+     },
+     "kept": {
+      "trades": 135,
+      "sum_r": -6.3,
+      "net_usd": -4847.5,
+      "win_pct": 52.6
+     },
+     "skipped": {
+      "trades": 39,
+      "sum_r": 18.06,
+      "net_usd": 10289.0
+     }
+    },
+    "MYM": {
+     "all": {
+      "trades": 168,
+      "sum_r": 19.23,
+      "net_usd": 5262.5,
+      "win_pct": 64.3
+     },
+     "kept": {
+      "trades": 144,
+      "sum_r": 12.92,
+      "net_usd": 4315.5,
+      "win_pct": 63.9
+     },
+     "skipped": {
+      "trades": 24,
+      "sum_r": 6.31,
+      "net_usd": 947.0
+     }
+    },
+    "M2K": {
+     "all": {
+      "trades": 67,
+      "sum_r": 0.96,
+      "net_usd": 2139.0,
+      "win_pct": 65.7
+     },
+     "kept": {
+      "trades": 51,
+      "sum_r": 2.94,
+      "net_usd": 2154.0,
+      "win_pct": 70.6
+     },
+     "skipped": {
+      "trades": 16,
+      "sum_r": -1.97,
+      "net_usd": -15.0
+     }
+    }
+   },
+   "verdict": "NO HELP"
+  },
+  "gbm": {
+   "tested_trades": 572,
+   "kept": 348,
+   "skipped": 224,
+   "all": {
+    "sum_r": 45.71,
+    "mean_r": 0.0799,
+    "win_pct": 60.8,
+    "max_dd_r": 20.48,
+    "net_usd": 16869.5
+   },
+   "kept_stats": {
+    "sum_r": 47.91,
+    "mean_r": 0.1377,
+    "win_pct": 64.4,
+    "max_dd_r": 9.16,
+    "net_usd": 17332.0
+   },
+   "skipped_stats": {
+    "sum_r": -2.2,
+    "mean_r": -0.0098,
+    "win_pct": 55.4,
+    "net_usd": -462.5
+   },
+   "p_kept_better": 0.0235,
+   "per_market": {
+    "MES": {
+     "all": {
+      "trades": 163,
+      "sum_r": 13.76,
+      "net_usd": 4026.5,
+      "win_pct": 59.5
+     },
+     "kept": {
+      "trades": 102,
+      "sum_r": 21.06,
+      "net_usd": 7546.0,
+      "win_pct": 65.7
+     },
+     "skipped": {
+      "trades": 61,
+      "sum_r": -7.3,
+      "net_usd": -3519.5
+     }
+    },
+    "MNQ": {
+     "all": {
+      "trades": 174,
+      "sum_r": 11.76,
+      "net_usd": 5441.5,
+      "win_pct": 56.9
+     },
+     "kept": {
+      "trades": 94,
+      "sum_r": 7.14,
+      "net_usd": 2929.5,
+      "win_pct": 56.4
+     },
+     "skipped": {
+      "trades": 80,
+      "sum_r": 4.61,
+      "net_usd": 2512.0
+     }
+    },
+    "MYM": {
+     "all": {
+      "trades": 168,
+      "sum_r": 19.23,
+      "net_usd": 5262.5,
+      "win_pct": 64.3
+     },
+     "kept": {
+      "trades": 114,
+      "sum_r": 15.43,
+      "net_usd": 4476.0,
+      "win_pct": 66.7
+     },
+     "skipped": {
+      "trades": 54,
+      "sum_r": 3.8,
+      "net_usd": 786.5
+     }
+    },
+    "M2K": {
+     "all": {
+      "trades": 67,
+      "sum_r": 0.96,
+      "net_usd": 2139.0,
+      "win_pct": 65.7
+     },
+     "kept": {
+      "trades": 38,
+      "sum_r": 4.28,
+      "net_usd": 2380.5,
+      "win_pct": 73.7
+     },
+     "skipped": {
+      "trades": 29,
+      "sum_r": -3.32,
+      "net_usd": -241.5
+     }
+    }
+   },
+   "verdict": "secondary (no verdict)"
+  }
+ },
+ "seconds": 51.8
+}

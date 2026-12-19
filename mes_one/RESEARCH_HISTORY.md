@@ -526,3 +526,10 @@ Paper: RSI(2) main now uses a 1.5x stop on all four markets (owner's go-ahead), 
 (`research/PREREGISTRATION_cycle_026.md`, commit `cf3a733`). Report: `reports/cycle_026/REPORT.md`. The RSI(2) rule on
 NQ 1/5/15-minute bars, longs and shorts: 1-minute gives 20.9 trades a day and 60.4% wins before costs, but +$0.22 a
 trade gross; −$2.66 a trade at realistic cost, −$6.78 at $7. FAILS on every bar size, in both halves.
+
+## Cycle 027 — 2026-12-19 — Meta-labelling layer
+
+Registered (`research/PREREGISTRATION_cycle_027.md`, commit `78afd24`). Report: `reports/cycle_027/REPORT.md`.
+Walk-forward 2010–2026, 572 RSI(2) trades on four markets. Registered logistic model: NO HELP (skipped the best
+trades). Secondary gradient boosting: kept 348 trades with all the profit (+47.9R vs +45.7R), drawdown 9.2R vs 20.5R,
+p 0.024. Lead only (best of two tries); to be tested forward on paper.
