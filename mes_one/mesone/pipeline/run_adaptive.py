@@ -129,10 +129,12 @@ def always_take(t: CandidateTable, g: int, first_row: int) -> tuple[np.ndarray, 
     return np.array(rows, dtype=np.int64), np.full(len(rows), g, dtype=np.int64)
 
 
-def audit_taken(ctx, t: CandidateTable, rows: np.ndarray, geoms: np.ndarray, base_cfg, ce, ff) -> dict:
-    """Re-simulate the chosen trades and have the independent auditor re-derive each from raw bars."""
+def audit_taken(ctx, t: CandidateTable, rows: np.ndarray, geoms: np.ndarray, base_cfg, ce, ff, geometries=None) -> dict:
+    """Re-simulate the chosen trades and have the independent auditor re-derive each from raw bars.
+
+    ``geometries``: the shapes the table was built with (default: the cycle-003 set)."""
     total = {"checked": 0, "failed": 0, "warnings": 0, "mismatch_with_table": 0}
-    for g, geom in enumerate(GEOMETRIES):
+    for g, geom in enumerate(GEOMETRIES if geometries is None else geometries):
         sel = rows[geoms == g]
         if len(sel) == 0:
             continue

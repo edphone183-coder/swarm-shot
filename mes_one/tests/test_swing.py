@@ -79,3 +79,16 @@ def test_account_paths_use_whole_contracts_and_respect_limits():
 def test_2026_contract_expiry():
     from mesone.data.lynx_2026 import contract_expiry
     assert contract_expiry("NQH26") == 20260320 and contract_expiry("RTYU26") == 20260918
+
+
+def test_cycle_008_win_often_shapes_on_synthetic_market():
+    """Plumbing: three shapes on the same entries, audited with the right shape each."""
+    from mesone.pipeline.context import build_context
+    from mesone.pipeline.run_winrate import SHAPES, run_context
+    out = run_context("synthetic", build_context(make_bars(days=300, seed=21)), "synthetic")
+    assert set(out["books"]) == {s.name for s in SHAPES}
+    for a in out["audit"].values():
+        assert a["failed"] == 0 and a["mismatch_with_table"] == 0
+    b = out["books"]["win_often_1to3"]
+    if b["trades"] >= 20:
+        assert b["planned_net_reward_to_risk_median"] < 0.4
