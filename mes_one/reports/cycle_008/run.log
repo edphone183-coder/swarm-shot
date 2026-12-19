@@ -1,0 +1,19 @@
+[nq_seen] win_often_1to3: trades=1262 win=0.768621236133122 net=$2901.0
+[nq_seen] wide3_t1.0: trades=396 win=0.7474747474747475 net=$21988.5
+[nq_seen] net3.0: trades=314 win=0.37579617834394907 net=$25241.0
+[es_seen] win_often_1to3: trades=59 win=0.7966101694915254 net=$655.75
+[es_seen] wide3_t1.0: trades=26 win=0.6923076923076923 net=$1494.25
+[es_seen] net3.0: trades=20 win=0.3 net=$288.75
+[es_sealed] win_often_1to3: trades=63 win=0.7936507936507936 net=$592.75
+[es_sealed] wide3_t1.0: trades=13 win=0.7692307692307693 net=$890.25
+[es_sealed] net3.0: trades=12 win=0.3333333333333333 net=$1436.0
+[nq_2026] win_often_1to3: trades=46 win=0.8260869565217391 net=$3823.0
+[nq_2026] wide3_t1.0: trades=17 win=0.8823529411764706 net=$7829.5
+[nq_2026] net3.0: trades=11 win=0.45454545454545453 net=$6483.0
+[es_2026] win_often_1to3: trades=49 win=0.7755102040816326 net=$870.75
+[es_2026] wide3_t1.0: trades=14 win=0.5 net=$-99.25
+[es_2026] net3.0: trades=13 win=0.23076923076923078 net=$-21.0
+[rty_2026] win_often_1to3: trades=45 win=0.8 net=$909.5
+[rty_2026] wide3_t1.0: trades=11 win=0.7272727272727273 net=$1116.0
+[rty_2026] net3.0: trades=9 win=0.5555555555555556 net=$1808.0
+verdict on the sealed period: BOTH TARGETS MET

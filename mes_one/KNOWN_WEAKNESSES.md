@@ -106,3 +106,9 @@ Changes to the ranking above:
 8. **The learner adds nothing at this trade frequency**, and its intraday design hid an error on multi-day trades
    until it was checked.
 9. **Daily intervals book a multi-day trade's profit on its entry day.**
+
+## Cycle 008 update
+
+1. The 75% shape loses about three times what it wins; its ten-year daily result is indistinguishable from zero
+   and it turns negative at a $12 fee. 2018 alone lost $3,451.50.
+2. No sealed data remains. Every future test needs new dates (forward paper-tracking) or new history.

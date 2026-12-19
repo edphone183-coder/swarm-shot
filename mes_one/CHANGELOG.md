@@ -1,5 +1,12 @@
 # Changelog
 
+## cycle-008 — 2026-12-19
+
+The swing entries with a win-often bracket: 75%+ wins and profit after fees, at a ninth of the 3:1 profit.
+
+### Added
+- `mesone/pipeline/run_winrate.py`; `audit_taken` accepts the shape list it should audit with.
+
 ## cycle-007 — 2026-12-19
 
 Three same-day rules at 3:1. None qualified; the sealed ES period stays sealed.

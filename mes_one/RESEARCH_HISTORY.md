@@ -381,3 +381,13 @@ Registered before running (`research/PREREGISTRATION_cycle_007.md`, commit `fac7
 `last30` −$15,016.50 (2,374 trades); `last30_trend` −$8,838.00 (1,322); `day_trend_long` −$11,909.50 (1,956) on
 NQ; on ES only `day_trend_long` was positive (+$357.00, 104 trades). No rule qualified; the sealed ES period was
 not opened. Champion NO-TRADE; challenger `swing_long` unchanged.
+
+## Cycle 008 — 2026-12-19 — "Profit after fees and 75% wins?"
+
+Registered before running (`research/PREREGISTRATION_cycle_008.md`, commit `d592ca0`). Report:
+`reports/cycle_008/REPORT.md`. The ES sealed period was opened once and is now spent.
+
+### Experiment 33 — swing entries with win-often brackets
+Sealed ES: 63 trades, 79.4% wins, +$592.75: BOTH TARGETS MET as registered. NQ 2015–2025: 1,262 trades, 76.9%,
++$2,901.00 against +$25,241.00 at 3:1. Champion NO-TRADE; challenger `swing_long` (3:1) unchanged; the owner
+chooses the shape.

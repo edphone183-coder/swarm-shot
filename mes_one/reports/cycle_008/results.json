@@ -1,0 +1,1775 @@
+{
+ "generated_at": "2026-12-19T03:40:32Z",
+ "cycle": "008",
+ "banner": "PRELIMINARY RESULTS \u2014 INSUFFICIENT SAMPLE SIZE",
+ "streams": {
+  "nq_seen": {
+   "stream": "nq_seen",
+   "label": "NQ 2015-2025, MNQ economics (seen)",
+   "symbol": "MNQ",
+   "first_day": 20150626,
+   "last_day": 20250724,
+   "evaluated_days": 2474,
+   "books": {
+    "win_often_1to3": {
+     "trades": 1262,
+     "wins": 970,
+     "win_rate": 0.768621236133122,
+     "win_rate_wilson95": [
+      0.7445602983462931,
+      0.7910518000531783
+     ],
+     "net_usd": 2901.0,
+     "expectancy_usd": 2.2987,
+     "profit_before_costs_usd": 11735.0,
+     "avg_win_usd": 104.24,
+     "avg_loss_usd": -336.34,
+     "payoff": 0.3099,
+     "profit_factor": 1.0295,
+     "max_drawdown_usd": 6071.5,
+     "daily_net_usd": {
+      "mean": 1.1725949878738884,
+      "lo": -4.991228779304768,
+      "hi": 7.28080537590946
+     },
+     "by_year": {
+      "2015": {
+       "trades": 56,
+       "win_rate": 0.7143,
+       "net_usd": -178.0
+      },
+      "2016": {
+       "trades": 78,
+       "win_rate": 0.7821,
+       "net_usd": -303.0
+      },
+      "2017": {
+       "trades": 156,
+       "win_rate": 0.8333,
+       "net_usd": 503.5
+      },
+      "2018": {
+       "trades": 137,
+       "win_rate": 0.7007,
+       "net_usd": -3451.5
+      },
+      "2019": {
+       "trades": 137,
+       "win_rate": 0.7737,
+       "net_usd": 270.0
+      },
+      "2020": {
+       "trades": 160,
+       "win_rate": 0.7688,
+       "net_usd": 2401.0
+      },
+      "2021": {
+       "trades": 173,
+       "win_rate": 0.7977,
+       "net_usd": 3809.5
+      },
+      "2022": {
+       "trades": 12,
+       "win_rate": 0.5,
+       "net_usd": -1966.0
+      },
+      "2023": {
+       "trades": 131,
+       "win_rate": 0.7557,
+       "net_usd": -474.5
+      },
+      "2024": {
+       "trades": 164,
+       "win_rate": 0.7683,
+       "net_usd": 1047.5
+      },
+      "2025": {
+       "trades": 58,
+       "win_rate": 0.7759,
+       "net_usd": 1242.5
+      }
+     },
+     "planned_net_reward_to_risk_median": 0.299,
+     "ended_at": {
+      "target_share": 0.7662,
+      "stop_share": 0.2195,
+      "other_exit_share": 0.0143
+     },
+     "mean_planned_risk_usd": 343.12,
+     "cost_sensitivity_same_trades_usd": {
+      "$2.50": 8580.0,
+      "$4.50": 6056.0,
+      "$7.00": 2901.0,
+      "$12.00": -3409.0
+     },
+     "worst_trade_usd": -1020.0,
+     "net_without_best_5_days_usd": 1185.5,
+     "account_10k": {
+      "one_contract_always": {
+       "start_usd": 10000.0,
+       "end_usd": 12901.0,
+       "lowest_usd": 4599.0,
+       "trades_taken": 1262,
+       "trades_skipped_too_risky": 0,
+       "most_contracts": 1,
+       "max_drawdown_share_of_peak": 0.569,
+       "largest_planned_risk_share_of_account": 0.2369,
+       "bankrupt_on": null
+      },
+      "project_limit_0.5pct_max_$100": {
+       "start_usd": 10000.0,
+       "end_usd": 10000.0,
+       "lowest_usd": 10000.0,
+       "trades_taken": 0,
+       "trades_skipped_too_risky": 1262,
+       "most_contracts": 0,
+       "max_drawdown_share_of_peak": 0.0,
+       "largest_planned_risk_share_of_account": 0.0,
+       "bankrupt_on": null
+      },
+      "risk_2pct_of_account": {
+       "start_usd": 10000.0,
+       "end_usd": 9086.0,
+       "lowest_usd": 9026.0,
+       "trades_taken": 428,
+       "trades_skipped_too_risky": 834,
+       "most_contracts": 3,
+       "max_drawdown_share_of_peak": 0.1977,
+       "largest_planned_risk_share_of_account": 0.02,
+       "bankrupt_on": null
+      }
+     }
+    },
+    "wide3_t1.0": {
+     "trades": 396,
+     "wins": 296,
+     "win_rate": 0.7474747474747475,
+     "win_rate_wilson95": [
+      0.702446000039613,
+      0.7877482899124321
+     ],
+     "net_usd": 21988.5,
+     "expectancy_usd": 55.5265,
+     "profit_before_costs_usd": 24760.5,
+     "avg_win_usd": 295.09,
+     "avg_loss_usd": -653.59,
+     "payoff": 0.4515,
+     "profit_factor": 1.3364,
+     "max_drawdown_usd": 7706.5,
+     "daily_net_usd": {
+      "mean": 8.887833468067907,
+      "lo": 0.41068108326596675,
+      "hi": 17.48054264349232
+     },
+     "by_year": {
+      "2015": {
+       "trades": 38,
+       "win_rate": 0.6316,
+       "net_usd": 337.0
+      },
+      "2016": {
+       "trades": 30,
+       "win_rate": 0.7,
+       "net_usd": 610.0
+      },
+      "2017": {
+       "trades": 49,
+       "win_rate": 0.8367,
+       "net_usd": 1688.0
+      },
+      "2018": {
+       "trades": 41,
+       "win_rate": 0.7073,
+       "net_usd": -566.0
+      },
+      "2019": {
+       "trades": 40,
+       "win_rate": 0.675,
+       "net_usd": 57.0
+      },
+      "2020": {
+       "trades": 50,
+       "win_rate": 0.84,
+       "net_usd": 7561.0
+      },
+      "2021": {
+       "trades": 47,
+       "win_rate": 0.8298,
+       "net_usd": 5483.5
+      },
+      "2022": {
+       "trades": 4,
+       "win_rate": 0.25,
+       "net_usd": -1937.0
+      },
+      "2023": {
+       "trades": 38,
+       "win_rate": 0.7632,
+       "net_usd": 4073.5
+      },
+      "2024": {
+       "trades": 41,
+       "win_rate": 0.7561,
+       "net_usd": 3428.0
+      },
+      "2025": {
+       "trades": 18,
+       "win_rate": 0.6667,
+       "net_usd": 1253.5
+      }
+     },
+     "planned_net_reward_to_risk_median": 0.32,
+     "ended_at": {
+      "target_share": 0.6894,
+      "stop_share": 0.1414,
+      "other_exit_share": 0.1692
+     },
+     "mean_planned_risk_usd": 946.06,
+     "cost_sensitivity_same_trades_usd": {
+      "$2.50": 23770.5,
+      "$4.50": 22978.5,
+      "$7.00": 21988.5,
+      "$12.00": 20008.5
+     },
+     "worst_trade_usd": -2127.0,
+     "net_without_best_5_days_usd": 17106.5,
+     "account_10k": {
+      "one_contract_always": {
+       "start_usd": 10000.0,
+       "end_usd": 31988.5,
+       "lowest_usd": 9919.5,
+       "trades_taken": 396,
+       "trades_skipped_too_risky": 0,
+       "most_contracts": 1,
+       "max_drawdown_share_of_peak": 0.2802,
+       "largest_planned_risk_share_of_account": 0.2943,
+       "bankrupt_on": null
+      },
+      "project_limit_0.5pct_max_$100": {
+       "start_usd": 10000.0,
+       "end_usd": 10000.0,
+       "lowest_usd": 10000.0,
+       "trades_taken": 0,
+       "trades_skipped_too_risky": 396,
+       "most_contracts": 0,
+       "max_drawdown_share_of_peak": 0.0,
+       "largest_planned_risk_share_of_account": 0.0,
+       "bankrupt_on": null
+      },
+      "risk_2pct_of_account": {
+       "start_usd": 10000.0,
+       "end_usd": 10000.0,
+       "lowest_usd": 10000.0,
+       "trades_taken": 0,
+       "trades_skipped_too_risky": 396,
+       "most_contracts": 0,
+       "max_drawdown_share_of_peak": 0.0,
+       "largest_planned_risk_share_of_account": 0.0,
+       "bankrupt_on": null
+      }
+     }
+    },
+    "net3.0": {
+     "trades": 314,
+     "wins": 118,
+     "win_rate": 0.37579617834394907,
+     "win_rate_wilson95": [
+      0.3240307456418722,
+      0.43056388688527536
+     ],
+     "net_usd": 25241.0,
+     "expectancy_usd": 80.3854,
+     "profit_before_costs_usd": 27439.0,
+     "avg_win_usd": 723.79,
+     "avg_loss_usd": -306.97,
+     "payoff": 2.3579,
+     "profit_factor": 1.4195,
+     "max_drawdown_usd": 5190.0,
+     "daily_net_usd": {
+      "mean": 10.20250606305578,
+      "lo": 0.931325788197252,
+      "hi": 19.73351859337106
+     },
+     "by_year": {
+      "2015": {
+       "trades": 33,
+       "win_rate": 0.5152,
+       "net_usd": 558.5
+      },
+      "2016": {
+       "trades": 24,
+       "win_rate": 0.25,
+       "net_usd": -399.5
+      },
+      "2017": {
+       "trades": 34,
+       "win_rate": 0.4706,
+       "net_usd": 2131.0
+      },
+      "2018": {
+       "trades": 39,
+       "win_rate": 0.2564,
+       "net_usd": -1502.0
+      },
+      "2019": {
+       "trades": 31,
+       "win_rate": 0.3871,
+       "net_usd": 2324.5
+      },
+      "2020": {
+       "trades": 35,
+       "win_rate": 0.3714,
+       "net_usd": 7111.5
+      },
+      "2021": {
+       "trades": 38,
+       "win_rate": 0.3684,
+       "net_usd": 5256.5
+      },
+      "2022": {
+       "trades": 4,
+       "win_rate": 0.0,
+       "net_usd": -2008.5
+      },
+      "2023": {
+       "trades": 30,
+       "win_rate": 0.4333,
+       "net_usd": 5431.0
+      },
+      "2024": {
+       "trades": 32,
+       "win_rate": 0.375,
+       "net_usd": 3461.5
+      },
+      "2025": {
+       "trades": 14,
+       "win_rate": 0.3571,
+       "net_usd": 2876.5
+      }
+     },
+     "planned_net_reward_to_risk_median": 3.0,
+     "ended_at": {
+      "target_share": 0.2293,
+      "stop_share": 0.5796,
+      "other_exit_share": 0.1911
+     },
+     "mean_planned_risk_usd": 319.45,
+     "cost_sensitivity_same_trades_usd": {
+      "$2.50": 26654.0,
+      "$4.50": 26026.0,
+      "$7.00": 25241.0,
+      "$12.00": 23671.0
+     },
+     "worst_trade_usd": -973.0,
+     "net_without_best_5_days_usd": 13041.5,
+     "account_10k": {
+      "one_contract_always": {
+       "start_usd": 10000.0,
+       "end_usd": 35241.0,
+       "lowest_usd": 9853.5,
+       "trades_taken": 314,
+       "trades_skipped_too_risky": 0,
+       "most_contracts": 1,
+       "max_drawdown_share_of_peak": 0.2209,
+       "largest_planned_risk_share_of_account": 0.0812,
+       "bankrupt_on": null
+      },
+      "project_limit_0.5pct_max_$100": {
+       "start_usd": 10000.0,
+       "end_usd": 10000.0,
+       "lowest_usd": 10000.0,
+       "trades_taken": 0,
+       "trades_skipped_too_risky": 314,
+       "most_contracts": 0,
+       "max_drawdown_share_of_peak": 0.0,
+       "largest_planned_risk_share_of_account": 0.0,
+       "bankrupt_on": null
+      },
+      "risk_2pct_of_account": {
+       "start_usd": 10000.0,
+       "end_usd": 14164.5,
+       "lowest_usd": 9793.0,
+       "trades_taken": 160,
+       "trades_skipped_too_risky": 154,
+       "most_contracts": 3,
+       "max_drawdown_share_of_peak": 0.2163,
+       "largest_planned_risk_share_of_account": 0.02,
+       "bankrupt_on": null
+      }
+     }
+    }
+   },
+   "audit": {
+    "win_often_1to3": {
+     "checked": 1262,
+     "failed": 0,
+     "warnings": 108,
+     "mismatch_with_table": 0
+    },
+    "wide3_t1.0": {
+     "checked": 396,
+     "failed": 0,
+     "warnings": 47,
+     "mismatch_with_table": 0
+    },
+    "net3.0": {
+     "checked": 314,
+     "failed": 0,
+     "warnings": 18,
+     "mismatch_with_table": 0
+    }
+   }
+  },
+  "es_seen": {
+   "stream": "es_seen",
+   "label": "ES one-minute 2020-11 to 2024-02 with MES economics as a PROXY (third-party, unverified). 106 later days sealed, not loaded.",
+   "symbol": "MES",
+   "first_day": 20220616,
+   "last_day": 20240212,
+   "evaluated_days": 199,
+   "books": {
+    "win_often_1to3": {
+     "trades": 59,
+     "wins": 47,
+     "win_rate": 0.7966101694915254,
+     "win_rate_wilson95": [
+      0.6773198772795009,
+      0.879637275797828
+     ],
+     "net_usd": 655.75,
+     "expectancy_usd": 11.1144,
+     "profit_before_costs_usd": 1068.75,
+     "avg_win_usd": 75.55,
+     "avg_loss_usd": -241.27,
+     "payoff": 0.3131,
+     "profit_factor": 1.2265,
+     "max_drawdown_usd": 1104.0,
+     "daily_net_usd": {
+      "mean": 3.2952261306532664,
+      "lo": -7.491363065326633,
+      "hi": 13.955307788944726
+     },
+     "by_year": {
+      "2023": {
+       "trades": 40,
+       "win_rate": 0.775,
+       "net_usd": 285.0
+      },
+      "2024": {
+       "trades": 19,
+       "win_rate": 0.8421,
+       "net_usd": 370.75
+      }
+     },
+     "planned_net_reward_to_risk_median": 0.297,
+     "ended_at": {
+      "target_share": 0.7966,
+      "stop_share": 0.1864,
+      "other_exit_share": 0.017
+     },
+     "mean_planned_risk_usd": 254.69,
+     "cost_sensitivity_same_trades_usd": {
+      "$2.50": 921.25,
+      "$4.50": 803.25,
+      "$7.00": 655.75,
+      "$12.00": 360.75
+     },
+     "worst_trade_usd": -329.5,
+     "net_without_best_5_days_usd": 102.0,
+     "account_10k": {
+      "one_contract_always": {
+       "start_usd": 10000.0,
+       "end_usd": 10655.75,
+       "lowest_usd": 9068.0,
+       "trades_taken": 59,
+       "trades_skipped_too_risky": 0,
+       "most_contracts": 1,
+       "max_drawdown_share_of_peak": 0.1085,
+       "largest_planned_risk_share_of_account": 0.0418,
+       "bankrupt_on": null
+      },
+      "project_limit_0.5pct_max_$100": {
+       "start_usd": 10000.0,
+       "end_usd": 10000.0,
+       "lowest_usd": 10000.0,
+       "trades_taken": 0,
+       "trades_skipped_too_risky": 59,
+       "most_contracts": 0,
+       "max_drawdown_share_of_peak": 0.0,
+       "largest_planned_risk_share_of_account": 0.0,
+       "bankrupt_on": null
+      },
+      "risk_2pct_of_account": {
+       "start_usd": 10000.0,
+       "end_usd": 9916.5,
+       "lowest_usd": 9612.25,
+       "trades_taken": 8,
+       "trades_skipped_too_risky": 51,
+       "most_contracts": 1,
+       "max_drawdown_share_of_peak": 0.0388,
+       "largest_planned_risk_share_of_account": 0.0196,
+       "bankrupt_on": null
+      }
+     }
+    },
+    "wide3_t1.0": {
+     "trades": 26,
+     "wins": 18,
+     "win_rate": 0.6923076923076923,
+     "win_rate_wilson95": [
+      0.5001174167780164,
+      0.8349868440453624
+     ],
+     "net_usd": 1494.25,
+     "expectancy_usd": 57.4712,
+     "profit_before_costs_usd": 1676.25,
+     "avg_win_usd": 217.65,
+     "avg_loss_usd": -302.94,
+     "payoff": 0.7185,
+     "profit_factor": 1.6166,
+     "max_drawdown_usd": 1450.5,
+     "daily_net_usd": {
+      "mean": 7.508793969849246,
+      "lo": -8.06369346733668,
+      "hi": 23.12883165829146
+     },
+     "by_year": {
+      "2023": {
+       "trades": 20,
+       "win_rate": 0.6,
+       "net_usd": 222.5
+      },
+      "2024": {
+       "trades": 6,
+       "win_rate": 1.0,
+       "net_usd": 1271.75
+      }
+     },
+     "planned_net_reward_to_risk_median": 0.321,
+     "ended_at": {
+      "target_share": 0.6538,
+      "stop_share": 0.0769,
+      "other_exit_share": 0.2693
+     },
+     "mean_planned_risk_usd": 774.16,
+     "cost_sensitivity_same_trades_usd": {
+      "$2.50": 1611.25,
+      "$4.50": 1559.25,
+      "$7.00": 1494.25,
+      "$12.00": 1364.25
+     },
+     "worst_trade_usd": -737.0,
+     "net_without_best_5_days_usd": -63.25,
+     "account_10k": {
+      "one_contract_always": {
+       "start_usd": 10000.0,
+       "end_usd": 11494.25,
+       "lowest_usd": 8549.5,
+       "trades_taken": 26,
+       "trades_skipped_too_risky": 0,
+       "most_contracts": 1,
+       "max_drawdown_share_of_peak": 0.1451,
+       "largest_planned_risk_share_of_account": 0.1304,
+       "bankrupt_on": null
+      },
+      "project_limit_0.5pct_max_$100": {
+       "start_usd": 10000.0,
+       "end_usd": 10000.0,
+       "lowest_usd": 10000.0,
+       "trades_taken": 0,
+       "trades_skipped_too_risky": 26,
+       "most_contracts": 0,
+       "max_drawdown_share_of_peak": 0.0,
+       "largest_planned_risk_share_of_account": 0.0,
+       "bankrupt_on": null
+      },
+      "risk_2pct_of_account": {
+       "start_usd": 10000.0,
+       "end_usd": 10000.0,
+       "lowest_usd": 10000.0,
+       "trades_taken": 0,
+       "trades_skipped_too_risky": 26,
+       "most_contracts": 0,
+       "max_drawdown_share_of_peak": 0.0,
+       "largest_planned_risk_share_of_account": 0.0,
+       "bankrupt_on": null
+      }
+     }
+    },
+    "net3.0": {
+     "trades": 20,
+     "wins": 6,
+     "win_rate": 0.3,
+     "win_rate_wilson95": [
+      0.1454772448676043,
+      0.5189728183535235
+     ],
+     "net_usd": 288.75,
+     "expectancy_usd": 14.4375,
+     "profit_before_costs_usd": 428.75,
+     "avg_win_usd": 588.83,
+     "avg_loss_usd": -231.73,
+     "payoff": 2.541,
+     "profit_factor": 1.089,
+     "max_drawdown_usd": 2647.0,
+     "daily_net_usd": {
+      "mean": 1.4510050251256281,
+      "lo": -18.14770728643216,
+      "hi": 23.832003768844224
+     },
+     "by_year": {
+      "2023": {
+       "trades": 17,
+       "win_rate": 0.2353,
+       "net_usd": -851.5
+      },
+      "2024": {
+       "trades": 3,
+       "win_rate": 0.6667,
+       "net_usd": 1140.25
+      }
+     },
+     "planned_net_reward_to_risk_median": 3.003,
+     "ended_at": {
+      "target_share": 0.2,
+      "stop_share": 0.55,
+      "other_exit_share": 0.25
+     },
+     "mean_planned_risk_usd": 273.12,
+     "cost_sensitivity_same_trades_usd": {
+      "$2.50": 378.75,
+      "$4.50": 338.75,
+      "$7.00": 288.75,
+      "$12.00": 188.75
+     },
+     "worst_trade_usd": -329.5,
+     "net_without_best_5_days_usd": -3191.25,
+     "account_10k": {
+      "one_contract_always": {
+       "start_usd": 10000.0,
+       "end_usd": 10288.75,
+       "lowest_usd": 7353.0,
+       "trades_taken": 20,
+       "trades_skipped_too_risky": 0,
+       "most_contracts": 1,
+       "max_drawdown_share_of_peak": 0.2647,
+       "largest_planned_risk_share_of_account": 0.0445,
+       "bankrupt_on": null
+      },
+      "project_limit_0.5pct_max_$100": {
+       "start_usd": 10000.0,
+       "end_usd": 10000.0,
+       "lowest_usd": 10000.0,
+       "trades_taken": 0,
+       "trades_skipped_too_risky": 20,
+       "most_contracts": 0,
+       "max_drawdown_share_of_peak": 0.0,
+       "largest_planned_risk_share_of_account": 0.0,
+       "bankrupt_on": null
+      },
+      "risk_2pct_of_account": {
+       "start_usd": 10000.0,
+       "end_usd": 9473.25,
+       "lowest_usd": 9473.25,
+       "trades_taken": 4,
+       "trades_skipped_too_risky": 16,
+       "most_contracts": 1,
+       "max_drawdown_share_of_peak": 0.0527,
+       "largest_planned_risk_share_of_account": 0.02,
+       "bankrupt_on": null
+      }
+     }
+    }
+   },
+   "audit": {
+    "win_often_1to3": {
+     "checked": 59,
+     "failed": 0,
+     "warnings": 18,
+     "mismatch_with_table": 0
+    },
+    "wide3_t1.0": {
+     "checked": 26,
+     "failed": 0,
+     "warnings": 7,
+     "mismatch_with_table": 0
+    },
+    "net3.0": {
+     "checked": 20,
+     "failed": 0,
+     "warnings": 2,
+     "mismatch_with_table": 0
+    }
+   }
+  },
+  "es_sealed": {
+   "stream": "es_sealed",
+   "label": "ES sealed period 2024-02-13 to 2024-07-19, MES economics (never loaded before)",
+   "symbol": "MES",
+   "first_day": 20240213,
+   "last_day": 20240719,
+   "evaluated_days": 106,
+   "books": {
+    "win_often_1to3": {
+     "trades": 63,
+     "wins": 50,
+     "win_rate": 0.7936507936507936,
+     "win_rate_wilson95": [
+      0.6783018567138667,
+      0.8752468038450617
+     ],
+     "net_usd": 592.75,
+     "expectancy_usd": 9.4087,
+     "profit_before_costs_usd": 1033.75,
+     "avg_win_usd": 79.62,
+     "avg_loss_usd": -260.65,
+     "payoff": 0.3055,
+     "profit_factor": 1.1749,
+     "max_drawdown_usd": 1093.75,
+     "daily_net_usd": {
+      "mean": 5.591981132075472,
+      "lo": -15.773938679245282,
+      "hi": 24.828360849056608
+     },
+     "by_year": {
+      "2024": {
+       "trades": 63,
+       "win_rate": 0.7937,
+       "net_usd": 592.75
+      }
+     },
+     "planned_net_reward_to_risk_median": 0.295,
+     "ended_at": {
+      "target_share": 0.7937,
+      "stop_share": 0.2063,
+      "other_exit_share": 0.0
+     },
+     "mean_planned_risk_usd": 266.68,
+     "cost_sensitivity_same_trades_usd": {
+      "$2.50": 876.25,
+      "$4.50": 750.25,
+      "$7.00": 592.75,
+      "$12.00": 277.75
+     },
+     "worst_trade_usd": -370.75,
+     "net_without_best_5_days_usd": -1.0,
+     "account_10k": {
+      "one_contract_always": {
+       "start_usd": 10000.0,
+       "end_usd": 10592.75,
+       "lowest_usd": 9344.25,
+       "trades_taken": 63,
+       "trades_skipped_too_risky": 0,
+       "most_contracts": 1,
+       "max_drawdown_share_of_peak": 0.1048,
+       "largest_planned_risk_share_of_account": 0.0422,
+       "bankrupt_on": null
+      },
+      "project_limit_0.5pct_max_$100": {
+       "start_usd": 10000.0,
+       "end_usd": 10000.0,
+       "lowest_usd": 10000.0,
+       "trades_taken": 0,
+       "trades_skipped_too_risky": 63,
+       "most_contracts": 0,
+       "max_drawdown_share_of_peak": 0.0,
+       "largest_planned_risk_share_of_account": 0.0,
+       "bankrupt_on": null
+      },
+      "risk_2pct_of_account": {
+       "start_usd": 10000.0,
+       "end_usd": 9803.0,
+       "lowest_usd": 9803.0,
+       "trades_taken": 1,
+       "trades_skipped_too_risky": 62,
+       "most_contracts": 1,
+       "max_drawdown_share_of_peak": 0.0197,
+       "largest_planned_risk_share_of_account": 0.0198,
+       "bankrupt_on": null
+      }
+     }
+    },
+    "wide3_t1.0": {
+     "trades": 13,
+     "wins": 10,
+     "win_rate": 0.7692307692307693,
+     "win_rate_wilson95": [
+      0.49743624053272495,
+      0.9182047128150143
+     ],
+     "net_usd": 890.25,
+     "expectancy_usd": 68.4808,
+     "profit_before_costs_usd": 981.25,
+     "avg_win_usd": 258.5,
+     "avg_loss_usd": -564.92,
+     "payoff": 0.4576,
+     "profit_factor": 1.5253,
+     "max_drawdown_usd": 900.75,
+     "daily_net_usd": {
+      "mean": 8.398584905660377,
+      "lo": -16.870106132075456,
+      "hi": 30.74038915094341
+     },
+     "by_year": {
+      "2024": {
+       "trades": 13,
+       "win_rate": 0.7692,
+       "net_usd": 890.25
+      }
+     },
+     "planned_net_reward_to_risk_median": 0.321,
+     "ended_at": {
+      "target_share": 0.7692,
+      "stop_share": 0.1538,
+      "other_exit_share": 0.077
+     },
+     "mean_planned_risk_usd": 781.52,
+     "cost_sensitivity_same_trades_usd": {
+      "$2.50": 948.75,
+      "$4.50": 922.75,
+      "$7.00": 890.25,
+      "$12.00": 825.25
+     },
+     "worst_trade_usd": -900.75,
+     "net_without_best_5_days_usd": -646.0,
+     "account_10k": {
+      "one_contract_always": {
+       "start_usd": 10000.0,
+       "end_usd": 10890.25,
+       "lowest_usd": 9590.0,
+       "trades_taken": 13,
+       "trades_skipped_too_risky": 0,
+       "most_contracts": 1,
+       "max_drawdown_share_of_peak": 0.0859,
+       "largest_planned_risk_share_of_account": 0.1142,
+       "bankrupt_on": null
+      },
+      "project_limit_0.5pct_max_$100": {
+       "start_usd": 10000.0,
+       "end_usd": 10000.0,
+       "lowest_usd": 10000.0,
+       "trades_taken": 0,
+       "trades_skipped_too_risky": 13,
+       "most_contracts": 0,
+       "max_drawdown_share_of_peak": 0.0,
+       "largest_planned_risk_share_of_account": 0.0,
+       "bankrupt_on": null
+      },
+      "risk_2pct_of_account": {
+       "start_usd": 10000.0,
+       "end_usd": 10000.0,
+       "lowest_usd": 10000.0,
+       "trades_taken": 0,
+       "trades_skipped_too_risky": 13,
+       "most_contracts": 0,
+       "max_drawdown_share_of_peak": 0.0,
+       "largest_planned_risk_share_of_account": 0.0,
+       "bankrupt_on": null
+      }
+     }
+    },
+    "net3.0": {
+     "trades": 12,
+     "wins": 4,
+     "win_rate": 0.3333333333333333,
+     "win_rate_wilson95": [
+      0.13812009109121315,
+      0.6093779111272004
+     ],
+     "net_usd": 1436.0,
+     "expectancy_usd": 119.6667,
+     "profit_before_costs_usd": 1520.0,
+     "avg_win_usd": 796.75,
+     "avg_loss_usd": -218.88,
+     "payoff": 3.6402,
+     "profit_factor": 1.8201,
+     "max_drawdown_usd": 920.5,
+     "daily_net_usd": {
+      "mean": 13.547169811320755,
+      "lo": -13.9284787735849,
+      "hi": 43.705896226415106
+     },
+     "by_year": {
+      "2024": {
+       "trades": 12,
+       "win_rate": 0.3333,
+       "net_usd": 1436.0
+      }
+     },
+     "planned_net_reward_to_risk_median": 3.003,
+     "ended_at": {
+      "target_share": 0.25,
+      "stop_share": 0.5833,
+      "other_exit_share": 0.1667
+     },
+     "mean_planned_risk_usd": 259.6,
+     "cost_sensitivity_same_trades_usd": {
+      "$2.50": 1490.0,
+      "$4.50": 1466.0,
+      "$7.00": 1436.0,
+      "$12.00": 1376.0
+     },
+     "worst_trade_usd": -298.25,
+     "net_without_best_5_days_usd": -1711.5,
+     "account_10k": {
+      "one_contract_always": {
+       "start_usd": 10000.0,
+       "end_usd": 11436.0,
+       "lowest_usd": 9541.75,
+       "trades_taken": 12,
+       "trades_skipped_too_risky": 0,
+       "most_contracts": 1,
+       "max_drawdown_share_of_peak": 0.088,
+       "largest_planned_risk_share_of_account": 0.0365,
+       "bankrupt_on": null
+      },
+      "project_limit_0.5pct_max_$100": {
+       "start_usd": 10000.0,
+       "end_usd": 10000.0,
+       "lowest_usd": 10000.0,
+       "trades_taken": 0,
+       "trades_skipped_too_risky": 12,
+       "most_contracts": 0,
+       "max_drawdown_share_of_peak": 0.0,
+       "largest_planned_risk_share_of_account": 0.0,
+       "bankrupt_on": null
+      },
+      "risk_2pct_of_account": {
+       "start_usd": 10000.0,
+       "end_usd": 9801.75,
+       "lowest_usd": 9801.75,
+       "trades_taken": 1,
+       "trades_skipped_too_risky": 11,
+       "most_contracts": 1,
+       "max_drawdown_share_of_peak": 0.0198,
+       "largest_planned_risk_share_of_account": 0.0197,
+       "bankrupt_on": null
+      }
+     }
+    }
+   },
+   "audit": {
+    "win_often_1to3": {
+     "checked": 63,
+     "failed": 0,
+     "warnings": 11,
+     "mismatch_with_table": 0
+    },
+    "wide3_t1.0": {
+     "checked": 13,
+     "failed": 0,
+     "warnings": 1,
+     "mismatch_with_table": 0
+    },
+    "net3.0": {
+     "checked": 12,
+     "failed": 0,
+     "warnings": 1,
+     "mismatch_with_table": 0
+    }
+   }
+  },
+  "nq_2026": {
+   "stream": "nq_2026",
+   "label": "NQ 2026 contracts (entries seen in cycle 006)",
+   "symbol": "MNQ",
+   "first_day": 20251222,
+   "last_day": 20260710,
+   "evaluated_days": 131,
+   "books": {
+    "win_often_1to3": {
+     "trades": 46,
+     "wins": 38,
+     "win_rate": 0.8260869565217391,
+     "win_rate_wilson95": [
+      0.692766462836215,
+      0.9091420829775368
+     ],
+     "net_usd": 3823.0,
+     "expectancy_usd": 83.1087,
+     "profit_before_costs_usd": 4145.0,
+     "avg_win_usd": 323.39,
+     "avg_loss_usd": -1058.25,
+     "payoff": 0.3056,
+     "profit_factor": 1.4516,
+     "max_drawdown_usd": 3007.5,
+     "daily_net_usd": {
+      "mean": 29.18320610687023,
+      "lo": -25.486736641221366,
+      "hi": 82.88902671755729
+     },
+     "by_year": {
+      "2026": {
+       "trades": 46,
+       "win_rate": 0.8261,
+       "net_usd": 3823.0
+      }
+     },
+     "planned_net_reward_to_risk_median": 0.327,
+     "ended_at": {
+      "target_share": 0.8043,
+      "stop_share": 0.1739,
+      "other_exit_share": 0.0218
+     },
+     "mean_planned_risk_usd": 1012.46,
+     "cost_sensitivity_same_trades_usd": {
+      "$2.50": 4030.0,
+      "$4.50": 3938.0,
+      "$7.00": 3823.0,
+      "$12.00": 3593.0
+     },
+     "worst_trade_usd": -1453.0,
+     "net_without_best_5_days_usd": 1614.0,
+     "account_10k": {
+      "one_contract_always": {
+       "start_usd": 10000.0,
+       "end_usd": 13823.0,
+       "lowest_usd": 10000.0,
+       "trades_taken": 46,
+       "trades_skipped_too_risky": 0,
+       "most_contracts": 1,
+       "max_drawdown_share_of_peak": 0.1864,
+       "largest_planned_risk_share_of_account": 0.105,
+       "bankrupt_on": null
+      },
+      "project_limit_0.5pct_max_$100": {
+       "start_usd": 10000.0,
+       "end_usd": 10000.0,
+       "lowest_usd": 10000.0,
+       "trades_taken": 0,
+       "trades_skipped_too_risky": 46,
+       "most_contracts": 0,
+       "max_drawdown_share_of_peak": 0.0,
+       "largest_planned_risk_share_of_account": 0.0,
+       "bankrupt_on": null
+      },
+      "risk_2pct_of_account": {
+       "start_usd": 10000.0,
+       "end_usd": 10000.0,
+       "lowest_usd": 10000.0,
+       "trades_taken": 0,
+       "trades_skipped_too_risky": 46,
+       "most_contracts": 0,
+       "max_drawdown_share_of_peak": 0.0,
+       "largest_planned_risk_share_of_account": 0.0,
+       "bankrupt_on": null
+      }
+     }
+    },
+    "wide3_t1.0": {
+     "trades": 17,
+     "wins": 15,
+     "win_rate": 0.8823529411764706,
+     "win_rate_wilson95": [
+      0.6566364940511412,
+      0.9671202262362074
+     ],
+     "net_usd": 7829.5,
+     "expectancy_usd": 460.5588,
+     "profit_before_costs_usd": 7948.5,
+     "avg_win_usd": 933.7,
+     "avg_loss_usd": -3088.0,
+     "payoff": 0.3024,
+     "profit_factor": 2.2677,
+     "max_drawdown_usd": 4235.0,
+     "daily_net_usd": {
+      "mean": 59.767175572519086,
+      "lo": -35.65830152671755,
+      "hi": 151.20591603053438
+     },
+     "by_year": {
+      "2026": {
+       "trades": 17,
+       "win_rate": 0.8824,
+       "net_usd": 7829.5
+      }
+     },
+     "planned_net_reward_to_risk_median": 0.332,
+     "ended_at": {
+      "target_share": 0.8824,
+      "stop_share": 0.1176,
+      "other_exit_share": 0.0
+     },
+     "mean_planned_risk_usd": 2863.79,
+     "cost_sensitivity_same_trades_usd": {
+      "$2.50": 7906.0,
+      "$4.50": 7872.0,
+      "$7.00": 7829.5,
+      "$12.00": 7744.5
+     },
+     "worst_trade_usd": -3128.0,
+     "net_without_best_5_days_usd": 2674.0,
+     "account_10k": {
+      "one_contract_always": {
+       "start_usd": 10000.0,
+       "end_usd": 17829.5,
+       "lowest_usd": 10000.0,
+       "trades_taken": 17,
+       "trades_skipped_too_risky": 0,
+       "most_contracts": 1,
+       "max_drawdown_share_of_peak": 0.2034,
+       "largest_planned_risk_share_of_account": 0.295,
+       "bankrupt_on": null
+      },
+      "project_limit_0.5pct_max_$100": {
+       "start_usd": 10000.0,
+       "end_usd": 10000.0,
+       "lowest_usd": 10000.0,
+       "trades_taken": 0,
+       "trades_skipped_too_risky": 17,
+       "most_contracts": 0,
+       "max_drawdown_share_of_peak": 0.0,
+       "largest_planned_risk_share_of_account": 0.0,
+       "bankrupt_on": null
+      },
+      "risk_2pct_of_account": {
+       "start_usd": 10000.0,
+       "end_usd": 10000.0,
+       "lowest_usd": 10000.0,
+       "trades_taken": 0,
+       "trades_skipped_too_risky": 17,
+       "most_contracts": 0,
+       "max_drawdown_share_of_peak": 0.0,
+       "largest_planned_risk_share_of_account": 0.0,
+       "bankrupt_on": null
+      }
+     }
+    },
+    "net3.0": {
+     "trades": 11,
+     "wins": 5,
+     "win_rate": 0.45454545454545453,
+     "win_rate_wilson95": [
+      0.21271271622459764,
+      0.719908462590678
+     ],
+     "net_usd": 6483.0,
+     "expectancy_usd": 589.3636,
+     "profit_before_costs_usd": 6560.0,
+     "avg_win_usd": 2469.3,
+     "avg_loss_usd": -977.25,
+     "payoff": 2.5268,
+     "profit_factor": 2.1057,
+     "max_drawdown_usd": 4120.0,
+     "daily_net_usd": {
+      "mean": 49.48854961832061,
+      "lo": -33.17566793893123,
+      "hi": 147.23921755725192
+     },
+     "by_year": {
+      "2026": {
+       "trades": 11,
+       "win_rate": 0.4545,
+       "net_usd": 6483.0
+      }
+     },
+     "planned_net_reward_to_risk_median": 3.0,
+     "ended_at": {
+      "target_share": 0.3636,
+      "stop_share": 0.5455,
+      "other_exit_share": 0.0909
+     },
+     "mean_planned_risk_usd": 1009.95,
+     "cost_sensitivity_same_trades_usd": {
+      "$2.50": 6532.5,
+      "$4.50": 6510.5,
+      "$7.00": 6483.0,
+      "$12.00": 6428.0
+     },
+     "worst_trade_usd": -1249.0,
+     "net_without_best_5_days_usd": -5863.5,
+     "account_10k": {
+      "one_contract_always": {
+       "start_usd": 10000.0,
+       "end_usd": 16483.0,
+       "lowest_usd": 10000.0,
+       "trades_taken": 11,
+       "trades_skipped_too_risky": 0,
+       "most_contracts": 1,
+       "max_drawdown_share_of_peak": 0.2108,
+       "largest_planned_risk_share_of_account": 0.0988,
+       "bankrupt_on": null
+      },
+      "project_limit_0.5pct_max_$100": {
+       "start_usd": 10000.0,
+       "end_usd": 10000.0,
+       "lowest_usd": 10000.0,
+       "trades_taken": 0,
+       "trades_skipped_too_risky": 11,
+       "most_contracts": 0,
+       "max_drawdown_share_of_peak": 0.0,
+       "largest_planned_risk_share_of_account": 0.0,
+       "bankrupt_on": null
+      },
+      "risk_2pct_of_account": {
+       "start_usd": 10000.0,
+       "end_usd": 10000.0,
+       "lowest_usd": 10000.0,
+       "trades_taken": 0,
+       "trades_skipped_too_risky": 11,
+       "most_contracts": 0,
+       "max_drawdown_share_of_peak": 0.0,
+       "largest_planned_risk_share_of_account": 0.0,
+       "bankrupt_on": null
+      }
+     }
+    }
+   },
+   "audit": {
+    "win_often_1to3": {
+     "checked": 46,
+     "failed": 0,
+     "warnings": 3,
+     "mismatch_with_table": 0
+    },
+    "wide3_t1.0": {
+     "checked": 17,
+     "failed": 0,
+     "warnings": 1,
+     "mismatch_with_table": 0
+    },
+    "net3.0": {
+     "checked": 11,
+     "failed": 0,
+     "warnings": 0,
+     "mismatch_with_table": 0
+    }
+   }
+  },
+  "es_2026": {
+   "stream": "es_2026",
+   "label": "ES 2026 contracts (entries seen in cycle 006)",
+   "symbol": "MES",
+   "first_day": 20251222,
+   "last_day": 20260710,
+   "evaluated_days": 132,
+   "books": {
+    "win_often_1to3": {
+     "trades": 49,
+     "wins": 38,
+     "win_rate": 0.7755102040816326,
+     "win_rate_wilson95": [
+      0.6412121276403999,
+      0.869750298503408
+     ],
+     "net_usd": 870.75,
+     "expectancy_usd": 17.7704,
+     "profit_before_costs_usd": 1213.75,
+     "avg_win_usd": 141.22,
+     "avg_loss_usd": -408.7,
+     "payoff": 0.3455,
+     "profit_factor": 1.1937,
+     "max_drawdown_usd": 2234.0,
+     "daily_net_usd": {
+      "mean": 6.596590909090909,
+      "lo": -23.11780303030303,
+      "hi": 32.52959280303031
+     },
+     "by_year": {
+      "2026": {
+       "trades": 49,
+       "win_rate": 0.7755,
+       "net_usd": 870.75
+      }
+     },
+     "planned_net_reward_to_risk_median": 0.314,
+     "ended_at": {
+      "target_share": 0.7755,
+      "stop_share": 0.1837,
+      "other_exit_share": 0.0408
+     },
+     "mean_planned_risk_usd": 443.79,
+     "cost_sensitivity_same_trades_usd": {
+      "$2.50": 1091.25,
+      "$4.50": 993.25,
+      "$7.00": 870.75,
+      "$12.00": 625.75
+     },
+     "worst_trade_usd": -500.75,
+     "net_without_best_5_days_usd": 18.25,
+     "account_10k": {
+      "one_contract_always": {
+       "start_usd": 10000.0,
+       "end_usd": 10870.75,
+       "lowest_usd": 8141.25,
+       "trades_taken": 49,
+       "trades_skipped_too_risky": 0,
+       "most_contracts": 1,
+       "max_drawdown_share_of_peak": 0.2153,
+       "largest_planned_risk_share_of_account": 0.0683,
+       "bankrupt_on": null
+      },
+      "project_limit_0.5pct_max_$100": {
+       "start_usd": 10000.0,
+       "end_usd": 10000.0,
+       "lowest_usd": 10000.0,
+       "trades_taken": 0,
+       "trades_skipped_too_risky": 49,
+       "most_contracts": 0,
+       "max_drawdown_share_of_peak": 0.0,
+       "largest_planned_risk_share_of_account": 0.0,
+       "bankrupt_on": null
+      },
+      "risk_2pct_of_account": {
+       "start_usd": 10000.0,
+       "end_usd": 10000.0,
+       "lowest_usd": 10000.0,
+       "trades_taken": 0,
+       "trades_skipped_too_risky": 49,
+       "most_contracts": 0,
+       "max_drawdown_share_of_peak": 0.0,
+       "largest_planned_risk_share_of_account": 0.0,
+       "bankrupt_on": null
+      }
+     }
+    },
+    "wide3_t1.0": {
+     "trades": 14,
+     "wins": 7,
+     "win_rate": 0.5,
+     "win_rate_wilson95": [
+      0.26799202452413634,
+      0.7320079754758637
+     ],
+     "net_usd": -99.25,
+     "expectancy_usd": -7.0893,
+     "profit_before_costs_usd": -1.25,
+     "avg_win_usd": 461.57,
+     "avg_loss_usd": -475.75,
+     "payoff": 0.9702,
+     "profit_factor": 0.9702,
+     "max_drawdown_usd": 2117.0,
+     "daily_net_usd": {
+      "mean": -0.7518939393939394,
+      "lo": -32.81912878787879,
+      "hi": 31.04602272727273
+     },
+     "by_year": {
+      "2026": {
+       "trades": 14,
+       "win_rate": 0.5,
+       "net_usd": -99.25
+      }
+     },
+     "planned_net_reward_to_risk_median": 0.327,
+     "ended_at": {
+      "target_share": 0.5,
+      "stop_share": 0.0714,
+      "other_exit_share": 0.4286
+     },
+     "mean_planned_risk_usd": 1345.48,
+     "cost_sensitivity_same_trades_usd": {
+      "$2.50": -36.25,
+      "$4.50": -64.25,
+      "$7.00": -99.25,
+      "$12.00": -169.25
+     },
+     "worst_trade_usd": -1213.25,
+     "net_without_best_5_days_usd": -2560.5,
+     "account_10k": {
+      "one_contract_always": {
+       "start_usd": 10000.0,
+       "end_usd": 9900.75,
+       "lowest_usd": 7883.0,
+       "trades_taken": 14,
+       "trades_skipped_too_risky": 0,
+       "most_contracts": 1,
+       "max_drawdown_share_of_peak": 0.2117,
+       "largest_planned_risk_share_of_account": 0.2097,
+       "bankrupt_on": null
+      },
+      "project_limit_0.5pct_max_$100": {
+       "start_usd": 10000.0,
+       "end_usd": 10000.0,
+       "lowest_usd": 10000.0,
+       "trades_taken": 0,
+       "trades_skipped_too_risky": 14,
+       "most_contracts": 0,
+       "max_drawdown_share_of_peak": 0.0,
+       "largest_planned_risk_share_of_account": 0.0,
+       "bankrupt_on": null
+      },
+      "risk_2pct_of_account": {
+       "start_usd": 10000.0,
+       "end_usd": 10000.0,
+       "lowest_usd": 10000.0,
+       "trades_taken": 0,
+       "trades_skipped_too_risky": 14,
+       "most_contracts": 0,
+       "max_drawdown_share_of_peak": 0.0,
+       "largest_planned_risk_share_of_account": 0.0,
+       "bankrupt_on": null
+      }
+     }
+    },
+    "net3.0": {
+     "trades": 13,
+     "wins": 3,
+     "win_rate": 0.23076923076923078,
+     "win_rate_wilson95": [
+      0.08179528718498569,
+      0.5025637594672749
+     ],
+     "net_usd": -21.0,
+     "expectancy_usd": -1.6154,
+     "profit_before_costs_usd": 70.0,
+     "avg_win_usd": 1343.42,
+     "avg_loss_usd": -405.12,
+     "payoff": 3.3161,
+     "profit_factor": 0.9948,
+     "max_drawdown_usd": 2362.0,
+     "daily_net_usd": {
+      "mean": -0.1590909090909091,
+      "lo": -37.95809659090908,
+      "hi": 43.93248106060608
+     },
+     "by_year": {
+      "2026": {
+       "trades": 13,
+       "win_rate": 0.2308,
+       "net_usd": -21.0
+      }
+     },
+     "planned_net_reward_to_risk_median": 3.002,
+     "ended_at": {
+      "target_share": 0.1538,
+      "stop_share": 0.6923,
+      "other_exit_share": 0.1539
+     },
+     "mean_planned_risk_usd": 449.88,
+     "cost_sensitivity_same_trades_usd": {
+      "$2.50": 37.5,
+      "$4.50": 11.5,
+      "$7.00": -21.0,
+      "$12.00": -86.0
+     },
+     "worst_trade_usd": -460.75,
+     "net_without_best_5_days_usd": -3498.5,
+     "account_10k": {
+      "one_contract_always": {
+       "start_usd": 10000.0,
+       "end_usd": 9979.0,
+       "lowest_usd": 7638.0,
+       "trades_taken": 13,
+       "trades_skipped_too_risky": 0,
+       "most_contracts": 1,
+       "max_drawdown_share_of_peak": 0.2362,
+       "largest_planned_risk_share_of_account": 0.0728,
+       "bankrupt_on": null
+      },
+      "project_limit_0.5pct_max_$100": {
+       "start_usd": 10000.0,
+       "end_usd": 10000.0,
+       "lowest_usd": 10000.0,
+       "trades_taken": 0,
+       "trades_skipped_too_risky": 13,
+       "most_contracts": 0,
+       "max_drawdown_share_of_peak": 0.0,
+       "largest_planned_risk_share_of_account": 0.0,
+       "bankrupt_on": null
+      },
+      "risk_2pct_of_account": {
+       "start_usd": 10000.0,
+       "end_usd": 10000.0,
+       "lowest_usd": 10000.0,
+       "trades_taken": 0,
+       "trades_skipped_too_risky": 13,
+       "most_contracts": 0,
+       "max_drawdown_share_of_peak": 0.0,
+       "largest_planned_risk_share_of_account": 0.0,
+       "bankrupt_on": null
+      }
+     }
+    }
+   },
+   "audit": {
+    "win_often_1to3": {
+     "checked": 49,
+     "failed": 0,
+     "warnings": 6,
+     "mismatch_with_table": 0
+    },
+    "wide3_t1.0": {
+     "checked": 14,
+     "failed": 0,
+     "warnings": 0,
+     "mismatch_with_table": 0
+    },
+    "net3.0": {
+     "checked": 13,
+     "failed": 0,
+     "warnings": 1,
+     "mismatch_with_table": 0
+    }
+   }
+  },
+  "rty_2026": {
+   "stream": "rty_2026",
+   "label": "RTY 2026 contracts (entries seen in cycle 006)",
+   "symbol": "M2K",
+   "first_day": 20251222,
+   "last_day": 20260710,
+   "evaluated_days": 125,
+   "books": {
+    "win_often_1to3": {
+     "trades": 45,
+     "wins": 36,
+     "win_rate": 0.8,
+     "win_rate_wilson95": [
+      0.6617703088385799,
+      0.8910387319216871
+     ],
+     "net_usd": 909.5,
+     "expectancy_usd": 20.2111,
+     "profit_before_costs_usd": 1224.5,
+     "avg_win_usd": 84.76,
+     "avg_loss_usd": -238.0,
+     "payoff": 0.3562,
+     "profit_factor": 1.4246,
+     "max_drawdown_usd": 653.0,
+     "daily_net_usd": {
+      "mean": 7.276,
+      "lo": -5.468399999999998,
+      "hi": 20.8162
+     },
+     "by_year": {
+      "2026": {
+       "trades": 45,
+       "win_rate": 0.8,
+       "net_usd": 909.5
+      }
+     },
+     "planned_net_reward_to_risk_median": 0.299,
+     "ended_at": {
+      "target_share": 0.8,
+      "stop_share": 0.1778,
+      "other_exit_share": 0.0222
+     },
+     "mean_planned_risk_usd": 275.97,
+     "cost_sensitivity_same_trades_usd": {
+      "$2.50": 1112.0,
+      "$4.50": 1022.0,
+      "$7.00": 909.5,
+      "$12.00": 684.5
+     },
+     "worst_trade_usd": -277.0,
+     "net_without_best_5_days_usd": 389.0,
+     "account_10k": {
+      "one_contract_always": {
+       "start_usd": 10000.0,
+       "end_usd": 10909.5,
+       "lowest_usd": 10000.0,
+       "trades_taken": 45,
+       "trades_skipped_too_risky": 0,
+       "most_contracts": 1,
+       "max_drawdown_share_of_peak": 0.0574,
+       "largest_planned_risk_share_of_account": 0.0343,
+       "bankrupt_on": null
+      },
+      "project_limit_0.5pct_max_$100": {
+       "start_usd": 10000.0,
+       "end_usd": 10000.0,
+       "lowest_usd": 10000.0,
+       "trades_taken": 0,
+       "trades_skipped_too_risky": 45,
+       "most_contracts": 0,
+       "max_drawdown_share_of_peak": 0.0,
+       "largest_planned_risk_share_of_account": 0.0,
+       "bankrupt_on": null
+      },
+      "risk_2pct_of_account": {
+       "start_usd": 10000.0,
+       "end_usd": 10000.0,
+       "lowest_usd": 10000.0,
+       "trades_taken": 0,
+       "trades_skipped_too_risky": 45,
+       "most_contracts": 0,
+       "max_drawdown_share_of_peak": 0.0,
+       "largest_planned_risk_share_of_account": 0.0,
+       "bankrupt_on": null
+      }
+     }
+    },
+    "wide3_t1.0": {
+     "trades": 11,
+     "wins": 8,
+     "win_rate": 0.7272727272727273,
+     "win_rate_wilson95": [
+      0.43435469882387084,
+      0.902539407099751
+     ],
+     "net_usd": 1116.0,
+     "expectancy_usd": 101.4545,
+     "profit_before_costs_usd": 1193.0,
+     "avg_win_usd": 277.62,
+     "avg_loss_usd": -368.33,
+     "payoff": 0.7537,
+     "profit_factor": 2.01,
+     "max_drawdown_usd": 727.0,
+     "daily_net_usd": {
+      "mean": 8.928,
+      "lo": -9.769199999999996,
+      "hi": 28.4921
+     },
+     "by_year": {
+      "2026": {
+       "trades": 11,
+       "win_rate": 0.7273,
+       "net_usd": 1116.0
+      }
+     },
+     "planned_net_reward_to_risk_median": 0.321,
+     "ended_at": {
+      "target_share": 0.7273,
+      "stop_share": 0.0909,
+      "other_exit_share": 0.1818
+     },
+     "mean_planned_risk_usd": 835.55,
+     "cost_sensitivity_same_trades_usd": {
+      "$2.50": 1165.5,
+      "$4.50": 1143.5,
+      "$7.00": 1116.0,
+      "$12.00": 1061.0
+     },
+     "worst_trade_usd": -727.0,
+     "net_without_best_5_days_usd": -355.5,
+     "account_10k": {
+      "one_contract_always": {
+       "start_usd": 10000.0,
+       "end_usd": 11116.0,
+       "lowest_usd": 10000.0,
+       "trades_taken": 11,
+       "trades_skipped_too_risky": 0,
+       "most_contracts": 1,
+       "max_drawdown_share_of_peak": 0.0635,
+       "largest_planned_risk_share_of_account": 0.0955,
+       "bankrupt_on": null
+      },
+      "project_limit_0.5pct_max_$100": {
+       "start_usd": 10000.0,
+       "end_usd": 10000.0,
+       "lowest_usd": 10000.0,
+       "trades_taken": 0,
+       "trades_skipped_too_risky": 11,
+       "most_contracts": 0,
+       "max_drawdown_share_of_peak": 0.0,
+       "largest_planned_risk_share_of_account": 0.0,
+       "bankrupt_on": null
+      },
+      "risk_2pct_of_account": {
+       "start_usd": 10000.0,
+       "end_usd": 10000.0,
+       "lowest_usd": 10000.0,
+       "trades_taken": 0,
+       "trades_skipped_too_risky": 11,
+       "most_contracts": 0,
+       "max_drawdown_share_of_peak": 0.0,
+       "largest_planned_risk_share_of_account": 0.0,
+       "bankrupt_on": null
+      }
+     }
+    },
+    "net3.0": {
+     "trades": 9,
+     "wins": 5,
+     "win_rate": 0.5555555555555556,
+     "win_rate_wilson95": [
+      0.26665129349549305,
+      0.8112214789023355
+     ],
+     "net_usd": 1808.0,
+     "expectancy_usd": 200.8889,
+     "profit_before_costs_usd": 1871.0,
+     "avg_win_usd": 566.4,
+     "avg_loss_usd": -256.0,
+     "payoff": 2.2125,
+     "profit_factor": 2.7656,
+     "max_drawdown_usd": 756.0,
+     "daily_net_usd": {
+      "mean": 14.464,
+      "lo": -6.520099999999999,
+      "hi": 39.5334
+     },
+     "by_year": {
+      "2026": {
+       "trades": 9,
+       "win_rate": 0.5556,
+       "net_usd": 1808.0
+      }
+     },
+     "planned_net_reward_to_risk_median": 3.0,
+     "ended_at": {
+      "target_share": 0.3333,
+      "stop_share": 0.4444,
+      "other_exit_share": 0.2223
+     },
+     "mean_planned_risk_usd": 268.61,
+     "cost_sensitivity_same_trades_usd": {
+      "$2.50": 1848.5,
+      "$4.50": 1830.5,
+      "$7.00": 1808.0,
+      "$12.00": 1763.0
+     },
+     "worst_trade_usd": -268.0,
+     "net_without_best_5_days_usd": -1024.0,
+     "account_10k": {
+      "one_contract_always": {
+       "start_usd": 10000.0,
+       "end_usd": 11808.0,
+       "lowest_usd": 10000.0,
+       "trades_taken": 9,
+       "trades_skipped_too_risky": 0,
+       "most_contracts": 1,
+       "max_drawdown_share_of_peak": 0.0644,
+       "largest_planned_risk_share_of_account": 0.032,
+       "bankrupt_on": null
+      },
+      "project_limit_0.5pct_max_$100": {
+       "start_usd": 10000.0,
+       "end_usd": 10000.0,
+       "lowest_usd": 10000.0,
+       "trades_taken": 0,
+       "trades_skipped_too_risky": 9,
+       "most_contracts": 0,
+       "max_drawdown_share_of_peak": 0.0,
+       "largest_planned_risk_share_of_account": 0.0,
+       "bankrupt_on": null
+      },
+      "risk_2pct_of_account": {
+       "start_usd": 10000.0,
+       "end_usd": 10000.0,
+       "lowest_usd": 10000.0,
+       "trades_taken": 0,
+       "trades_skipped_too_risky": 9,
+       "most_contracts": 0,
+       "max_drawdown_share_of_peak": 0.0,
+       "largest_planned_risk_share_of_account": 0.0,
+       "bankrupt_on": null
+      }
+     }
+    }
+   },
+   "audit": {
+    "win_often_1to3": {
+     "checked": 45,
+     "failed": 0,
+     "warnings": 5,
+     "mismatch_with_table": 0
+    },
+    "wide3_t1.0": {
+     "checked": 11,
+     "failed": 0,
+     "warnings": 2,
+     "mismatch_with_table": 0
+    },
+    "net3.0": {
+     "checked": 9,
+     "failed": 0,
+     "warnings": 1,
+     "mismatch_with_table": 0
+    }
+   }
+  }
+ },
+ "verdict_sealed": "BOTH TARGETS MET"
+}

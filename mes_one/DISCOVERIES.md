@@ -182,3 +182,8 @@ figure (+$35,874) came from stacking positions and grading trades before they en
 Last-half-hour momentum: +$0.67 per trade before costs over 2,374 trades; with the trend filter +$0.31; a
 trend-filtered morning long +$0.91 over 1,956. After $7 they lose $8,838 to $15,017, and they still lose at
 $2.50. The published intraday-momentum effect is far smaller than the fee here.
+
+## D33 — The profitable entries win 75%+ with a small target, and keep a ninth of the profit (measured)
+Swing entries with the target at one third of the stop: 1,524 trades over five datasets, 77.4% wins, +$9,752.75;
+on the sealed ES period 63 trades, 79.4%, +$592.75. On NQ 2015–2025 the same entries made +$2,901.00 this way and
++$25,241.00 at 3:1. Win rate follows the bracket (D15); the profit comes from the entries' drift.
