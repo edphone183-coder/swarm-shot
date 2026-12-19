@@ -391,3 +391,12 @@ Registered before running (`research/PREREGISTRATION_cycle_008.md`, commit `d592
 Sealed ES: 63 trades, 79.4% wins, +$592.75: BOTH TARGETS MET as registered. NQ 2015–2025: 1,262 trades, 76.9%,
 +$2,901.00 against +$25,241.00 at 3:1. Champion NO-TRADE; challenger `swing_long` (3:1) unchanged; the owner
 chooses the shape.
+
+## Cycle 009 — 2026-12-19 — "A better 3:1 bot?"
+
+Registered before running (`research/PREREGISTRATION_cycle_009.md`, commit `e4ee804`). Report:
+`reports/cycle_009/REPORT.md`.
+
+### Experiment 34 — the swing rule and three variants on daily QQQ and SPY
+Chosen on QQQ 2015–2024: C_calm. Unseen years before 2015: NOT IMPROVED (win rate not higher). The base swing
+rule lost on QQQ 2000–2014 (−$2,388.66) and made +$1,753.25 on SPY. The challenger's evidence is weakened.

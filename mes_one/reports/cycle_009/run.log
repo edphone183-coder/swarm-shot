@@ -1,0 +1,13 @@
+QQQ unseen_before_2015 A_baseline: trades=309 win=0.233 net=$-2388.66 dd=$4212.76
+QQQ dev_2015_on A_baseline: trades=252 win=0.3016 net=$19678.2 dd=$5391.8
+QQQ unseen_before_2015 B_pullback: trades=218 win=0.2385 net=$-1730.2 dd=$2910.3
+QQQ dev_2015_on B_pullback: trades=160 win=0.3187 net=$18037.9 dd=$5031.4
+QQQ unseen_before_2015 C_calm: trades=258 win=0.2287 net=$-1706.76 dd=$1882.06
+QQQ dev_2015_on C_calm: trades=169 win=0.3314 net=$14926.9 dd=$3011.9
+QQQ unseen_before_2015 D_pullback_calm: trades=167 win=0.2335 net=$-617.7 dd=$1155.9
+QQQ dev_2015_on D_pullback_calm: trades=100 win=0.32 net=$8057.3 dd=$3280.2
+SPY unseen_before_2015 A_baseline: trades=269 win=0.2528 net=$1753.25 dd=$1721.0
+SPY unseen_before_2015 B_pullback: trades=179 win=0.2514 net=$605.0 dd=$1523.5
+SPY unseen_before_2015 C_calm: trades=213 win=0.2488 net=$677.25 dd=$1350.25
+SPY unseen_before_2015 D_pullback_calm: trades=143 win=0.2448 net=$-2.5 dd=$1018.0
+chosen: C_calm | verdict: NOT IMPROVED ON UNSEEN YEARS | baseline holds unseen: False

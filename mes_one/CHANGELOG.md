@@ -1,5 +1,13 @@
 # Changelog
 
+## cycle-009 — 2026-12-19
+
+The 3:1 swing rule on daily data back to 1999. It failed on Nasdaq 2000–2014; a calm-market filter cut losses.
+
+### Added
+- `mesone/daily/` (daily loaders and a conservative daily swing simulator), `mesone/pipeline/run_daily_swing.py`,
+  `tests/test_daily_swing.py`.
+
 ## cycle-008 — 2026-12-19
 
 The swing entries with a win-often bracket: 75%+ wins and profit after fees, at a ninth of the 3:1 profit.

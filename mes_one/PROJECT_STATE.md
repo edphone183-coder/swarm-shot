@@ -1,6 +1,6 @@
 # PROJECT STATE — MES One
 
-Last updated: 2026-12-19, end of cycle 008.
+Last updated: 2026-12-19, end of cycle 009.
 
 ## Current project status
 
@@ -42,7 +42,8 @@ None.
 
 ## Experimental challengers
 
-**`swing_long` (cycle-006), registered as a challenger, not eligible for promotion.** Rule: buy at the evening
+**Cycle 009 warning: on daily Nasdaq data from 2000 to 2014, never seen before, this rule won 23.3% and lost
+$2,388.66; on SPY it made +$1,753.25.** **`swing_long` (cycle-006), registered as a challenger, not eligible for promotion.** Rule: buy at the evening
 reopen when yesterday's close is above its 200-day average; stop one usual daily range below; 3:1 net target; out
 on a trend change; nothing held in contract-roll weeks (`mesone/sessions/swing.py`). Evidence: seen NQ 2015–2025,
 314 trades, 37.6% wins, +$25,241, drawdown $5,190; unseen 2026 NQ/ES/RTY, 33 trades, 39.4% wins, +$8,270, interval
@@ -264,6 +265,7 @@ python -m mesone.pipeline.run_sessions                                  # cycle 
 python -m mesone.pipeline.run_noise_ny develop                          # cycle 005 run 1 (seen data)
 python -m mesone.pipeline.run_night                                     # cycle 006 run 1: overnight rule (FAILED after costs)
 python -m mesone.pipeline.run_swing run3_seen                           # cycle 006: swing rule on seen NQ and ES, corrected learner, $10,000 account
+python -m mesone.pipeline.run_daily_swing                               # cycle 009: swing rule and variants on daily QQQ/SPY 1999-2024
 python -m mesone.pipeline.run_winrate                                   # cycle 008: swing entries, 75% vs 3:1 shapes (opened the ES sealed period once)
 python -m mesone.pipeline.run_daytrade develop                         # cycle 007: same-day rules on seen data (none qualified)
 # python -m mesone.pipeline.run_swing exam                              # cycle 006 run 3A: ALREADY RUN ONCE on the 2026 sample; it is now seen

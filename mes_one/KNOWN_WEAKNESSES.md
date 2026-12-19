@@ -112,3 +112,10 @@ Changes to the ranking above:
 1. The 75% shape loses about three times what it wins; its ten-year daily result is indistinguishable from zero
    and it turns negative at a $12 fee. 2018 alone lost $3,451.50.
 2. No sealed data remains. Every future test needs new dates (forward paper-tracking) or new history.
+
+## Cycle 009 update
+
+1. **The challenger `swing_long` failed on Nasdaq 2000–2014** (daily QQQ, 23.3% wins, −$2,388.66). It has worked
+   only in rising markets. It should not be traded on the strength of 2015–2025.
+2. The daily-bar test is an approximation: ETF prices with a fixed futures ratio, no rolls, and every day that
+   touches both stop and target counted as a stop.

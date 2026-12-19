@@ -187,3 +187,12 @@ $2.50. The published intraday-momentum effect is far smaller than the fee here.
 Swing entries with the target at one third of the stop: 1,524 trades over five datasets, 77.4% wins, +$9,752.75;
 on the sealed ES period 63 trades, 79.4%, +$592.75. On NQ 2015–2025 the same entries made +$2,901.00 this way and
 +$25,241.00 at 3:1. Win rate follows the bracket (D15); the profit comes from the entries' drift.
+
+## D34 — The 3:1 swing rule did not work on Nasdaq 2000–2014 (measured once, never-seen years)
+Daily QQQ, decisions 1999-11 to 2014-12: 309 trades, 23.3% wins (the no-edge level at 3:1 is about 25%), −$2,388.66,
+−$225.66 before costs. SPY 2000–2014: 269 trades, 25.3%, +$1,753.25. Its 2015–2025 profit depended on that
+decade's rise.
+
+## D35 — Skipping turbulent markets cuts losses but not losers (measured, unseen years)
+The calm filter cut the largest drawdown from $4,212.76 to $1,882.06 (QQQ) and from $1,721.00 to $1,350.25 (SPY),
+and the worst trade by 30–52%. Its win rate was 22.9% and 24.9%, slightly below the unfiltered rule.
