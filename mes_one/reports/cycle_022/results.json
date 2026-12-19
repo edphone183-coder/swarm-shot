@@ -1,0 +1,604 @@
+{
+ "data": {
+  "MES": {
+   "source": "Yahoo Finance ES=F daily since 2000 (third-party, unverified, not back-adjusted)",
+   "first": "2000-09-18",
+   "last": "2026-12-18",
+   "rows": 6619,
+   "sha256": "0a1b2a663958efdfbc0fad47b087a05c1c3134b941d49d289a47ecd4e132d34d"
+  },
+  "MNQ": {
+   "source": "Yahoo Finance NQ=F daily since 2000 (third-party, unverified, not back-adjusted)",
+   "first": "2000-09-18",
+   "last": "2026-12-18",
+   "rows": 6606,
+   "sha256": "c33327328f8cdaca56dccb215095bdc52e0b62f337f7b8a87bab66810d589e07"
+  }
+ },
+ "primary_unseen": {
+  "C_calm": {
+   "MES": {
+    "all": {
+     "first_decided": "2019-11-15",
+     "last_exit": "2026-11-05",
+     "trades": 138,
+     "wins": 43,
+     "win_pct": 31.2,
+     "avg_win": 669.74,
+     "avg_loss": -241.66,
+     "profit_factor": 1.25,
+     "net_usd": 5841.5,
+     "net_per_trade": 42.33,
+     "sum_r": 21.92,
+     "max_drawdown_usd": 2111.25,
+     "worst_trade": -619.5,
+     "exits": {
+      "stop": 89,
+      "target": 32,
+      "roll_exit": 14,
+      "stop_gap": 1,
+      "trend_exit": 1,
+      "target_gap": 1
+     },
+     "net_by_year": {
+      "2019": 45.0,
+      "2020": 1081.0,
+      "2021": 4783.25,
+      "2022": -754.0,
+      "2023": -534.5,
+      "2024": 1239.5,
+      "2025": 1435.25,
+      "2026": -1454.0
+     },
+     "p_one_sided_mean_gt_0": 0.1388,
+     "breaker_would_pause_on": null
+    },
+    "from_2025_07_18": {
+     "first_decided": "2025-07-28",
+     "last_exit": "2026-11-05",
+     "trades": 27,
+     "wins": 7,
+     "win_pct": 25.9,
+     "avg_win": 891.57,
+     "avg_loss": -344.38,
+     "profit_factor": 0.91,
+     "net_usd": -646.5,
+     "net_per_trade": -23.94,
+     "sum_r": -0.83,
+     "max_drawdown_usd": 2111.25,
+     "worst_trade": -619.5,
+     "exits": {
+      "stop": 19,
+      "target": 5,
+      "roll_exit": 3
+     },
+     "net_by_year": {
+      "2025": 807.5,
+      "2026": -1454.0
+     },
+     "p_one_sided_mean_gt_0": 0.5853,
+     "breaker_would_pause_on": null
+    },
+    "before_2025_07_18": {
+     "first_decided": "2019-11-15",
+     "last_exit": "2025-07-28",
+     "trades": 111,
+     "wins": 36,
+     "win_pct": 32.4,
+     "avg_win": 626.61,
+     "avg_loss": -214.27,
+     "profit_factor": 1.4,
+     "net_usd": 6488.0,
+     "net_per_trade": 58.45,
+     "sum_r": 22.76,
+     "max_drawdown_usd": 1720.5,
+     "worst_trade": -427.0,
+     "exits": {
+      "stop": 70,
+      "target": 27,
+      "roll_exit": 11,
+      "stop_gap": 1,
+      "trend_exit": 1,
+      "target_gap": 1
+     },
+     "net_by_year": {
+      "2019": 45.0,
+      "2020": 1081.0,
+      "2021": 4783.25,
+      "2022": -754.0,
+      "2023": -534.5,
+      "2024": 1239.5,
+      "2025": 627.75
+     },
+     "p_one_sided_mean_gt_0": 0.0751,
+     "breaker_would_pause_on": null
+    }
+   },
+   "MNQ": {
+    "all": {
+     "first_decided": "2024-01-11",
+     "last_exit": "2026-10-30",
+     "trades": 52,
+     "wins": 14,
+     "win_pct": 26.9,
+     "avg_win": 1420.61,
+     "avg_loss": -601.8,
+     "profit_factor": 0.87,
+     "net_usd": -2980.0,
+     "net_per_trade": -57.31,
+     "sum_r": -1.23,
+     "max_drawdown_usd": 8835.0,
+     "worst_trade": -975.5,
+     "exits": {
+      "stop": 36,
+      "target": 11,
+      "roll_exit": 5
+     },
+     "net_by_year": {
+      "2024": 2151.5,
+      "2025": 2096.5,
+      "2026": -7228.0
+     },
+     "p_one_sided_mean_gt_0": 0.6647,
+     "breaker_would_pause_on": null
+    },
+    "from_2025_07_18": {
+     "first_decided": "2025-07-28",
+     "last_exit": "2026-10-30",
+     "trades": 30,
+     "wins": 6,
+     "win_pct": 20.0,
+     "avg_win": 1464.5,
+     "avg_loss": -673.69,
+     "profit_factor": 0.54,
+     "net_usd": -7381.5,
+     "net_per_trade": -246.05,
+     "sum_r": -9.3,
+     "max_drawdown_usd": 8835.0,
+     "worst_trade": -975.5,
+     "exits": {
+      "stop": 23,
+      "target": 4,
+      "roll_exit": 3
+     },
+     "net_by_year": {
+      "2025": -153.5,
+      "2026": -7228.0
+     },
+     "p_one_sided_mean_gt_0": 0.9202,
+     "breaker_would_pause_on": null
+    },
+    "before_2025_07_18": {
+     "first_decided": "2024-01-11",
+     "last_exit": "2025-07-28",
+     "trades": 22,
+     "wins": 8,
+     "win_pct": 36.4,
+     "avg_win": 1387.69,
+     "avg_loss": -478.57,
+     "profit_factor": 1.66,
+     "net_usd": 4401.5,
+     "net_per_trade": 200.07,
+     "sum_r": 8.08,
+     "max_drawdown_usd": 2510.0,
+     "worst_trade": -617.0,
+     "exits": {
+      "stop": 13,
+      "target": 7,
+      "roll_exit": 2
+     },
+     "net_by_year": {
+      "2024": 2151.5,
+      "2025": 2250.0
+     },
+     "p_one_sided_mean_gt_0": 0.1723,
+     "breaker_would_pause_on": null
+    }
+   },
+   "pooled_p_one_sided": 0.3722,
+   "verdict": "FAILS"
+  },
+  "rsi2_pullback": {
+   "MES": {
+    "all": {
+     "first_decided": "2019-12-03",
+     "last_exit": "2026-11-19",
+     "trades": 69,
+     "wins": 44,
+     "win_pct": 63.8,
+     "avg_win": 338.45,
+     "avg_loss": -482.35,
+     "profit_factor": 1.23,
+     "net_usd": 2833.25,
+     "net_per_trade": 41.06,
+     "sum_r": 5.62,
+     "max_drawdown_usd": 2708.5,
+     "worst_trade": -1145.75,
+     "exits": {
+      "bounce_exit": 47,
+      "stop": 21,
+      "roll_exit": 1
+     },
+     "net_by_year": {
+      "2019": 123.0,
+      "2020": -580.25,
+      "2021": 1646.25,
+      "2022": -1451.75,
+      "2023": -693.75,
+      "2024": 1467.0,
+      "2025": 812.5,
+      "2026": 1510.25
+     },
+     "p_one_sided_mean_gt_0": 0.2252,
+     "breaker_would_pause_on": null
+    },
+    "from_2025_07_18": {
+     "first_decided": "2025-07-31",
+     "last_exit": "2026-11-19",
+     "trades": 18,
+     "wins": 12,
+     "win_pct": 66.7,
+     "avg_win": 416.44,
+     "avg_loss": -607.0,
+     "profit_factor": 1.37,
+     "net_usd": 1355.25,
+     "net_per_trade": 75.29,
+     "sum_r": 3.44,
+     "max_drawdown_usd": 1145.75,
+     "worst_trade": -1145.75,
+     "exits": {
+      "bounce_exit": 13,
+      "stop": 4,
+      "roll_exit": 1
+     },
+     "net_by_year": {
+      "2025": -155.0,
+      "2026": 1510.25
+     },
+     "p_one_sided_mean_gt_0": 0.2945,
+     "breaker_would_pause_on": null
+    },
+    "before_2025_07_18": {
+     "first_decided": "2019-12-03",
+     "last_exit": "2025-05-27",
+     "trades": 51,
+     "wins": 32,
+     "win_pct": 62.7,
+     "avg_win": 309.21,
+     "avg_loss": -442.99,
+     "profit_factor": 1.18,
+     "net_usd": 1478.0,
+     "net_per_trade": 28.98,
+     "sum_r": 2.18,
+     "max_drawdown_usd": 2708.5,
+     "worst_trade": -752.0,
+     "exits": {
+      "bounce_exit": 34,
+      "stop": 17
+     },
+     "net_by_year": {
+      "2019": 123.0,
+      "2020": -580.25,
+      "2021": 1646.25,
+      "2022": -1451.75,
+      "2023": -693.75,
+      "2024": 1467.0,
+      "2025": 967.5
+     },
+     "p_one_sided_mean_gt_0": 0.3033,
+     "breaker_would_pause_on": null
+    }
+   },
+   "MNQ": {
+    "all": {
+     "first_decided": "2024-02-21",
+     "last_exit": "2026-11-05",
+     "trades": 30,
+     "wins": 21,
+     "win_pct": 70.0,
+     "avg_win": 651.67,
+     "avg_loss": -1202.67,
+     "profit_factor": 1.26,
+     "net_usd": 2861.0,
+     "net_per_trade": 95.37,
+     "sum_r": 3.83,
+     "max_drawdown_usd": 3816.5,
+     "worst_trade": -2126.0,
+     "exits": {
+      "bounce_exit": 23,
+      "stop": 6,
+      "roll_exit": 1
+     },
+     "net_by_year": {
+      "2024": 3833.5,
+      "2025": 1083.5,
+      "2026": -2056.0
+     },
+     "p_one_sided_mean_gt_0": 0.2979,
+     "breaker_would_pause_on": null
+    },
+    "from_2025_07_18": {
+     "first_decided": "2025-08-01",
+     "last_exit": "2026-11-05",
+     "trades": 14,
+     "wins": 8,
+     "win_pct": 57.1,
+     "avg_win": 784.62,
+     "avg_loss": -1373.17,
+     "profit_factor": 0.76,
+     "net_usd": -1962.0,
+     "net_per_trade": -140.14,
+     "sum_r": -0.02,
+     "max_drawdown_usd": 3816.5,
+     "worst_trade": -2126.0,
+     "exits": {
+      "bounce_exit": 9,
+      "stop": 4,
+      "roll_exit": 1
+     },
+     "net_by_year": {
+      "2025": 94.0,
+      "2026": -2056.0
+     },
+     "p_one_sided_mean_gt_0": 0.6614,
+     "breaker_would_pause_on": null
+    },
+    "before_2025_07_18": {
+     "first_decided": "2024-02-21",
+     "last_exit": "2025-05-27",
+     "trades": 16,
+     "wins": 13,
+     "win_pct": 81.2,
+     "avg_win": 569.85,
+     "avg_loss": -861.67,
+     "profit_factor": 2.87,
+     "net_usd": 4823.0,
+     "net_per_trade": 301.44,
+     "sum_r": 3.85,
+     "max_drawdown_usd": 1441.0,
+     "worst_trade": -1441.0,
+     "exits": {
+      "bounce_exit": 14,
+      "stop": 2
+     },
+     "net_by_year": {
+      "2024": 3833.5,
+      "2025": 989.5
+     },
+     "p_one_sided_mean_gt_0": 0.0416,
+     "breaker_would_pause_on": null
+    }
+   },
+   "pooled_p_one_sided": 0.19,
+   "verdict": "HOLDS UP"
+  }
+ },
+ "secondary_since_2001_mostly_seen": {
+  "C_calm": {
+   "MES": {
+    "first_decided": "2002-01-04",
+    "last_exit": "2026-11-05",
+    "trades": 469,
+    "wins": 133,
+    "win_pct": 28.4,
+    "avg_win": 350.23,
+    "avg_loss": -125.49,
+    "profit_factor": 1.1,
+    "net_usd": 4417.0,
+    "net_per_trade": 9.42,
+    "sum_r": 7.55,
+    "max_drawdown_usd": 3465.0,
+    "worst_trade": -619.5,
+    "exits": {
+     "stop": 315,
+     "target": 94,
+     "roll_exit": 51,
+     "trend_exit": 5,
+     "stop_gap": 3,
+     "target_gap": 1
+    },
+    "net_by_year": {
+     "2002": -268.0,
+     "2003": 531.0,
+     "2004": 93.0,
+     "2005": -340.0,
+     "2006": 212.5,
+     "2007": -33.25,
+     "2009": 555.25,
+     "2010": -507.0,
+     "2011": -277.25,
+     "2012": -257.5,
+     "2013": 408.25,
+     "2014": -758.5,
+     "2015": -1632.75,
+     "2016": -249.75,
+     "2017": 1026.25,
+     "2018": 307.5,
+     "2019": -189.25,
+     "2020": 1081.0,
+     "2021": 4783.25,
+     "2022": -754.0,
+     "2023": -534.5,
+     "2024": 1239.5,
+     "2025": 1435.25,
+     "2026": -1454.0
+    },
+    "p_one_sided_mean_gt_0": 0.2279,
+    "breaker_would_pause_on": "2006-09-22"
+   },
+   "MNQ": {
+    "first_decided": "2001-12-05",
+    "last_exit": "2026-10-30",
+    "trades": 437,
+    "wins": 135,
+    "win_pct": 30.9,
+    "avg_win": 514.61,
+    "avg_loss": -192.16,
+    "profit_factor": 1.2,
+    "net_usd": 11441.0,
+    "net_per_trade": 26.18,
+    "sum_r": 39.27,
+    "max_drawdown_usd": 8835.0,
+    "worst_trade": -975.5,
+    "exits": {
+     "stop": 279,
+     "target": 95,
+     "roll_exit": 44,
+     "trend_exit": 17,
+     "stop_gap": 2
+    },
+    "net_by_year": {
+     "2001": -190.5,
+     "2002": -344.5,
+     "2003": 369.5,
+     "2004": -158.0,
+     "2005": -492.0,
+     "2006": -171.0,
+     "2007": -101.0,
+     "2008": -364.0,
+     "2009": 549.5,
+     "2010": 159.0,
+     "2011": -101.0,
+     "2012": 184.0,
+     "2013": 468.5,
+     "2014": -19.5,
+     "2015": -478.0,
+     "2016": -810.0,
+     "2017": 1775.5,
+     "2018": 225.0,
+     "2019": 740.0,
+     "2020": 4890.5,
+     "2021": 2990.0,
+     "2023": 4196.5,
+     "2024": 3254.0,
+     "2025": 2096.5,
+     "2026": -7228.0
+    },
+    "p_one_sided_mean_gt_0": 0.1287,
+    "breaker_would_pause_on": "2005-10-12"
+   }
+  },
+  "rsi2_pullback": {
+   "MES": {
+    "first_decided": "2003-05-19",
+    "last_exit": "2026-11-19",
+    "trades": 205,
+    "wins": 136,
+    "win_pct": 66.3,
+    "avg_win": 167.26,
+    "avg_loss": -258.83,
+    "profit_factor": 1.27,
+    "net_usd": 4888.75,
+    "net_per_trade": 23.85,
+    "sum_r": 18.49,
+    "max_drawdown_usd": 2708.5,
+    "worst_trade": -1145.75,
+    "exits": {
+     "bounce_exit": 152,
+     "stop": 49,
+     "roll_exit": 3,
+     "stop_gap": 1
+    },
+    "net_by_year": {
+     "2003": 325.5,
+     "2004": -55.5,
+     "2005": 42.5,
+     "2006": 293.0,
+     "2007": -52.0,
+     "2009": 365.75,
+     "2010": -16.25,
+     "2011": -183.25,
+     "2012": 138.0,
+     "2013": 319.25,
+     "2014": 151.5,
+     "2015": 25.25,
+     "2016": 85.5,
+     "2017": 614.5,
+     "2018": -689.0,
+     "2019": 813.75,
+     "2020": -580.25,
+     "2021": 1646.25,
+     "2022": -1451.75,
+     "2023": -693.75,
+     "2024": 1467.0,
+     "2025": 812.5,
+     "2026": 1510.25
+    },
+    "p_one_sided_mean_gt_0": 0.1134,
+    "breaker_would_pause_on": null
+   },
+   "MNQ": {
+    "first_decided": "2003-03-31",
+    "last_exit": "2026-11-05",
+    "trades": 208,
+    "wins": 133,
+    "win_pct": 63.9,
+    "avg_win": 232.58,
+    "avg_loss": -382.09,
+    "profit_factor": 1.08,
+    "net_usd": 2275.5,
+    "net_per_trade": 10.94,
+    "sum_r": 13.65,
+    "max_drawdown_usd": 3816.5,
+    "worst_trade": -2126.0,
+    "exits": {
+     "bounce_exit": 152,
+     "stop": 50,
+     "roll_exit": 6
+    },
+    "net_by_year": {
+     "2003": 281.0,
+     "2004": 195.0,
+     "2005": -34.0,
+     "2006": 15.0,
+     "2007": -155.0,
+     "2008": -142.5,
+     "2009": 207.0,
+     "2010": -274.0,
+     "2011": -59.0,
+     "2012": 185.0,
+     "2013": 423.0,
+     "2014": 151.0,
+     "2015": 739.5,
+     "2016": -495.5,
+     "2017": 742.5,
+     "2018": -666.5,
+     "2019": 849.0,
+     "2020": -958.0,
+     "2021": 1637.5,
+     "2022": -2386.5,
+     "2023": -28.5,
+     "2024": 3022.0,
+     "2025": 1083.5,
+     "2026": -2056.0
+    },
+    "p_one_sided_mean_gt_0": 0.369,
+    "breaker_would_pause_on": null
+   }
+  }
+ },
+ "both_rules_together_primary": {
+  "MES": {
+   "trades": 207,
+   "net_usd": 8674.75,
+   "max_drawdown_usd": 4089.25
+  },
+  "MNQ": {
+   "trades": 82,
+   "net_usd": -119.0,
+   "max_drawdown_usd": 12651.5
+  }
+ },
+ "rsi2_median_risk_per_contract_last_2y": {
+  "MES": 759.5,
+  "MNQ": 1512.75
+ },
+ "chatgpt_bot_supplied_v132_delay1": {
+  "trades": 307,
+  "win_pct": 57.98,
+  "net_usd": 4767.25,
+  "net_per_trade": 15.53,
+  "status": "SUPPLIED, NOT REPRODUCED (in-sample, ~800 sessions reused across ~132 versions)"
+ },
+ "seconds": 56.9
+}

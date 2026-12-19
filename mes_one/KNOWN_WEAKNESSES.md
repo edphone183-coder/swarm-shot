@@ -142,3 +142,11 @@ Changes to the ranking above:
    5 best; MES 2015-on is +$20 without its best 3 months.
 4. **$30,000 a month is not supported:** at most 1.7% of a million resampled paths, even at a reckless 25% risk.
    Demonstrated MNQ profit (2015 on) is about $4,445 per contract per year. See `reports/cycle_021/REPORT.md`.
+
+## Cycle 022 update (2026-12-19): real futures
+
+1. C_calm failed the real-futures unseen test on MNQ (2024-01 to 2026-12: 52 trades, −$2,980) and would have
+   tripped the 17R breaker in 2005–2006 on real futures.
+2. RSI(2) held up (99 unseen trades, both markets positive) but is not statistically significant (p 0.19), its average
+   loss exceeds its average win, and it lost on MNQ since 2025-07 (−$1,962).
+3. Cycle 021's recent-futures C_calm figures used a two-year feed with a short warm-up; corrected figures in cycle 022.

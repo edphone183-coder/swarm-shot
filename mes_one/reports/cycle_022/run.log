@@ -1,0 +1,46 @@
+{
+ "C_calm": {
+  "MES": {
+   "trades": 138,
+   "win_pct": 31.2,
+   "net_usd": 5841.5,
+   "net_per_trade": 42.33,
+   "max_drawdown_usd": 2111.25,
+   "p_one_sided_mean_gt_0": 0.1388
+  },
+  "MNQ": {
+   "trades": 52,
+   "win_pct": 26.9,
+   "net_usd": -2980.0,
+   "net_per_trade": -57.31,
+   "max_drawdown_usd": 8835.0,
+   "p_one_sided_mean_gt_0": 0.6647
+  },
+  "verdict": "FAILS",
+  "p": 0.3722
+ },
+ "rsi2_pullback": {
+  "MES": {
+   "trades": 69,
+   "win_pct": 63.8,
+   "net_usd": 2833.25,
+   "net_per_trade": 41.06,
+   "max_drawdown_usd": 2708.5,
+   "p_one_sided_mean_gt_0": 0.2252
+  },
+  "MNQ": {
+   "trades": 30,
+   "win_pct": 70.0,
+   "net_usd": 2861.0,
+   "net_per_trade": 95.37,
+   "max_drawdown_usd": 3816.5,
+   "p_one_sided_mean_gt_0": 0.2979
+  },
+  "verdict": "HOLDS UP",
+  "p": 0.19
+ }
+}
+
+real	0m58.371s
+user	3m29.290s
+sys	0m0.416s

@@ -488,3 +488,11 @@ profit ≥ $30k) ≤ 1.7% in every scenario; about 81 MNQ contracts would be nee
 check on real ES/NQ futures 2025-07 to 2026-12: C_calm lost on both (−4.8R, −12.3R). No rule or limit changed.
 Also written: `research/LIBRARY.md` (sources and what was and was not accessed) and `research/ROADMAP.md`
 (directive status and backlog).
+
+## Cycle 022 — 2026-12-19 — Both paper rules on real futures
+
+Registered (`research/PREREGISTRATION_cycle_022.md`, commit `a8c1211`). Report: `reports/cycle_022/REPORT.md`.
+Yahoo ES=F/NQ=F daily since 2000 through the paper engines with rolls. Unseen window (ES 2019-11-15+, NQ 2024-01-11+):
+RSI(2) pullback HOLDS UP (MES 69 trades 63.8% +$2,833; MNQ 30 trades 70.0% +$2,861; pooled p 0.19); C_calm FAILS
+(MES +$5,842, MNQ −$2,980). Since 2025-07-18 both rules lost on MNQ. Cycle 021's recent C_calm figures were affected
+by a short warm-up (direction unchanged). No rule changed.

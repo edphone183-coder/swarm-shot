@@ -124,3 +124,10 @@ def test_circuit_breaker_pauses_new_entries_only():
     st2 = new_state("T", "T", 80.0, 0.01, hist["date"].iat[0]); st2["paused"] = {"since": "x"}
     step(st2, hist, use_rolls=False)
     assert st2["trades"] == [] and st2["pending_entry"] is None
+
+
+def test_fetch_rejects_unknown_range():
+    import pytest
+    from mesone.paper.fetch import fetch_daily
+    with pytest.raises(ValueError):
+        fetch_daily("ES=F", 0.25, rng="max")
