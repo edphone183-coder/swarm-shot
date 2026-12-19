@@ -46,3 +46,17 @@ def test_cash_stop_exit_is_worse_than_the_stop():
     for t in L.simulate(h, L.BASE, "cash"):
         if t["reason"] == "stop":
             assert t["r"] < -1.0
+
+
+@pytest.mark.parametrize("seed", [7, 19])
+def test_futures_mode_rsi70_exit_equals_paper_engine(seed):
+    h = _hist(1200, seed)
+    start = h.date.iat[250]
+    old = E.BREAKER_R; E.BREAKER_R = float("inf")
+    try:
+        st = P.new_state("MES", "ES=F", 5.0, 0.25, start, stop_ranges=1.5, exit_rule="rsi>70"); P.step(st, h)
+    finally:
+        E.BREAKER_R = old
+    want = [(t["decided"], t["exit_date"], round(t["net_usd"], 2)) for t in st["trades"]]
+    got = [(t["decided"], t["exit_date"], round(t["net"], 2)) for t in L.simulate(h, replace(L.BASE, exit="rsi>70"), "futures", 5.0, 0.25, start=start)]
+    assert got == want and len(got) > 5

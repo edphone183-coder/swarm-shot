@@ -1,0 +1,15 @@
+FTSE 1984-01-03 {'BASE': (222, 0.0934, 20.74), 'X1': (221, 0.0812, 17.94), 'E3': (228, 0.0978, 22.3), 'E3+X1': (227, 0.0598, 13.58), 'TOM': (323, 0.0669, 21.6)}
+DAX 1994-01-03 {'BASE': (261, 0.046, 12.0), 'X1': (257, 0.0601, 15.45), 'E3': (266, 0.0691, 18.38), 'E3+X1': (265, 0.1136, 30.12), 'TOM': (323, 0.0682, 22.03)}
+CAC 1990-03-01 {'BASE': (237, 0.0369, 8.75), 'X1': (236, 0.1001, 23.63), 'E3': (235, 0.0744, 17.47), 'E3+X1': (234, 0.1014, 23.72), 'TOM': (323, 0.0608, 19.65)}
+STOXX50 2007-03-30 {'BASE': (158, 0.0915, 14.45), 'X1': (157, 0.1162, 18.24), 'E3': (163, 0.0768, 12.51), 'E3+X1': (160, 0.0684, 10.94), 'TOM': (235, 0.0149, 3.49)}
+NIKKEI 1989-01-03 {'BASE': (241, 0.1371, 33.03), 'X1': (238, 0.1023, 24.35), 'E3': (245, 0.1143, 28.01), 'E3+X1': (240, 0.0716, 17.18), 'TOM': (323, 0.0637, 20.58)}
+HANGSENG 1990-01-01 {'BASE': (245, 0.1001, 24.52), 'X1': (242, 0.1547, 37.45), 'E3': (238, 0.0884, 21.04), 'E3+X1': (235, 0.1284, 30.17), 'TOM': (323, 0.1192, 38.5)}
+ASX200 2001-01-01 {'BASE': (253, 0.0577, 14.59), 'X1': (251, 0.045, 11.3), 'E3': (261, 0.0469, 12.25), 'E3+X1': (258, 0.033, 8.51), 'TOM': (311, 0.0269, 8.37)}
+TSX 2007-01-02 {'BASE': (198, 0.1211, 23.98), 'X1': (197, 0.1313, 25.87), 'E3': (201, 0.0891, 17.9), 'E3+X1': (200, 0.0911, 18.23), 'TOM': (239, 0.01, 2.39)}
+BASE {'trades': 1815, 'win_pct': 59.2, 'mean_r': 0.0838, 'sum_r': 152.07, 't': 3.499, 'max_dd_r': 34.07, 'p_one_sided': 0.0002, 'markets_positive': 8, 'markets_beating_base': None, 'verdict': None}
+X1 {'trades': 1799, 'win_pct': 55.4, 'mean_r': 0.0968, 'sum_r': 174.23, 't': 3.625, 'max_dd_r': 34.49, 'p_one_sided': 0.0001, 'markets_positive': 8, 'markets_beating_base': 5, 'verdict': 'CONFIRMED'}
+E3 {'trades': 1837, 'win_pct': 59.9, 'mean_r': 0.0816, 'sum_r': 149.88, 't': 3.499, 'max_dd_r': 35.01, 'p_one_sided': 0.0002, 'markets_positive': 8, 'markets_beating_base': 3, 'verdict': 'NOT CONFIRMED'}
+E3+X1 {'trades': 1819, 'win_pct': 56.1, 'mean_r': 0.0838, 'sum_r': 152.44, 't': 3.227, 'max_dd_r': 33.37, 'p_one_sided': 0.0006, 'markets_positive': 8, 'markets_beating_base': 3, 'verdict': 'NOT CONFIRMED'}
+TOM {'trades': 2400, 'win_pct': 55.6, 'mean_r': 0.0569, 'sum_r': 136.61, 't': 3.924, 'max_dd_r': 58.06, 'p_one_sided': 0.0, 'markets_positive': 8, 'markets_beating_base': None, 'verdict': None}
+MAIN RULE GENERALISES ABROAD | lead: X1 | TOM GENERALISES
+pre-2000 BASE {'trades': 551, 'win_pct': 56.6, 'mean_r': 0.0105, 'sum_r': 5.78, 't': 0.238, 'max_dd_r': 19.53, 'p_one_sided': 0.406, 'markets_positive': 3}

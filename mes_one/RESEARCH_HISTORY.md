@@ -622,3 +622,10 @@ edge is a post-2000 effect (added to KNOWN_WEAKNESSES). (2) V2 (RSI<5, RSI>70 ex
 and half the drawdown on futures but a third of the profit: NO UPGRADE. (3) Turn-of-month with a 3x stop: TOM
 CONFIRMED (unseen 1988–1999 +0.27R, p < 0.0001; futures +0.040R, p 0.006, all four markets positive) → `tom_3x`
 paper shadow on the four micros. A verdict bug (p = 0.0 read as missing) was caught and fixed before reporting.
+
+## Cycle 041 — 2026-12-19 — Eight foreign indexes as an unseen test
+
+Registered (`research/PREREGISTRATION_cycle_041.md`). Report: `reports/cycle_041/REPORT.md`. Main rule generalises abroad
+(1,815 trades 2000–2026, +0.084R, p 0.0002, 8 of 8 positive; flat before 2000). Exit RSI(2) > 70 CONFIRMED (+174R vs
++152R, 5 of 8 better) → `rsi2_v3` paper shadow on the four micros. Cumulative RSI entry not confirmed. Turn-of-month
+generalises (2,400 trades, +0.057R, p < 0.0001, 8 of 8 positive).

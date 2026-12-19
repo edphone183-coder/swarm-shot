@@ -19,9 +19,14 @@ COST_USD = 7.0
 
 
 def new_state(market: str, symbol: str, usd_per_point: float, tick: float, start_date: str,
-              stop_ranges: float | None = None, max_risk_usd: float | None = None) -> dict:
-    """stop_ranges / max_risk_usd are research options (cycle 023); the paper ledgers use the defaults."""
+              stop_ranges: float | None = None, max_risk_usd: float | None = None, exit_rule: str | None = None) -> dict:
+    """stop_ranges / max_risk_usd are research options (cycle 023); exit_rule "rsi>70" is the cycle 041 exit (sell at
+    the first close with RSI(2) above 70 instead of the first close above the 5-day average)."""
     extra = {} if stop_ranges is None and max_risk_usd is None else {"stop_ranges": stop_ranges or STOP_RANGES, "max_risk_usd": max_risk_usd}
+    if exit_rule is not None:
+        if exit_rule != "rsi>70":
+            raise ValueError("exit_rule must be None or 'rsi>70'")
+        extra["exit_rule"] = exit_rule
     return {**extra, "market": market, "variant": NAME, "feed_symbol": symbol, "usd_per_point": usd_per_point, "tick": tick,
             "fee_usd": COST_USD, "rule": "cycle 013 RSI(2) pullback (Connors & Alvarez 2008) + 2x-range protective stop, one contract",
             "start_date": start_date, "last_processed_date": None, "pending_entry": None, "position": None,
@@ -61,16 +66,18 @@ def step(state: dict, hist: pd.DataFrame, use_rolls: bool = True, entry_filter=N
             fill = float(row.o)
             stop = round(math.floor((fill - state.get("stop_ranges", STOP_RANGES) * pe["usual_range"]) / tick) * tick, 10)
             pos = state["position"] = {"decided": pe["decided"], "entry_date": d, "entry": fill, "stop": stop,
-                                       "risk_usd": round((fill - stop) * M + COST_USD, 2), "journal": pe.get("journal")}
+                                       "risk_usd": round((fill - stop) * M + COST_USD, 2), "journal": pe.get("journal"),
+                                       **({"exit_rule": state["exit_rule"]} if "exit_rule" in state else {})}
             entered_today = True
-            ev["actions"].append(f"BUY 1 at {fill} (stop {stop}, sell on the first close above the 5-day average)")
+            why = "the first close with RSI(2) above 70" if state.get("exit_rule") == "rsi>70" else "the first close above the 5-day average"
+            ev["actions"].append(f"BUY 1 at {fill} (stop {stop}, sell on {why})")
         if pos is not None:
             x = None
             if not entered_today and row.o <= pos["stop"]:
                 x = (float(row.o), "stop_gap")
             elif row.l <= pos["stop"]:
                 x = (pos["stop"], "stop")
-            elif bool((f["close"] > f["exit_avg"]).iat[-1]):
+            elif bool((f["rsi2"] > 70).iat[-1] if state.get("exit_rule") == "rsi>70" else (f["close"] > f["exit_avg"]).iat[-1]):
                 x = (float(row.c), "bounce_exit")
             elif use_rolls and roll_week(next_weekday(d)):
                 x = (float(row.c), "roll_exit")

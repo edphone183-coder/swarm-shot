@@ -31,17 +31,19 @@ REAL_COST = {"MNQ": 1.88 + 2 * 0.50, "MES": 1.88 + 2 * 1.25, "MYM": 1.88 + 2 * 0
 START_DATE = "2026-12-21"          # first close at which a paper decision may be made; fixed, never moved
 # RSI(2) stop: 1.5x the usual daily range since 2026-12-19 (owner's choice after cycle 025; better than 2.0x in 5 of
 # 6 comparisons). A 2.0x copy runs as a shadow on MNQ/MES so the monthly learning rule can switch back on paper evidence.
-RSI2_VERSIONS = {"rsi2_pullback": 1.5, "rsi2_pullback_2x": 2.0, "rsi2_pullback_meta": 1.5}
+RSI2_VERSIONS = {"rsi2_pullback": 1.5, "rsi2_pullback_2x": 2.0, "rsi2_pullback_meta": 1.5, "rsi2_v3": 1.5}
+V3 = "rsi2_v3"                       # cycle 041: main rule with the RSI(2) > 70 exit, confirmed on 8 unseen foreign indexes
 CAP, CAP_N = "rsi2_pullback_cap2", 2  # main rule with at most 2 positions open across the four markets (cycles 032-033)
 CAP_ORDER = ("MES", "MNQ", "MYM", "M2K")
 META = "rsi2_pullback_meta"          # main rule + cycle 027/030 learning layer (it can only skip entries)
 
 
 def rsi2_state(m: str, sym: str, usd: float, tick: float, name: str) -> dict:
-    st = rsi2.new_state(m, sym, usd, tick, START_DATE, stop_ranges=RSI2_VERSIONS.get(name, 1.5))
+    st = rsi2.new_state(m, sym, usd, tick, START_DATE, stop_ranges=RSI2_VERSIONS.get(name, 1.5), exit_rule="rsi>70" if name == V3 else None)
     st["variant"] = name
     st["rule"] = (f"cycle 013 RSI(2) pullback (Connors & Alvarez 2008) + {RSI2_VERSIONS.get(name, 1.5)}x-range protective stop, one contract"
                   + (" + learning layer that may skip entries (cycle 030)" if name == META else "")
+                  + (" + exit at the first close with RSI(2) above 70 (cycle 041)" if name == V3 else "")
                   + (f" + at most {CAP_N} positions open across MES, MNQ, MYM, M2K (cycle 033)" if name == CAP else ""))
     return st
 
@@ -119,7 +121,7 @@ def main() -> int:
             lines.append(f"{m}: no data today ({e}); ledger unchanged")
             continue
         H[m] = hist
-        for name in (rsi2.NAME, META):
+        for name in (rsi2.NAME, META, V3):
             if name == META and flt is None:
                 continue
             path = ledger_path(m, name)
@@ -168,7 +170,8 @@ def now_text(s: dict) -> str:
     txt = "PAUSED by the circuit breaker (owner review needed); " if s["paused"] else ""
     if pos:
         tgt = (f", target {pos['target']}" if "target" in pos else f", sell at the close of trading day 3 of {pos['exit_month']}"
-               if "exit_month" in pos else ", exit on the first close above the 5-day average")
+               if "exit_month" in pos else ", exit on the first close with RSI(2) above 70" if pos.get("exit_rule") == "rsi>70"
+               else ", exit on the first close above the 5-day average")
         return txt + f"long since {pos['entry_date']} at {pos['entry']}, stop {pos['stop']}{tgt}"
     return txt + ("buying at next open" if s["pending_entry"] else "flat")
 
@@ -234,6 +237,15 @@ def write_status() -> None:
         st = json.loads(p.read_text()); s = summary(st); sig = st.get("signals", [])
         out.append(f"| {m} | {len(sig)} | {sum(not x['kept'] for x in sig)} | {s['trades']} | {s['wins']} | ${s['net_usd']:,.2f} | "
                    f"${s['max_drawdown_usd']:,.2f} | {now_text(s)} |")
+    out += ["", "## Exit upgrade shadow (cycle 041): the main rule, but selling at the first close with RSI(2) above 70", "",
+            "Confirmed on eight foreign stock indexes never used before (2000-2026: +174R vs +152R for today's exit, better in",
+            "5 of 8 markets; it wins a little less often but holds winners longer). Watched on paper beside the main rule.", "",
+            "| Market | Trades | Wins | Net at $7 | Drawdown | Now |", "|---|---|---|---|---|---|"]
+    for m in list(MARKETS) + list(EXTRA_MARKETS):
+        p = ledger_path(m, V3)
+        if p.exists():
+            st = json.loads(p.read_text()); s = summary(st)
+            out.append(f"| {m} | {s['trades']} | {s['wins']} | ${s['net_usd']:,.2f} | ${s['max_drawdown_usd']:,.2f} | {now_text(s)} |")
     out += ["", f"## Position-cap shadow (cycles 032-033): the main rule with at most {CAP_N} positions open across the four markets", "",
             "In 2003–2026 it halved the worst drawdown (20.5R to 10.5R) but made about 40% less. Not adopted; watched on paper.", "",
             "| Market | Trades | Wins | Net at $7 | Drawdown | Now |", "|---|---|---|---|---|---|"]
