@@ -1,0 +1,242 @@
+{
+ "label": "Unseen markets for the frozen main rule",
+ "data": {
+  "ZN": {
+   "source": "Yahoo Finance ZN=F daily (third-party, unverified, not back-adjusted)",
+   "first": "2000-09-21",
+   "last": "2026-12-18",
+   "rows": 6571,
+   "dropped_inconsistent_bars_at_fetch": 20,
+   "sha256": "a521ecaa561f4835d0ae52e339c22bb9ea33a3f0a3af874f8330ebe917d2a06d"
+  },
+  "ZB": {
+   "source": "Yahoo Finance ZB=F daily (third-party, unverified, not back-adjusted)",
+   "first": "2000-09-21",
+   "last": "2026-12-18",
+   "rows": 6587,
+   "dropped_inconsistent_bars_at_fetch": 10,
+   "sha256": "631df9b2a11b76e3b12f9e05aafb76d4f3a35d4dcd69e4ca32300d0ffe67cbb5"
+  },
+  "M6E": {
+   "source": "Yahoo Finance 6E=F daily (third-party, unverified, not back-adjusted)",
+   "first": "2000-09-12",
+   "last": "2026-12-18",
+   "rows": 6559,
+   "dropped_inconsistent_bars_at_fetch": 72,
+   "sha256": "6ca986d015c49db6cc7365ac3c441bbf39f4b56bea5dc79708ddeb17ad1de151"
+  },
+  "MJY": {
+   "source": "Yahoo Finance 6J=F daily (third-party, unverified, not back-adjusted)",
+   "first": "2000-09-13",
+   "last": "2026-12-18",
+   "rows": 6472,
+   "dropped_inconsistent_bars_at_fetch": 82,
+   "sha256": "d77aceb4a440f4de9d4693625b2ec622ed8f34d1e96889dd21ac6bebee56266f"
+  },
+  "M6B": {
+   "source": "Yahoo Finance 6B=F daily (third-party, unverified, not back-adjusted)",
+   "first": "2000-10-05",
+   "last": "2026-12-18",
+   "rows": 6467,
+   "dropped_inconsistent_bars_at_fetch": 78,
+   "sha256": "01fd53619a6e03a8d99a2f99555db31d380e94cd8910ab9dd422047bc7a0ab04"
+  },
+  "M6A": {
+   "source": "Yahoo Finance 6A=F daily (third-party, unverified, not back-adjusted)",
+   "first": "2000-11-08",
+   "last": "2026-12-18",
+   "rows": 6452,
+   "dropped_inconsistent_bars_at_fetch": 82,
+   "sha256": "eebd7cc70dd2d36853e775cc2e223a6bd20ecbd932b1ff21ac9f00606770f3df"
+  }
+ },
+ "per_market": {
+  "ZN": {
+   "trades": 136,
+   "win_pct": 67.6,
+   "net_usd": 12719.93,
+   "net_per_trade": 93.53,
+   "max_drawdown_usd": 3612.48,
+   "exits": {
+    "bounce_exit": 98,
+    "stop": 31,
+    "roll_exit": 5,
+    "stop_gap": 2
+   },
+   "mean_r": 0.0869,
+   "sum_r": 11.82,
+   "median_risk_usd": 866.38,
+   "p_mean_r_gt_0": 0.084
+  },
+  "ZB": {
+   "trades": 129,
+   "win_pct": 62.8,
+   "net_usd": 16003.25,
+   "net_per_trade": 124.06,
+   "max_drawdown_usd": 6149.75,
+   "exits": {
+    "bounce_exit": 88,
+    "stop": 33,
+    "roll_exit": 6,
+    "stop_gap": 2
+   },
+   "mean_r": 0.0634,
+   "sum_r": 8.18,
+   "median_risk_usd": 1725.75,
+   "p_mean_r_gt_0": 0.167
+  },
+  "M6E": {
+   "trades": 152,
+   "win_pct": 57.9,
+   "net_usd": -427.77,
+   "net_per_trade": -2.81,
+   "max_drawdown_usd": 2250.38,
+   "exits": {
+    "bounce_exit": 100,
+    "stop": 49,
+    "roll_exit": 3
+   },
+   "mean_r": -0.0407,
+   "sum_r": -6.19,
+   "median_risk_usd": 169.25,
+   "p_mean_r_gt_0": 0.7496
+  },
+  "MJY": {
+   "trades": 144,
+   "win_pct": 59.0,
+   "net_usd": 696.35,
+   "net_per_trade": 4.84,
+   "max_drawdown_usd": 984.13,
+   "exits": {
+    "bounce_exit": 98,
+    "stop": 42,
+    "roll_exit": 4
+   },
+   "mean_r": 0.0341,
+   "sum_r": 4.91,
+   "median_risk_usd": 151.69,
+   "p_mean_r_gt_0": 0.3029
+  },
+  "M6B": {
+   "trades": 167,
+   "win_pct": 59.9,
+   "net_usd": -365.77,
+   "net_per_trade": -2.19,
+   "max_drawdown_usd": 1254.6,
+   "exits": {
+    "bounce_exit": 119,
+    "stop": 47,
+    "roll_exit": 1
+   },
+   "mean_r": -0.0544,
+   "sum_r": -9.08,
+   "median_risk_usd": 98.0,
+   "p_mean_r_gt_0": 0.8539
+  },
+  "M6A": {
+   "trades": 155,
+   "win_pct": 60.6,
+   "net_usd": -408.0,
+   "net_per_trade": -2.63,
+   "max_drawdown_usd": 1058.2,
+   "exits": {
+    "bounce_exit": 106,
+    "stop": 41,
+    "roll_exit": 5,
+    "stop_gap": 3
+   },
+   "mean_r": -0.0413,
+   "sum_r": -6.39,
+   "median_risk_usd": 103.8,
+   "p_mean_r_gt_0": 0.7799
+  }
+ },
+ "pooled": {
+  "trades": 883,
+  "mean_r": 0.0037,
+  "win_pct": 61.2,
+  "p_one_sided": 0.4399,
+  "markets_positive": 3
+ },
+ "holm": {
+  "ZN": 0.5038,
+  "ZB": 0.835,
+  "MJY": 1.0,
+  "M6E": 1.0,
+  "M6A": 1.0,
+  "M6B": 1.0
+ },
+ "verdict": "DOES NOT WORK HERE",
+ "years": {
+  "span": "2004-2025 (full years both groups have)",
+  "corr_yearly_r_current_vs_new": -0.113,
+  "losing_years_R": {
+   "current_four": 9,
+   "current_plus_all_six": 9,
+   "current_plus_positive_markets": 7,
+   "of": 22
+  },
+  "losing_years_usd_one_contract": {
+   "current_four_at_historical_prices": 11,
+   "current_plus_all_six": 7,
+   "of": 22
+  },
+  "yearly_r": {
+   "current_four": {
+    "2004": 3.29,
+    "2005": -0.15,
+    "2006": 4.23,
+    "2007": -4.18,
+    "2008": -1.0,
+    "2009": 7.08,
+    "2010": 0.63,
+    "2011": 1.5,
+    "2012": 2.75,
+    "2013": 2.57,
+    "2014": -1.92,
+    "2015": 3.79,
+    "2016": -1.42,
+    "2017": 10.79,
+    "2018": -12.48,
+    "2019": 0.98,
+    "2020": -0.15,
+    "2021": 14.75,
+    "2022": -5.48,
+    "2023": -0.27,
+    "2024": 7.9,
+    "2025": 6.24
+   },
+   "new_six": {
+    "2004": -0.85,
+    "2005": -5.49,
+    "2006": 1.45,
+    "2007": 5.68,
+    "2008": 2.75,
+    "2009": 6.09,
+    "2010": 3.9,
+    "2011": -2.29,
+    "2012": 4.11,
+    "2013": -3.18,
+    "2014": 0.99,
+    "2015": -5.39,
+    "2016": 5.19,
+    "2017": -2.7,
+    "2018": -3.2,
+    "2019": 8.12,
+    "2020": 6.79,
+    "2021": 1.39,
+    "2022": 0.05,
+    "2023": -5.04,
+    "2024": -8.43,
+    "2025": -2.33
+   }
+  },
+  "positive_markets": [
+   "ZN",
+   "ZB",
+   "MJY"
+  ],
+  "note": "positive_markets is chosen after seeing results: descriptive only"
+ },
+ "seconds": 63.0
+}

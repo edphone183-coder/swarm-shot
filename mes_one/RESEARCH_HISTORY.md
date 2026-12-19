@@ -582,3 +582,10 @@ at 2% risk with a floor guard: 0% wiped out, 1.8% end below the start, lowest ba
 after 1 year (median +$573 a year). The guard alone fails (bets too much of the cushion). Not steady income: real
 order 2017–2026 at 1 contract: 53 of 112 months up, 3 losing years. First run overflowed; fixed with a $1 trillion
 freeze (disclosed). No change to paper trading or the champion.
+
+## Cycle 036 — 2026-12-19 — Bonds and currencies for the main rule
+
+Registered (`research/PREREGISTRATION_cycle_036.md`). Report: `reports/cycle_036/REPORT.md`. DOES NOT WORK HERE:
+six unseen markets pooled +0.004R a trade (p 0.44), 3 of 6 positive. Currencies lose (they trend after drops).
+Treasuries ZN +0.087R (p 0.084) and ZB +0.063R (p 0.17), uncorrelated with the stock indexes (yearly corr −0.11):
+a post-hoc lead, checked in cycle 037 on 5-year and 2-year notes. Nothing changed on paper.
