@@ -15,10 +15,12 @@ import numpy as np
 import pandas as pd
 
 URL = "https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=2y&interval=1d"
+URL_SINCE_2000 = "https://query1.finance.yahoo.com/v8/finance/chart/{sym}?period1=946684800&period2={now}&interval=1d"
 ET = ZoneInfo("America/New_York")
 
 
-def parse_chart(payload: bytes, tick: float) -> pd.DataFrame:
+def parse_chart(payload: bytes, tick: float, drop_bad: bool = False) -> pd.DataFrame:
+    """Strict by default (paper trading). drop_bad=True (research only) drops and counts inconsistent bars."""
     d = json.loads(payload)
     r = d["chart"]["result"][0]
     q = r["indicators"]["quote"][0]
@@ -33,7 +35,10 @@ def parse_chart(payload: bytes, tick: float) -> pd.DataFrame:
         df[k] = np.round(df[k] / tick) * tick
     df = df.drop_duplicates("date", keep="last").sort_values("date").reset_index(drop=True)
     ok = (df[["o", "h", "l", "c"]] > 0).all(axis=1) & (df.h >= df[["o", "c"]].max(axis=1)) & (df.l <= df[["o", "c"]].min(axis=1))
-    if not ok.all():
+    if drop_bad:
+        df = df[ok].reset_index(drop=True)
+        df.attrs["dropped_bars"] = int((~ok).sum())
+    elif not ok.all():
         raise ValueError(f"{int((~ok).sum())} inconsistent bars in the feed")
     return df
 
@@ -46,14 +51,25 @@ def complete_only(df: pd.DataFrame, now: dt.datetime | None = None) -> pd.DataFr
     return df[keep].reset_index(drop=True)
 
 
-def fetch_daily(symbol: str, tick: float, retries: int = 4) -> pd.DataFrame:
-    url = URL.format(sym=urllib.request.quote(symbol))
+def fetch_daily(symbol: str, tick: float, retries: int = 4, rng: str = "2y", drop_bad: bool = False) -> pd.DataFrame:
+    if rng == "2y":
+        url = URL.format(sym=urllib.request.quote(symbol))
+    elif rng == "since2000":                       # research only: daily bars from 2000 (range=max returns monthly bars)
+        url = URL_SINCE_2000.format(sym=urllib.request.quote(symbol), now=int(time.time()))
+    else:
+        raise ValueError("range must be 2y or since2000")
     last = None
     for k in range(retries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "research-client/0.1"})
             with urllib.request.urlopen(req, timeout=30) as resp:
-                return complete_only(parse_chart(resp.read(), tick))
+                df = parse_chart(resp.read(), tick, drop_bad)
+                out = complete_only(df)
+                out.attrs.update(df.attrs)
+                gaps = pd.to_datetime(out["date"]).diff().dt.days.median() if len(out) > 1 else 1
+                if gaps > 4:
+                    raise ValueError(f"bars are not daily (median gap {gaps} days)")
+                return out
         except Exception as e:                     # network or schema problem: retry, then give up
             last = e
             time.sleep(5 * 2 ** k)
