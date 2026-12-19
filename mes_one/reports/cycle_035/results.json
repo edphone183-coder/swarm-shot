@@ -1,0 +1,1201 @@
+{
+ "label": "RESAMPLED REAL TRADES - NOT NEW MARKET EVIDENCE",
+ "pool_trades": 725,
+ "pool_worst_r": -1.0,
+ "mean_usd_today": 58.9,
+ "risk_today_per_contract": {
+  "M2K": 375.25,
+  "MES": 571.38,
+  "MNQ": 1154.0,
+  "MYM": 418.5
+ },
+ "trades_per_year": 37.7,
+ "rows": [
+  {
+   "start": 1000.0,
+   "rule": "guard",
+   "margin_cap": false,
+   "pct_wiped_out": 0.0,
+   "pct_end_below_start": 0.0,
+   "pct_ever_traded": 0.0,
+   "median_trades_taken": 0,
+   "lowest_balance_any_path": 1000.0,
+   "end_p5": 1000.0,
+   "end_p50": 1000.0,
+   "end_p95": 1000.0,
+   "pct_frozen_above_1e12": 0.0,
+   "horizons": {
+    "1_year": {
+     "pct_below_start": 0.0,
+     "p5": 1000.0,
+     "p50": 1000.0,
+     "p95": 1000.0,
+     "median_profit_per_year": 0.0
+    },
+    "5_years": {
+     "pct_below_start": 0.0,
+     "p5": 1000.0,
+     "p50": 1000.0,
+     "p95": 1000.0,
+     "median_profit_per_year": 0.0
+    },
+    "10_years": {
+     "pct_below_start": 0.0,
+     "p5": 1000.0,
+     "p50": 1000.0,
+     "p95": 1000.0,
+     "median_profit_per_year": 0.0
+    }
+   }
+  },
+  {
+   "start": 1000.0,
+   "rule": "guard_2pct",
+   "margin_cap": false,
+   "pct_wiped_out": 0.0,
+   "pct_end_below_start": 0.0,
+   "pct_ever_traded": 0.0,
+   "median_trades_taken": 0,
+   "lowest_balance_any_path": 1000.0,
+   "end_p5": 1000.0,
+   "end_p50": 1000.0,
+   "end_p95": 1000.0,
+   "pct_frozen_above_1e12": 0.0,
+   "horizons": {
+    "1_year": {
+     "pct_below_start": 0.0,
+     "p5": 1000.0,
+     "p50": 1000.0,
+     "p95": 1000.0,
+     "median_profit_per_year": 0.0
+    },
+    "5_years": {
+     "pct_below_start": 0.0,
+     "p5": 1000.0,
+     "p50": 1000.0,
+     "p95": 1000.0,
+     "median_profit_per_year": 0.0
+    },
+    "10_years": {
+     "pct_below_start": 0.0,
+     "p5": 1000.0,
+     "p50": 1000.0,
+     "p95": 1000.0,
+     "median_profit_per_year": 0.0
+    }
+   }
+  },
+  {
+   "start": 1000.0,
+   "rule": "guard_5pct",
+   "margin_cap": false,
+   "pct_wiped_out": 0.0,
+   "pct_end_below_start": 0.0,
+   "pct_ever_traded": 0.0,
+   "median_trades_taken": 0,
+   "lowest_balance_any_path": 1000.0,
+   "end_p5": 1000.0,
+   "end_p50": 1000.0,
+   "end_p95": 1000.0,
+   "pct_frozen_above_1e12": 0.0,
+   "horizons": {
+    "1_year": {
+     "pct_below_start": 0.0,
+     "p5": 1000.0,
+     "p50": 1000.0,
+     "p95": 1000.0,
+     "median_profit_per_year": 0.0
+    },
+    "5_years": {
+     "pct_below_start": 0.0,
+     "p5": 1000.0,
+     "p50": 1000.0,
+     "p95": 1000.0,
+     "median_profit_per_year": 0.0
+    },
+    "10_years": {
+     "pct_below_start": 0.0,
+     "p5": 1000.0,
+     "p50": 1000.0,
+     "p95": 1000.0,
+     "median_profit_per_year": 0.0
+    }
+   }
+  },
+  {
+   "start": 1000.0,
+   "rule": "guard_10pct",
+   "margin_cap": false,
+   "pct_wiped_out": 0.0,
+   "pct_end_below_start": 0.0,
+   "pct_ever_traded": 0.0,
+   "median_trades_taken": 0,
+   "lowest_balance_any_path": 1000.0,
+   "end_p5": 1000.0,
+   "end_p50": 1000.0,
+   "end_p95": 1000.0,
+   "pct_frozen_above_1e12": 0.0,
+   "horizons": {
+    "1_year": {
+     "pct_below_start": 0.0,
+     "p5": 1000.0,
+     "p50": 1000.0,
+     "p95": 1000.0,
+     "median_profit_per_year": 0.0
+    },
+    "5_years": {
+     "pct_below_start": 0.0,
+     "p5": 1000.0,
+     "p50": 1000.0,
+     "p95": 1000.0,
+     "median_profit_per_year": 0.0
+    },
+    "10_years": {
+     "pct_below_start": 0.0,
+     "p5": 1000.0,
+     "p50": 1000.0,
+     "p95": 1000.0,
+     "median_profit_per_year": 0.0
+    }
+   }
+  },
+  {
+   "start": 2500.0,
+   "rule": "guard",
+   "margin_cap": false,
+   "pct_wiped_out": 0.0,
+   "pct_end_below_start": 99.9,
+   "pct_ever_traded": 100.0,
+   "median_trades_taken": 9,
+   "lowest_balance_any_path": 1626.0,
+   "end_p5": 1672.0,
+   "end_p50": 1855.0,
+   "end_p95": 1979.0,
+   "pct_frozen_above_1e12": 0.1,
+   "horizons": {
+    "1_year": {
+     "pct_below_start": 76.8,
+     "p5": 1694.0,
+     "p50": 1929.0,
+     "p95": 26043.0,
+     "median_profit_per_year": -567.0
+    },
+    "5_years": {
+     "pct_below_start": 95.7,
+     "p5": 1674.0,
+     "p50": 1863.0,
+     "p95": 1999.0,
+     "median_profit_per_year": -128.0
+    },
+    "10_years": {
+     "pct_below_start": 99.0,
+     "p5": 1673.0,
+     "p50": 1856.0,
+     "p95": 1981.0,
+     "median_profit_per_year": -64.0
+    }
+   }
+  },
+  {
+   "start": 2500.0,
+   "rule": "guard_2pct",
+   "margin_cap": false,
+   "pct_wiped_out": 0.0,
+   "pct_end_below_start": 0.0,
+   "pct_ever_traded": 0.0,
+   "median_trades_taken": 0,
+   "lowest_balance_any_path": 2500.0,
+   "end_p5": 2500.0,
+   "end_p50": 2500.0,
+   "end_p95": 2500.0,
+   "pct_frozen_above_1e12": 0.0,
+   "horizons": {
+    "1_year": {
+     "pct_below_start": 0.0,
+     "p5": 2500.0,
+     "p50": 2500.0,
+     "p95": 2500.0,
+     "median_profit_per_year": 0.0
+    },
+    "5_years": {
+     "pct_below_start": 0.0,
+     "p5": 2500.0,
+     "p50": 2500.0,
+     "p95": 2500.0,
+     "median_profit_per_year": 0.0
+    },
+    "10_years": {
+     "pct_below_start": 0.0,
+     "p5": 2500.0,
+     "p50": 2500.0,
+     "p95": 2500.0,
+     "median_profit_per_year": 0.0
+    }
+   }
+  },
+  {
+   "start": 2500.0,
+   "rule": "guard_5pct",
+   "margin_cap": false,
+   "pct_wiped_out": 0.0,
+   "pct_end_below_start": 0.0,
+   "pct_ever_traded": 0.0,
+   "median_trades_taken": 0,
+   "lowest_balance_any_path": 2500.0,
+   "end_p5": 2500.0,
+   "end_p50": 2500.0,
+   "end_p95": 2500.0,
+   "pct_frozen_above_1e12": 0.0,
+   "horizons": {
+    "1_year": {
+     "pct_below_start": 0.0,
+     "p5": 2500.0,
+     "p50": 2500.0,
+     "p95": 2500.0,
+     "median_profit_per_year": 0.0
+    },
+    "5_years": {
+     "pct_below_start": 0.0,
+     "p5": 2500.0,
+     "p50": 2500.0,
+     "p95": 2500.0,
+     "median_profit_per_year": 0.0
+    },
+    "10_years": {
+     "pct_below_start": 0.0,
+     "p5": 2500.0,
+     "p50": 2500.0,
+     "p95": 2500.0,
+     "median_profit_per_year": 0.0
+    }
+   }
+  },
+  {
+   "start": 2500.0,
+   "rule": "guard_10pct",
+   "margin_cap": false,
+   "pct_wiped_out": 0.0,
+   "pct_end_below_start": 0.0,
+   "pct_ever_traded": 0.0,
+   "median_trades_taken": 0,
+   "lowest_balance_any_path": 2500.0,
+   "end_p5": 2500.0,
+   "end_p50": 2500.0,
+   "end_p95": 2500.0,
+   "pct_frozen_above_1e12": 0.0,
+   "horizons": {
+    "1_year": {
+     "pct_below_start": 0.0,
+     "p5": 2500.0,
+     "p50": 2500.0,
+     "p95": 2500.0,
+     "median_profit_per_year": 0.0
+    },
+    "5_years": {
+     "pct_below_start": 0.0,
+     "p5": 2500.0,
+     "p50": 2500.0,
+     "p95": 2500.0,
+     "median_profit_per_year": 0.0
+    },
+    "10_years": {
+     "pct_below_start": 0.0,
+     "p5": 2500.0,
+     "p50": 2500.0,
+     "p95": 2500.0,
+     "median_profit_per_year": 0.0
+    }
+   }
+  },
+  {
+   "start": 5000.0,
+   "rule": "guard",
+   "margin_cap": false,
+   "pct_wiped_out": 0.0,
+   "pct_end_below_start": 99.8,
+   "pct_ever_traded": 100.0,
+   "median_trades_taken": 24,
+   "lowest_balance_any_path": 2875.0,
+   "end_p5": 2911.0,
+   "end_p50": 3095.0,
+   "end_p95": 3230.0,
+   "pct_frozen_above_1e12": 0.2,
+   "horizons": {
+    "1_year": {
+     "pct_below_start": 70.6,
+     "p5": 2933.0,
+     "p50": 3226.0,
+     "p95": 101582.0,
+     "median_profit_per_year": -1760.0
+    },
+    "5_years": {
+     "pct_below_start": 93.5,
+     "p5": 2911.0,
+     "p50": 3112.0,
+     "p95": 12843.0,
+     "median_profit_per_year": -379.0
+    },
+    "10_years": {
+     "pct_below_start": 98.2,
+     "p5": 2911.0,
+     "p50": 3099.0,
+     "p95": 3236.0,
+     "median_profit_per_year": -190.0
+    }
+   }
+  },
+  {
+   "start": 5000.0,
+   "rule": "guard_2pct",
+   "margin_cap": false,
+   "pct_wiped_out": 0.0,
+   "pct_end_below_start": 0.0,
+   "pct_ever_traded": 0.0,
+   "median_trades_taken": 0,
+   "lowest_balance_any_path": 5000.0,
+   "end_p5": 5000.0,
+   "end_p50": 5000.0,
+   "end_p95": 5000.0,
+   "pct_frozen_above_1e12": 0.0,
+   "horizons": {
+    "1_year": {
+     "pct_below_start": 0.0,
+     "p5": 5000.0,
+     "p50": 5000.0,
+     "p95": 5000.0,
+     "median_profit_per_year": 0.0
+    },
+    "5_years": {
+     "pct_below_start": 0.0,
+     "p5": 5000.0,
+     "p50": 5000.0,
+     "p95": 5000.0,
+     "median_profit_per_year": 0.0
+    },
+    "10_years": {
+     "pct_below_start": 0.0,
+     "p5": 5000.0,
+     "p50": 5000.0,
+     "p95": 5000.0,
+     "median_profit_per_year": 0.0
+    }
+   }
+  },
+  {
+   "start": 5000.0,
+   "rule": "guard_5pct",
+   "margin_cap": false,
+   "pct_wiped_out": 0.0,
+   "pct_end_below_start": 0.0,
+   "pct_ever_traded": 0.0,
+   "median_trades_taken": 0,
+   "lowest_balance_any_path": 5000.0,
+   "end_p5": 5000.0,
+   "end_p50": 5000.0,
+   "end_p95": 5000.0,
+   "pct_frozen_above_1e12": 0.0,
+   "horizons": {
+    "1_year": {
+     "pct_below_start": 0.0,
+     "p5": 5000.0,
+     "p50": 5000.0,
+     "p95": 5000.0,
+     "median_profit_per_year": 0.0
+    },
+    "5_years": {
+     "pct_below_start": 0.0,
+     "p5": 5000.0,
+     "p50": 5000.0,
+     "p95": 5000.0,
+     "median_profit_per_year": 0.0
+    },
+    "10_years": {
+     "pct_below_start": 0.0,
+     "p5": 5000.0,
+     "p50": 5000.0,
+     "p95": 5000.0,
+     "median_profit_per_year": 0.0
+    }
+   }
+  },
+  {
+   "start": 5000.0,
+   "rule": "guard_10pct",
+   "margin_cap": false,
+   "pct_wiped_out": 0.0,
+   "pct_end_below_start": 48.2,
+   "pct_ever_traded": 100.0,
+   "median_trades_taken": 1762,
+   "lowest_balance_any_path": 3379.0,
+   "end_p5": 3412.0,
+   "end_p50": 1002745510613.0,
+   "end_p95": 1092759956992.0,
+   "pct_frozen_above_1e12": 51.7,
+   "horizons": {
+    "1_year": {
+     "pct_below_start": 40.5,
+     "p5": 3566.0,
+     "p50": 5313.0,
+     "p95": 9616.0,
+     "median_profit_per_year": 311.0
+    },
+    "5_years": {
+     "pct_below_start": 42.0,
+     "p5": 3421.0,
+     "p50": 6455.0,
+     "p95": 48298.0,
+     "median_profit_per_year": 292.0
+    },
+    "10_years": {
+     "pct_below_start": 45.2,
+     "p5": 3415.0,
+     "p50": 8018.0,
+     "p95": 369192.0,
+     "median_profit_per_year": 302.0
+    }
+   }
+  },
+  {
+   "start": 10000.0,
+   "rule": "guard",
+   "margin_cap": false,
+   "pct_wiped_out": 0.0,
+   "pct_end_below_start": 99.8,
+   "pct_ever_traded": 100.0,
+   "median_trades_taken": 37,
+   "lowest_balance_any_path": 5376.0,
+   "end_p5": 5415.0,
+   "end_p50": 5599.0,
+   "end_p95": 5736.0,
+   "pct_frozen_above_1e12": 0.2,
+   "horizons": {
+    "1_year": {
+     "pct_below_start": 67.8,
+     "p5": 5447.0,
+     "p50": 6129.0,
+     "p95": 220030.0,
+     "median_profit_per_year": -3840.0
+    },
+    "5_years": {
+     "pct_below_start": 92.2,
+     "p5": 5417.0,
+     "p50": 5618.0,
+     "p95": 46365.0,
+     "median_profit_per_year": -879.0
+    },
+    "10_years": {
+     "pct_below_start": 97.5,
+     "p5": 5416.0,
+     "p50": 5604.0,
+     "p95": 5745.0,
+     "median_profit_per_year": -440.0
+    }
+   }
+  },
+  {
+   "start": 10000.0,
+   "rule": "guard_2pct",
+   "margin_cap": false,
+   "pct_wiped_out": 0.0,
+   "pct_end_below_start": 0.0,
+   "pct_ever_traded": 0.0,
+   "median_trades_taken": 0,
+   "lowest_balance_any_path": 10000.0,
+   "end_p5": 10000.0,
+   "end_p50": 10000.0,
+   "end_p95": 10000.0,
+   "pct_frozen_above_1e12": 0.0,
+   "horizons": {
+    "1_year": {
+     "pct_below_start": 0.0,
+     "p5": 10000.0,
+     "p50": 10000.0,
+     "p95": 10000.0,
+     "median_profit_per_year": 0.0
+    },
+    "5_years": {
+     "pct_below_start": 0.0,
+     "p5": 10000.0,
+     "p50": 10000.0,
+     "p95": 10000.0,
+     "median_profit_per_year": 0.0
+    },
+    "10_years": {
+     "pct_below_start": 0.0,
+     "p5": 10000.0,
+     "p50": 10000.0,
+     "p95": 10000.0,
+     "median_profit_per_year": 0.0
+    }
+   }
+  },
+  {
+   "start": 10000.0,
+   "rule": "guard_5pct",
+   "margin_cap": false,
+   "pct_wiped_out": 0.0,
+   "pct_end_below_start": 18.9,
+   "pct_ever_traded": 100.0,
+   "median_trades_taken": 4632,
+   "lowest_balance_any_path": 7130.0,
+   "end_p5": 7270.0,
+   "end_p50": 1012139857531.0,
+   "end_p95": 1051575106253.0,
+   "pct_frozen_above_1e12": 81.2,
+   "horizons": {
+    "1_year": {
+     "pct_below_start": 32.8,
+     "p5": 8273.0,
+     "p50": 10524.0,
+     "p95": 13752.0,
+     "median_profit_per_year": 520.0
+    },
+    "5_years": {
+     "pct_below_start": 23.8,
+     "p5": 7354.0,
+     "p50": 13323.0,
+     "p95": 27767.0,
+     "median_profit_per_year": 666.0
+    },
+    "10_years": {
+     "pct_below_start": 20.6,
+     "p5": 7281.0,
+     "p50": 19374.0,
+     "p95": 76143.0,
+     "median_profit_per_year": 937.0
+    }
+   }
+  },
+  {
+   "start": 10000.0,
+   "rule": "guard_10pct",
+   "margin_cap": false,
+   "pct_wiped_out": 0.0,
+   "pct_end_below_start": 32.3,
+   "pct_ever_traded": 100.0,
+   "median_trades_taken": 2395,
+   "lowest_balance_any_path": 5378.0,
+   "end_p5": 5464.0,
+   "end_p50": 1015707551240.0,
+   "end_p95": 1095521134426.0,
+   "pct_frozen_above_1e12": 67.7,
+   "horizons": {
+    "1_year": {
+     "pct_below_start": 35.7,
+     "p5": 5836.0,
+     "p50": 11221.0,
+     "p95": 26303.0,
+     "median_profit_per_year": 1212.0
+    },
+    "5_years": {
+     "pct_below_start": 30.8,
+     "p5": 5509.0,
+     "p50": 21533.0,
+     "p95": 192836.0,
+     "median_profit_per_year": 2313.0
+    },
+    "10_years": {
+     "pct_below_start": 30.3,
+     "p5": 5468.0,
+     "p50": 45055.0,
+     "p95": 1621217.0,
+     "median_profit_per_year": 3506.0
+    }
+   }
+  },
+  {
+   "start": 25000.0,
+   "rule": "guard",
+   "margin_cap": false,
+   "pct_wiped_out": 0.0,
+   "pct_end_below_start": 99.7,
+   "pct_ever_traded": 100.0,
+   "median_trades_taken": 55,
+   "lowest_balance_any_path": 12875.0,
+   "end_p5": 12917.0,
+   "end_p50": 13102.0,
+   "end_p95": 13235.0,
+   "pct_frozen_above_1e12": 0.3,
+   "horizons": {
+    "1_year": {
+     "pct_below_start": 67.4,
+     "p5": 12983.0,
+     "p50": 15356.0,
+     "p95": 620528.0,
+     "median_profit_per_year": -9568.0
+    },
+    "5_years": {
+     "pct_below_start": 90.9,
+     "p5": 12923.0,
+     "p50": 13129.0,
+     "p95": 270065.0,
+     "median_profit_per_year": -2381.0
+    },
+    "10_years": {
+     "pct_below_start": 97.6,
+     "p5": 12920.0,
+     "p50": 13108.0,
+     "p95": 13246.0,
+     "median_profit_per_year": -1189.0
+    }
+   }
+  },
+  {
+   "start": 25000.0,
+   "rule": "guard_2pct",
+   "margin_cap": false,
+   "pct_wiped_out": 0.0,
+   "pct_end_below_start": 1.8,
+   "pct_ever_traded": 100.0,
+   "median_trades_taken": 10462,
+   "lowest_balance_any_path": 18442.0,
+   "end_p5": 1000412154641.0,
+   "end_p50": 1006516937710.0,
+   "end_p95": 1021144847988.0,
+   "pct_frozen_above_1e12": 98.2,
+   "horizons": {
+    "1_year": {
+     "pct_below_start": 32.2,
+     "p5": 23449.0,
+     "p50": 25577.0,
+     "p95": 27804.0,
+     "median_profit_per_year": 573.0
+    },
+    "5_years": {
+     "pct_below_start": 16.1,
+     "p5": 23004.0,
+     "p50": 27766.0,
+     "p95": 36001.0,
+     "median_profit_per_year": 555.0
+    },
+    "10_years": {
+     "pct_below_start": 8.5,
+     "p5": 23576.0,
+     "p50": 32540.0,
+     "p95": 48371.0,
+     "median_profit_per_year": 754.0
+    }
+   }
+  },
+  {
+   "start": 25000.0,
+   "rule": "guard_5pct",
+   "margin_cap": false,
+   "pct_wiped_out": 0.0,
+   "pct_end_below_start": 5.9,
+   "pct_ever_traded": 100.0,
+   "median_trades_taken": 4604,
+   "lowest_balance_any_path": 12876.0,
+   "end_p5": 13207.0,
+   "end_p50": 1015769895746.0,
+   "end_p95": 1057046072339.0,
+   "pct_frozen_above_1e12": 94.2,
+   "horizons": {
+    "1_year": {
+     "pct_below_start": 34.9,
+     "p5": 19598.0,
+     "p50": 28767.0,
+     "p95": 43321.0,
+     "median_profit_per_year": 3738.0
+    },
+    "5_years": {
+     "pct_below_start": 19.8,
+     "p5": 17780.0,
+     "p50": 43846.0,
+     "p95": 125616.0,
+     "median_profit_per_year": 3779.0
+    },
+    "10_years": {
+     "pct_below_start": 11.2,
+     "p5": 16544.0,
+     "p50": 82479.0,
+     "p95": 418526.0,
+     "median_profit_per_year": 5748.0
+    }
+   }
+  },
+  {
+   "start": 25000.0,
+   "rule": "guard_10pct",
+   "margin_cap": false,
+   "pct_wiped_out": 0.0,
+   "pct_end_below_start": 38.8,
+   "pct_ever_traded": 100.0,
+   "median_trades_taken": 2016,
+   "lowest_balance_any_path": 12877.0,
+   "end_p5": 12943.0,
+   "end_p50": 1010713581696.0,
+   "end_p95": 1100294331157.0,
+   "pct_frozen_above_1e12": 61.3,
+   "horizons": {
+    "1_year": {
+     "pct_below_start": 36.0,
+     "p5": 13170.0,
+     "p50": 31390.0,
+     "p95": 81085.0,
+     "median_profit_per_year": 6339.0
+    },
+    "5_years": {
+     "pct_below_start": 34.6,
+     "p5": 12968.0,
+     "p50": 58588.0,
+     "p95": 618602.0,
+     "median_profit_per_year": 6735.0
+    },
+    "10_years": {
+     "pct_below_start": 37.0,
+     "p5": 12947.0,
+     "p50": 117571.0,
+     "p95": 5496806.0,
+     "median_profit_per_year": 9257.0
+    }
+   }
+  },
+  {
+   "start": 50000.0,
+   "rule": "guard",
+   "margin_cap": false,
+   "pct_wiped_out": 0.0,
+   "pct_end_below_start": 99.6,
+   "pct_ever_traded": 100.0,
+   "median_trades_taken": 68,
+   "lowest_balance_any_path": 25376.0,
+   "end_p5": 25414.0,
+   "end_p50": 25597.0,
+   "end_p95": 25736.0,
+   "pct_frozen_above_1e12": 0.4,
+   "horizons": {
+    "1_year": {
+     "pct_below_start": 67.4,
+     "p5": 25504.0,
+     "p50": 30233.0,
+     "p95": 1311996.0,
+     "median_profit_per_year": -19610.0
+    },
+    "5_years": {
+     "pct_below_start": 90.5,
+     "p5": 25423.0,
+     "p50": 25629.0,
+     "p95": 534160.0,
+     "median_profit_per_year": -4887.0
+    },
+    "10_years": {
+     "pct_below_start": 97.1,
+     "p5": 25418.0,
+     "p50": 25605.0,
+     "p95": 25748.0,
+     "median_profit_per_year": -2440.0
+    }
+   }
+  },
+  {
+   "start": 50000.0,
+   "rule": "guard_2pct",
+   "margin_cap": false,
+   "pct_wiped_out": 0.0,
+   "pct_end_below_start": 0.0,
+   "pct_ever_traded": 100.0,
+   "median_trades_taken": 9988,
+   "lowest_balance_any_path": 31483.0,
+   "end_p5": 1000675638610.0,
+   "end_p50": 1006802297769.0,
+   "end_p95": 1022526275824.0,
+   "pct_frozen_above_1e12": 100.0,
+   "horizons": {
+    "1_year": {
+     "pct_below_start": 29.0,
+     "p5": 46176.0,
+     "p50": 52057.0,
+     "p95": 57383.0,
+     "median_profit_per_year": 2041.0
+    },
+    "5_years": {
+     "pct_below_start": 11.7,
+     "p5": 45893.0,
+     "p50": 58956.0,
+     "p95": 87336.0,
+     "median_profit_per_year": 1796.0
+    },
+    "10_years": {
+     "pct_below_start": 6.2,
+     "p5": 49139.0,
+     "p50": 78196.0,
+     "p95": 138094.0,
+     "median_profit_per_year": 2820.0
+    }
+   }
+  },
+  {
+   "start": 50000.0,
+   "rule": "guard_5pct",
+   "margin_cap": false,
+   "pct_wiped_out": 0.0,
+   "pct_end_below_start": 10.8,
+   "pct_ever_traded": 100.0,
+   "median_trades_taken": 4264,
+   "lowest_balance_any_path": 25376.0,
+   "end_p5": 25574.0,
+   "end_p50": 1014329623709.0,
+   "end_p95": 1053362413671.0,
+   "pct_frozen_above_1e12": 89.1,
+   "horizons": {
+    "1_year": {
+     "pct_below_start": 32.4,
+     "p5": 36901.0,
+     "p50": 57670.0,
+     "p95": 90960.0,
+     "median_profit_per_year": 7610.0
+    },
+    "5_years": {
+     "pct_below_start": 18.6,
+     "p5": 25695.0,
+     "p50": 93797.0,
+     "p95": 277763.0,
+     "median_profit_per_year": 8783.0
+    },
+    "10_years": {
+     "pct_below_start": 13.2,
+     "p5": 25612.0,
+     "p50": 184125.0,
+     "p95": 968978.0,
+     "median_profit_per_year": 13413.0
+    }
+   }
+  },
+  {
+   "start": 50000.0,
+   "rule": "guard_10pct",
+   "margin_cap": false,
+   "pct_wiped_out": 0.0,
+   "pct_end_below_start": 40.8,
+   "pct_ever_traded": 100.0,
+   "median_trades_taken": 1873,
+   "lowest_balance_any_path": 25378.0,
+   "end_p5": 25446.0,
+   "end_p50": 1009326901676.0,
+   "end_p95": 1097050800308.0,
+   "pct_frozen_above_1e12": 59.2,
+   "horizons": {
+    "1_year": {
+     "pct_below_start": 35.6,
+     "p5": 25708.0,
+     "p50": 63580.0,
+     "p95": 170120.0,
+     "median_profit_per_year": 13473.0
+    },
+    "5_years": {
+     "pct_below_start": 35.9,
+     "p5": 25461.0,
+     "p50": 118501.0,
+     "p95": 1287082.0,
+     "median_profit_per_year": 13737.0
+    },
+    "10_years": {
+     "pct_below_start": 38.5,
+     "p5": 25449.0,
+     "p50": 225891.0,
+     "p95": 12905155.0,
+     "median_profit_per_year": 17589.0
+    }
+   }
+  }
+ ],
+ "margin_cap_rows": [
+  {
+   "start": 1000.0,
+   "rule": "guard",
+   "margin_cap": true,
+   "pct_wiped_out": 0.0,
+   "pct_end_below_start": 0.0,
+   "pct_ever_traded": 0.0,
+   "median_trades_taken": 0,
+   "lowest_balance_any_path": 1000.0,
+   "end_p5": 1000.0,
+   "end_p50": 1000.0,
+   "end_p95": 1000.0,
+   "pct_frozen_above_1e12": 0.0,
+   "horizons": {
+    "1_year": {
+     "pct_below_start": 0.0,
+     "p5": 1000.0,
+     "p50": 1000.0,
+     "p95": 1000.0,
+     "median_profit_per_year": 0.0
+    },
+    "5_years": {
+     "pct_below_start": 0.0,
+     "p5": 1000.0,
+     "p50": 1000.0,
+     "p95": 1000.0,
+     "median_profit_per_year": 0.0
+    },
+    "10_years": {
+     "pct_below_start": 0.0,
+     "p5": 1000.0,
+     "p50": 1000.0,
+     "p95": 1000.0,
+     "median_profit_per_year": 0.0
+    }
+   }
+  },
+  {
+   "start": 2500.0,
+   "rule": "guard",
+   "margin_cap": true,
+   "pct_wiped_out": 0.0,
+   "pct_end_below_start": 0.0,
+   "pct_ever_traded": 0.0,
+   "median_trades_taken": 0,
+   "lowest_balance_any_path": 2500.0,
+   "end_p5": 2500.0,
+   "end_p50": 2500.0,
+   "end_p95": 2500.0,
+   "pct_frozen_above_1e12": 0.0,
+   "horizons": {
+    "1_year": {
+     "pct_below_start": 0.0,
+     "p5": 2500.0,
+     "p50": 2500.0,
+     "p95": 2500.0,
+     "median_profit_per_year": 0.0
+    },
+    "5_years": {
+     "pct_below_start": 0.0,
+     "p5": 2500.0,
+     "p50": 2500.0,
+     "p95": 2500.0,
+     "median_profit_per_year": 0.0
+    },
+    "10_years": {
+     "pct_below_start": 0.0,
+     "p5": 2500.0,
+     "p50": 2500.0,
+     "p95": 2500.0,
+     "median_profit_per_year": 0.0
+    }
+   }
+  },
+  {
+   "start": 5000.0,
+   "rule": "guard",
+   "margin_cap": true,
+   "pct_wiped_out": 0.0,
+   "pct_end_below_start": 94.7,
+   "pct_ever_traded": 100.0,
+   "median_trades_taken": 3,
+   "lowest_balance_any_path": 3846.0,
+   "end_p5": 3846.0,
+   "end_p50": 4582.0,
+   "end_p95": 1004398148068.0,
+   "pct_frozen_above_1e12": 5.3,
+   "horizons": {
+    "1_year": {
+     "pct_below_start": 80.4,
+     "p5": 3846.0,
+     "p50": 4625.0,
+     "p95": 14527.0,
+     "median_profit_per_year": -372.0
+    },
+    "5_years": {
+     "pct_below_start": 89.8,
+     "p5": 3846.0,
+     "p50": 4597.0,
+     "p95": 45157.0,
+     "median_profit_per_year": -81.0
+    },
+    "10_years": {
+     "pct_below_start": 91.7,
+     "p5": 3846.0,
+     "p50": 4582.0,
+     "p95": 100455.0,
+     "median_profit_per_year": -42.0
+    }
+   }
+  },
+  {
+   "start": 10000.0,
+   "rule": "guard",
+   "margin_cap": true,
+   "pct_wiped_out": 0.0,
+   "pct_end_below_start": 74.2,
+   "pct_ever_traded": 100.0,
+   "median_trades_taken": 192,
+   "lowest_balance_any_path": 5376.0,
+   "end_p5": 5425.0,
+   "end_p50": 5666.0,
+   "end_p95": 1112572612153.0,
+   "pct_frozen_above_1e12": 25.8,
+   "horizons": {
+    "1_year": {
+     "pct_below_start": 45.1,
+     "p5": 5551.0,
+     "p50": 11336.0,
+     "p95": 44381.0,
+     "median_profit_per_year": 1326.0
+    },
+    "5_years": {
+     "pct_below_start": 54.9,
+     "p5": 5433.0,
+     "p50": 6816.0,
+     "p95": 388011.0,
+     "median_profit_per_year": -639.0
+    },
+    "10_years": {
+     "pct_below_start": 61.3,
+     "p5": 5429.0,
+     "p50": 5713.0,
+     "p95": 3283390.0,
+     "median_profit_per_year": -429.0
+    }
+   }
+  },
+  {
+   "start": 25000.0,
+   "rule": "guard",
+   "margin_cap": true,
+   "pct_wiped_out": 0.0,
+   "pct_end_below_start": 75.1,
+   "pct_ever_traded": 100.0,
+   "median_trades_taken": 181,
+   "lowest_balance_any_path": 12875.0,
+   "end_p5": 12926.0,
+   "end_p50": 13149.0,
+   "end_p95": 1104288666279.0,
+   "pct_frozen_above_1e12": 24.9,
+   "horizons": {
+    "1_year": {
+     "pct_below_start": 45.7,
+     "p5": 13046.0,
+     "p50": 28627.0,
+     "p95": 125870.0,
+     "median_profit_per_year": 3598.0
+    },
+    "5_years": {
+     "pct_below_start": 56.5,
+     "p5": 12937.0,
+     "p50": 13315.0,
+     "p95": 1173374.0,
+     "median_profit_per_year": -2343.0
+    },
+    "10_years": {
+     "pct_below_start": 62.5,
+     "p5": 12933.0,
+     "p50": 13196.0,
+     "p95": 9589236.0,
+     "median_profit_per_year": -1180.0
+    }
+   }
+  },
+  {
+   "start": 50000.0,
+   "rule": "guard",
+   "margin_cap": true,
+   "pct_wiped_out": 0.0,
+   "pct_end_below_start": 74.2,
+   "pct_ever_traded": 100.0,
+   "median_trades_taken": 201,
+   "lowest_balance_any_path": 25376.0,
+   "end_p5": 25425.0,
+   "end_p50": 25657.0,
+   "end_p95": 1104957538861.0,
+   "pct_frozen_above_1e12": 25.8,
+   "horizons": {
+    "1_year": {
+     "pct_below_start": 45.6,
+     "p5": 25596.0,
+     "p50": 58260.0,
+     "p95": 265838.0,
+     "median_profit_per_year": 8195.0
+    },
+    "5_years": {
+     "pct_below_start": 56.1,
+     "p5": 25440.0,
+     "p50": 27199.0,
+     "p95": 2446647.0,
+     "median_profit_per_year": -4572.0
+    },
+    "10_years": {
+     "pct_below_start": 61.9,
+     "p5": 25436.0,
+     "p50": 25705.0,
+     "p95": 20160126.0,
+     "median_profit_per_year": -2430.0
+    }
+   }
+  }
+ ],
+ "safe_minimum": {
+  "start": 25000.0,
+  "rule": "guard_2pct",
+  "margin_cap": false,
+  "pct_wiped_out": 0.0,
+  "pct_end_below_start": 1.8,
+  "pct_ever_traded": 100.0,
+  "median_trades_taken": 10462,
+  "lowest_balance_any_path": 18442.0,
+  "end_p5": 1000412154641.0,
+  "end_p50": 1006516937710.0,
+  "end_p95": 1021144847988.0,
+  "pct_frozen_above_1e12": 98.2,
+  "horizons": {
+   "1_year": {
+    "pct_below_start": 32.2,
+    "p5": 23449.0,
+    "p50": 25577.0,
+    "p95": 27804.0,
+    "median_profit_per_year": 573.0
+   },
+   "5_years": {
+    "pct_below_start": 16.1,
+    "p5": 23004.0,
+    "p50": 27766.0,
+    "p95": 36001.0,
+    "median_profit_per_year": 555.0
+   },
+   "10_years": {
+    "pct_below_start": 8.5,
+    "p5": 23576.0,
+    "p50": 32540.0,
+    "p95": 48371.0,
+    "median_profit_per_year": 754.0
+   }
+  }
+ },
+ "one_thousand_guard": {
+  "start": 1000.0,
+  "rule": "guard",
+  "margin_cap": false,
+  "pct_wiped_out": 0.0,
+  "pct_end_below_start": 0.0,
+  "pct_ever_traded": 0.0,
+  "median_trades_taken": 0,
+  "lowest_balance_any_path": 1000.0,
+  "end_p5": 1000.0,
+  "end_p50": 1000.0,
+  "end_p95": 1000.0,
+  "pct_frozen_above_1e12": 0.0,
+  "horizons": {
+   "1_year": {
+    "pct_below_start": 0.0,
+    "p5": 1000.0,
+    "p50": 1000.0,
+    "p95": 1000.0,
+    "median_profit_per_year": 0.0
+   },
+   "5_years": {
+    "pct_below_start": 0.0,
+    "p5": 1000.0,
+    "p50": 1000.0,
+    "p95": 1000.0,
+    "median_profit_per_year": 0.0
+   },
+   "10_years": {
+    "pct_below_start": 0.0,
+    "p5": 1000.0,
+    "p50": 1000.0,
+    "p95": 1000.0,
+    "median_profit_per_year": 0.0
+   }
+  }
+ }
+}

@@ -1,7 +1,7 @@
 # Standing projection — 120,000 trades starting from $1,000
 
 **RESAMPLED REAL TRADES — NOT NEW MARKET EVIDENCE.** Registered: `research/PREREGISTRATION_cycle_034.md`. Rerun with
-`python -m mesone.pipeline.run_projection_120k` (raw numbers in `results.json`). Updated 2026-12-19 (cycle 034).
+`python -m mesone.pipeline.run_projection_120k` (raw numbers in `results.json`). Updated 2026-12-19 (cycle 034; scenario E from cycle 035).
 2,000 paths of 120,000 trades each, drawn in blocks of 5 real trades. The projection is only as good as the edge
 behind it: cycle 031 puts the chance that the main rule's edge is real at about 35–70%.
 
@@ -33,6 +33,16 @@ M2K $375, MYM $419, MES $571, MNQ $1,154). It makes about 38 trades a year, so *
 | Scenario | Out (< $100) | Median trades until out | Ending balance: 5% / median / 95% | Ends above $1,000 |
 |---|---:|---:|---|---:|
 | D. $1,000, 1 MNQ contract | **100%** | **317 (about 15 trading days)** | $48 / $89 / $99 | 0% |
+
+## E. Zero wipe-out sizing (cycle 035, `reports/cycle_035/REPORT.md`)
+
+Same main rule, whole contracts limited to 2% risk and never more than half the start at risk if a loss is 2x its plan.
+
+| Start | Wiped out | Ends below start (120k trades) | Lowest balance | After 1 year: % down / median | After 5 years: % down / median |
+|---:|---:|---:|---:|---|---|
+| $1,000 | 0% | 0% | $1,000 | **takes no trades** | takes no trades |
+| $25,000 | **0%** | 1.8% | $18,442 | 32% / +$573 a year | 16% / +$555 a year |
+| $50,000 | **0%** | 0.0% | $31,483 | 29% / +$2,041 a year | 12% / +$1,796 a year |
 
 ## In one line
 

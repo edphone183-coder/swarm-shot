@@ -573,3 +573,12 @@ markets, stepped jointly day by day, judged by the monthly learning rule. Daily 
 Registered (`research/PREREGISTRATION_cycle_034.md`). Report: `reports/projection_120k/REPORT.md` (rerunnable). $1,000
 with the 2% limit: 0 trades. $1,000 with 1 contract and no limit: 74.7% wiped out (median 5 trades). Enough capital:
 about +$7.0M over 120,000 trades, which take about 3,200 years. 20-a-day rule: 100% wiped out, median 317 trades.
+
+## Cycle 035 — 2026-12-19 — Survival sizing ("wiped out 0% of the time")
+
+Registered (`research/PREREGISTRATION_cycle_035.md`). Report: `reports/cycle_035/REPORT.md`. With $1,000 every
+safe sizing rule takes 0 trades (0% wiped out only by not trading). Safe minimum by the pre-registered mark: $25,000
+at 2% risk with a floor guard: 0% wiped out, 1.8% end below the start, lowest balance −26%; but 32% of paths are down
+after 1 year (median +$573 a year). The guard alone fails (bets too much of the cushion). Not steady income: real
+order 2017–2026 at 1 contract: 53 of 112 months up, 3 losing years. First run overflowed; fixed with a $1 trillion
+freeze (disclosed). No change to paper trading or the champion.
