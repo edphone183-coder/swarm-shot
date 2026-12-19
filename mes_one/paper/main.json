@@ -7,6 +7,13 @@
    "to": "rsi2_pullback",
    "by": "owner",
    "reason": "Owner's choice after cycle 022 (RSI(2) held up on unseen real futures, C_calm failed on MNQ). Made before any paper day was processed (first decision date 2026-12-21)."
+  },
+  {
+   "date": "2026-12-19",
+   "from": "rsi2_pullback (2.0x stop)",
+   "to": "rsi2_pullback (1.5x stop)",
+   "by": "owner",
+   "reason": "Owner's go-ahead after cycle 025 (1.5x beat 2.0x on fresh Dow/Russell data and in 5 of 6 comparisons). The 2.0x copy runs as shadow rsi2_pullback_2x. Before any paper day was processed."
   }
  ],
  "last_review_month": null

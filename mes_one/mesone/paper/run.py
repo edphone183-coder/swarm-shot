@@ -29,10 +29,22 @@ EXTRA_MARKETS = {"MYM": ("YM=F", 0.5, 1.0), "M2K": ("RTY=F", 5.0, 0.10)}
 # plus one tick of slippage on entry and on exit. The trading rule itself still plans with $7.
 REAL_COST = {"MNQ": 1.88 + 2 * 0.50, "MES": 1.88 + 2 * 1.25, "MYM": 1.88 + 2 * 0.50, "M2K": 1.88 + 2 * 0.50}
 START_DATE = "2026-12-21"          # first close at which a paper decision may be made; fixed, never moved
+# RSI(2) stop: 1.5x the usual daily range since 2026-12-19 (owner's choice after cycle 025; better than 2.0x in 5 of
+# 6 comparisons). A 2.0x copy runs as a shadow on MNQ/MES so the monthly learning rule can switch back on paper evidence.
+RSI2_VERSIONS = {"rsi2_pullback": 1.5, "rsi2_pullback_2x": 2.0}
+
+
+def rsi2_state(m: str, sym: str, usd: float, tick: float, name: str) -> dict:
+    st = rsi2.new_state(m, sym, usd, tick, START_DATE, stop_ranges=RSI2_VERSIONS[name])
+    st["variant"] = name
+    st["rule"] = f"cycle 013 RSI(2) pullback (Connors & Alvarez 2008) + {RSI2_VERSIONS[name]}x-range protective stop, one contract"
+    return st
+
+
 DESCRIBE = {
     RULE: "the 3:1 swing rule with the turbulent-market filter (cycle 009 `C_calm`)",
     rsi2.NAME: ("the RSI(2) pullback rule (cycle 013: buys a dip in an uptrend, sells on the first bounce, protective stop "
-                "at 2x the usual daily range; NOT 3:1), made main by the owner on 2026-12-19 after it held up on unseen real "
+                "at 1.5x the usual daily range since cycle 025; NOT 3:1), made main by the owner on 2026-12-19 after it held up on unseen real "
                 "futures in cycle 022"),
 }
 
@@ -58,18 +70,18 @@ def main() -> int:
                     lines.append(f"{m} {e['date']}: " + ("; ".join(e["actions"]) or "no action") + f" (close {e['c']})")
                 if not ev:
                     lines.append(f"{m}: no new completed day")
-        # cycle 013 RSI(2) pullback: its own ledger; main version since the owner's choice of 2026-12-19
-        path = ledger_path(m, rsi2.NAME)
-        state = json.loads(path.read_text()) if path.exists() else rsi2.new_state(m, sym, usd, tick, START_DATE)
-        is_main = load_main(DIR)["main"] == rsi2.NAME
-        ev = rsi2.step(state, hist)
-        for e in ev:
-            if e["actions"] or is_main:
-                lines.append(f"{m} {e['date']}" + ("" if is_main else " [RSI(2) comparison]") + ": "
-                             + ("; ".join(e["actions"]) or "no action") + f" (close {e['c']})")
-        if is_main and not ev:
-            lines.append(f"{m}: no new completed day")
-        path.write_text(json.dumps(state, indent=1))
+        # cycle 013 RSI(2) pullback: main version since the owner's choice of 2026-12-19; 2.0x-stop copy as a shadow
+        for name in RSI2_VERSIONS:
+            path = ledger_path(m, name)
+            state = json.loads(path.read_text()) if path.exists() else rsi2_state(m, sym, usd, tick, name)
+            is_main = load_main(DIR)["main"] == name
+            ev = rsi2.step(state, hist)
+            for e in ev:
+                if is_main:
+                    lines.append(f"{m} {e['date']}: " + ("; ".join(e["actions"]) or "no action") + f" (close {e['c']})")
+            if is_main and not ev:
+                lines.append(f"{m}: no new completed day")
+            path.write_text(json.dumps(state, indent=1))
     for m, (sym, usd, tick) in EXTRA_MARKETS.items():
         try:
             hist = fetch_daily(sym, tick)
@@ -78,13 +90,13 @@ def main() -> int:
             lines.append(f"{m}: no data today ({e}); ledger unchanged")
             continue
         path = ledger_path(m, rsi2.NAME)
-        state = json.loads(path.read_text()) if path.exists() else rsi2.new_state(m, sym, usd, tick, START_DATE)
+        state = json.loads(path.read_text()) if path.exists() else rsi2_state(m, sym, usd, tick, rsi2.NAME)
         for e in rsi2.step(state, hist):
             if e["actions"]:
                 lines.append(f"{m} {e['date']} [RSI(2), added market]: " + "; ".join(e["actions"]) + f" (close {e['c']})")
         path.write_text(json.dumps(state, indent=1))
     if not failed:
-        note = review(DIR, MARKETS, tuple(VARIANTS) + (rsi2.NAME,))
+        note = review(DIR, MARKETS, tuple(VARIANTS) + tuple(RSI2_VERSIONS))
         if note:
             lines.append(note)
     write_status()
@@ -127,15 +139,16 @@ def write_status() -> None:
         real = s["net_usd"] + s["trades"] * (7.0 - REAL_COST[m])
         out.append(f"| {m} | {s['days_processed']} | {s['trades']} | {s['wins']} | {wr} | ${s['net_usd']:,.2f} | ${real:,.2f} (${REAL_COST[m]:.2f}) | "
                    f"{'$%.2f' % s['worst_trade_usd'] if s['worst_trade_usd'] is not None else '—'} | ${s['max_drawdown_usd']:,.2f} | {s['drawdown_r']:.1f}R | {now_txt} |")
-    out += ["", "## Shadow versions (same days, same fees; they differ in the entry filter, and C_calm_wide in the stop: 2x ATR)", "",
+    out += ["", "## All versions on MNQ + MES (same days, same fees; the 3:1 versions differ in the entry filter, C_calm_wide in",
+            "the stop (2x ATR); the two RSI(2) versions differ only in the stop: 1.5x vs 2.0x the usual daily range)", "",
             "| Version | Trades | Wins | Win rate | Net | Drawdown |", "|---|---|---|---|---|---|"]
     from mesone.paper.learn import pooled
-    for v in VARIANTS:
+    for v in tuple(VARIANTS) + tuple(RSI2_VERSIONS):
         s = pooled(DIR, MARKETS, v)
         wr = f"{s['win_rate']:.1%}" if s["win_rate"] is not None else "—"
         out.append(f"| `{v}`{' (main)' if v == main else ''} | {s['trades']} | {s['wins']} | {wr} | ${s['net_usd']:,.2f} | ${s['max_drawdown_usd']:,.2f} |")
     out += ["", "## RSI(2) pullback (cycle 013, not 3:1)" + (" — MAIN VERSION" if main == rsi2.NAME else " — comparison"), "",
-            "Buys a dip in an uptrend, sells on the first bounce, protective stop at 2x the usual daily range. It passed",
+            "Buys a dip in an uptrend, sells on the first bounce, protective stop at 1.5x the usual daily range. It passed",
             "its registered test on data after its 2008 publication (62-64% wins) and held up on unseen real futures in",
             "cycle 022 (99 trades, 63.8-70% wins, profit on both markets; not statistically significant). Dow (MYM) and",
             "Russell (M2K) were added on 2026-12-19 after it carried over to them in cycle 024.", "",

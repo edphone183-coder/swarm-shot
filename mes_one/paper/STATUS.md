@@ -5,14 +5,15 @@
 
 **Main version now: `rsi2_pullback`.** Shadow versions run beside it on the same days; see the learning rule below.
 
-Updated 2026-12-19 06:32 EST. Main rule: the RSI(2) pullback rule (cycle 013: buys a dip in an uptrend, sells on the first bounce, protective stop at 2x the usual daily range; NOT 3:1), made main by the owner on 2026-12-19 after it held up on unseen real futures in cycle 022. On daily
+Updated 2026-12-19 06:39 EST. Main rule: the RSI(2) pullback rule (cycle 013: buys a dip in an uptrend, sells on the first bounce, protective stop at 1.5x the usual daily range since cycle 025; NOT 3:1), made main by the owner on 2026-12-19 after it held up on unseen real futures in cycle 022. On daily
 end-of-day futures prices from Yahoo Finance (third-party, delayed, unverified). One micro contract per
 market, $7 per round trip. Decisions counted from the close of 2026-12-21; nothing before that is counted.
 
 | Market | Days | Trades | Wins | Win rate | Net at $7 | Net at real cost | Worst trade | Drawdown | Drawdown in risk units (breaker at 17) | Now |
 |---|---|---|---|---|---|---|---|---|---|---|
 
-## Shadow versions (same days, same fees; they differ in the entry filter, and C_calm_wide in the stop: 2x ATR)
+## All versions on MNQ + MES (same days, same fees; the 3:1 versions differ in the entry filter, C_calm_wide in
+the stop (2x ATR); the two RSI(2) versions differ only in the stop: 1.5x vs 2.0x the usual daily range)
 
 | Version | Trades | Wins | Win rate | Net | Drawdown |
 |---|---|---|---|---|---|
@@ -21,10 +22,12 @@ market, $7 per round trip. Decisions counted from the close of 2026-12-21; nothi
 | `C_calm` | 0 | 0 | — | $0.00 | $0.00 |
 | `D_pullback_calm` | 0 | 0 | — | $0.00 | $0.00 |
 | `C_calm_wide` | 0 | 0 | — | $0.00 | $0.00 |
+| `rsi2_pullback` (main) | 0 | 0 | — | $0.00 | $0.00 |
+| `rsi2_pullback_2x` | 0 | 0 | — | $0.00 | $0.00 |
 
 ## RSI(2) pullback (cycle 013, not 3:1) — MAIN VERSION
 
-Buys a dip in an uptrend, sells on the first bounce, protective stop at 2x the usual daily range. It passed
+Buys a dip in an uptrend, sells on the first bounce, protective stop at 1.5x the usual daily range. It passed
 its registered test on data after its 2008 publication (62-64% wins) and held up on unseen real futures in
 cycle 022 (99 trades, 63.8-70% wins, profit on both markets; not statistically significant). Dow (MYM) and
 Russell (M2K) were added on 2026-12-19 after it carried over to them in cycle 024.
@@ -39,7 +42,7 @@ replaced by another only if that version has at least 50 closed paper trades, th
 other has more net profit, at least the same win rate, and no larger drawdown. Past results are never changed.
 The RSI(2) rule is one of the compared versions. The owner can also choose the main version directly.
 
-Switches so far: 2026-12-19: C_calm -> rsi2_pullback (owner's choice)
+Switches so far: 2026-12-19: C_calm -> rsi2_pullback (owner's choice); 2026-12-19: rsi2_pullback (2.0x stop) -> rsi2_pullback (1.5x stop) (owner's choice)
 
 Every decision and fill is in the `ledger_<market>*.json` files (append-only logs; `ledger_<market>.json` is
 C_calm's). Expect flat spells: both rules buy only in uptrends and stay out of contract-roll weeks. One micro
