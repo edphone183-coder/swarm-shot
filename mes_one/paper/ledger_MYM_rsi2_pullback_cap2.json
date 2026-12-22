@@ -1,0 +1,34 @@
+{
+ "stop_ranges": 1.5,
+ "max_risk_usd": null,
+ "market": "MYM",
+ "variant": "rsi2_pullback_cap2",
+ "feed_symbol": "YM=F",
+ "usd_per_point": 0.5,
+ "tick": 1.0,
+ "fee_usd": 7.0,
+ "rule": "cycle 013 RSI(2) pullback (Connors & Alvarez 2008) + 1.5x-range protective stop, one contract + at most 2 positions open across MES, MNQ, MYM, M2K (cycle 033)",
+ "start_date": "2026-12-21",
+ "last_processed_date": "2026-12-22",
+ "pending_entry": null,
+ "position": null,
+ "trades": [],
+ "log": [
+  {
+   "date": "2026-12-21",
+   "o": 50071.0,
+   "h": 50334.0,
+   "l": 49897.0,
+   "c": 50207.0,
+   "actions": []
+  },
+  {
+   "date": "2026-12-22",
+   "o": 50214.0,
+   "h": 50394.0,
+   "l": 49986.0,
+   "c": 50198.0,
+   "actions": []
+  }
+ ]
+}

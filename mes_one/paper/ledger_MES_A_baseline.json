@@ -7,9 +7,54 @@
  "fee_usd": 7.0,
  "rule": "cycle 006 swing_long on daily bars + cycle 009 calm filter (C_calm), 3:1 after costs, one contract",
  "start_date": "2026-12-21",
- "last_processed_date": null,
+ "last_processed_date": "2026-12-22",
  "pending_entry": null,
  "position": null,
- "trades": [],
- "log": []
+ "trades": [
+  {
+   "decided": "2026-12-21",
+   "entry_date": "2026-12-22",
+   "entry": 7416.0,
+   "stop": 7274.5,
+   "target": 7846.25,
+   "risk_usd": 714.5,
+   "journal": {
+    "above_trend_pct": 0.053,
+    "turbulence_vs_usual": 1.738,
+    "vs_10day_avg_pct": 3.94,
+    "usual_range_points": 140.125
+   },
+   "exit_date": "2026-12-22",
+   "exit": 7390.75,
+   "reason": "trend_exit",
+   "net_usd": -133.25
+  }
+ ],
+ "log": [
+  {
+   "date": "2026-12-21",
+   "o": 7380.0,
+   "h": 7434.5,
+   "l": 7354.5,
+   "c": 7414.75,
+   "actions": [
+    "decide: buy at next open, stop 7274.5"
+   ],
+   "trend_up": true,
+   "calm": false
+  },
+  {
+   "date": "2026-12-22",
+   "o": 7416.0,
+   "h": 7431.25,
+   "l": 7344.25,
+   "c": 7390.75,
+   "actions": [
+    "BUY 1 at 7416.0 (stop 7274.5, target 7846.25, risk $714.50)",
+    "SELL 1 at 7390.75 (trend_exit), net $-133.25"
+   ],
+   "trend_up": false,
+   "calm": false
+  }
+ ]
 }
