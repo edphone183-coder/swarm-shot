@@ -10,7 +10,7 @@
  "fee_usd": 7.0,
  "rule": "cycle 013 RSI(2) pullback (Connors & Alvarez 2008) + 1.5x-range protective stop, one contract + exit at the first close with RSI(2) above 70 (cycle 041)",
  "start_date": "2026-12-21",
- "last_processed_date": "2026-12-22",
+ "last_processed_date": "2026-12-24",
  "pending_entry": null,
  "position": null,
  "trades": [],
@@ -29,6 +29,22 @@
    "h": 2723.3,
    "l": 2688.5,
    "c": 2700.0,
+   "actions": []
+  },
+  {
+   "date": "2026-12-23",
+   "o": 2701.0,
+   "h": 2715.1,
+   "l": 2686.4,
+   "c": 2709.1,
+   "actions": []
+  },
+  {
+   "date": "2026-12-24",
+   "o": 2712.3,
+   "h": 2728.2,
+   "l": 2706.7,
+   "c": 2719.5,
    "actions": []
   }
  ]

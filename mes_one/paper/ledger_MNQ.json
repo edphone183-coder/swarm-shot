@@ -6,7 +6,7 @@
  "fee_usd": 7.0,
  "rule": "cycle 006 swing_long on daily bars + cycle 009 calm filter (C_calm), 3:1 after costs, one contract",
  "start_date": "2026-12-21",
- "last_processed_date": "2026-12-22",
+ "last_processed_date": "2026-12-24",
  "pending_entry": null,
  "position": null,
  "trades": [],
@@ -27,6 +27,26 @@
    "h": 28278.0,
    "l": 27577.75,
    "c": 27882.25,
+   "actions": [],
+   "trend_up": false,
+   "calm": false
+  },
+  {
+   "date": "2026-12-23",
+   "o": 27880.5,
+   "h": 28205.0,
+   "l": 27585.0,
+   "c": 28142.5,
+   "actions": [],
+   "trend_up": false,
+   "calm": false
+  },
+  {
+   "date": "2026-12-24",
+   "o": 28215.25,
+   "h": 28389.5,
+   "l": 28057.75,
+   "c": 28272.5,
    "actions": [],
    "trend_up": false,
    "calm": false

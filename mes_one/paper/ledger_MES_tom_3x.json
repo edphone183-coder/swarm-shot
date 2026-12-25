@@ -7,7 +7,7 @@
  "fee_usd": 7.0,
  "rule": "turn of the month (cycle 039/040): buy at the open two trading days before month end, stop 3.0x the 20-day median range, sell at the close of the 3rd trading day of the next month; one contract, $7",
  "start_date": "2026-12-21",
- "last_processed_date": "2026-12-22",
+ "last_processed_date": "2026-12-24",
  "pending_entry": null,
  "position": null,
  "trades": [],
@@ -26,6 +26,22 @@
    "h": 7431.25,
    "l": 7344.25,
    "c": 7390.75,
+   "actions": []
+  },
+  {
+   "date": "2026-12-23",
+   "o": 7391.0,
+   "h": 7455.0,
+   "l": 7353.75,
+   "c": 7441.5,
+   "actions": []
+  },
+  {
+   "date": "2026-12-24",
+   "o": 7454.25,
+   "h": 7499.75,
+   "l": 7440.0,
+   "c": 7494.25,
    "actions": []
   }
  ]
