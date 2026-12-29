@@ -5,14 +5,14 @@
 
 **Main version now: `rsi2_pullback`.** Shadow versions run beside it on the same days; see the learning rule below.
 
-Updated 2026-12-28 17:43 EST. Main rule: the RSI(2) pullback rule (cycle 013: buys a dip in an uptrend, sells on the first bounce, protective stop at 1.5x the usual daily range since cycle 025; NOT 3:1), made main by the owner on 2026-12-19 after it held up on unseen real futures in cycle 022. On daily
+Updated 2026-12-29 17:41 EST. Main rule: the RSI(2) pullback rule (cycle 013: buys a dip in an uptrend, sells on the first bounce, protective stop at 1.5x the usual daily range since cycle 025; NOT 3:1), made main by the owner on 2026-12-19 after it held up on unseen real futures in cycle 022. On daily
 end-of-day futures prices from Yahoo Finance (third-party, delayed, unverified). One micro contract per
 market, $7 per round trip. Decisions counted from the close of 2026-12-21; nothing before that is counted.
 
 | Market | Days | Trades | Wins | Win rate | Net at $7 | Net at real cost | Worst trade | Drawdown | Drawdown in risk units (breaker at 17) | Now |
 |---|---|---|---|---|---|---|---|---|---|---|
-| MNQ | 5 | 0 | 0 | — | $0.00 | $0.00 ($2.88) | — | $0.00 | 0.0R | flat |
-| MES | 5 | 0 | 0 | — | $0.00 | $0.00 ($4.38) | — | $0.00 | 0.0R | flat |
+| MNQ | 6 | 0 | 0 | — | $0.00 | $0.00 ($2.88) | — | $0.00 | 0.0R | flat |
+| MES | 6 | 0 | 0 | — | $0.00 | $0.00 ($4.38) | — | $0.00 | 0.0R | flat |
 
 ## Risk desk (main rule, read-only)
 
@@ -97,10 +97,10 @@ on 2000-2026 futures (+0.04R a trade, 1,035 trades, all four markets positive). 
 
 | Market | Trades | Wins | Net at $7 | Drawdown | Now |
 |---|---|---|---|---|---|
-| MES | 0 | 0 | $0.00 | $0.00 | flat |
-| MNQ | 0 | 0 | $0.00 | $0.00 | flat |
-| MYM | 0 | 0 | $0.00 | $0.00 | flat |
-| M2K | 0 | 0 | $0.00 | $0.00 | flat |
+| MES | 0 | 0 | $0.00 | $0.00 | buying at next open |
+| MNQ | 0 | 0 | $0.00 | $0.00 | buying at next open |
+| MYM | 0 | 0 | $0.00 | $0.00 | buying at next open |
+| M2K | 0 | 0 | $0.00 | $0.00 | buying at next open |
 
 ## Learning rule (fixed 2026-12-19, research/PREREGISTRATION_cycle_010.md)
 
