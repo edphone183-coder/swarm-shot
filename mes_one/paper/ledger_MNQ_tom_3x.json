@@ -7,13 +7,16 @@
  "fee_usd": 7.0,
  "rule": "turn of the month (cycle 039/040): buy at the open two trading days before month end, stop 3.0x the 20-day median range, sell at the close of the 3rd trading day of the next month; one contract, $7",
  "start_date": "2026-12-21",
- "last_processed_date": "2026-12-29",
- "pending_entry": {
+ "last_processed_date": "2026-12-31",
+ "pending_entry": null,
+ "position": {
   "decided": "2026-12-29",
-  "usual_range": 660.125,
-  "exit_month": "2027-01"
+  "entry_date": "2026-12-30",
+  "entry": 28001.0,
+  "stop": 26020.5,
+  "exit_month": "2027-01",
+  "risk_usd": 3968.0
  },
- "position": null,
  "trades": [],
  "log": [
   {
@@ -65,6 +68,24 @@
    "actions": [
     "decide: buy at next open (two trading days left in the month)"
    ]
+  },
+  {
+   "date": "2026-12-30",
+   "o": 28001.0,
+   "h": 28196.0,
+   "l": 27631.0,
+   "c": 27819.25,
+   "actions": [
+    "BUY 1 at 28001.0 (stop 26020.5, sell at the close of trading day 3 of 2027-01)"
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "o": 27810.5,
+   "h": 27884.0,
+   "l": 27267.0,
+   "c": 27493.25,
+   "actions": []
   }
  ]
 }
